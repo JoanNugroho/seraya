@@ -304,7 +304,7 @@ Di halaman utama, pengguna memilih **"Masuk sebagai Penjahit"** atau **"Masuk se
 > Panduan instalasi akan ditambahkan setelah framework ditetapkan dan kode awal diunggah.
 
 ```bash
-git clone https://github.com/<username>/sirkula.git
+git clone https://github.com/JoanNugroho/sirkula.git
 cd sirkula
 # langkah instalasi menyusul
 ```
