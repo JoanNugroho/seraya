@@ -11,24 +11,24 @@
     </head>
     <body>
         <header class="sticky top-0 z-20 border-b border-teal/10 bg-krem/90 backdrop-blur">
-            <div class="mx-auto flex h-19 w-[min(1160px,100%-48px)] items-center justify-between gap-6">
-                <a href="{{ route('landing') }}" aria-label="SERAYA, ke beranda">
+            <div class="mx-auto grid h-19 w-[min(1160px,100%-48px)] grid-cols-[1fr_auto_1fr] items-center gap-x-6">
+                <a href="{{ route('landing') }}" aria-label="SERAYA, ke beranda" class="justify-self-start">
                     <x-logo />
                 </a>
 
                 <nav aria-label="Navigasi utama" class="hidden lg:block">
-                    <ul class="flex gap-1.5">
+                    <ul class="nav-glide flex gap-1.5">
                         @foreach (['#fitur' => 'Fitur', '#cara-kerja' => 'Cara kerja', '#penyedia' => 'Untuk penyedia', '#dampak' => 'Dampak'] as $href => $label)
                             <li>
-                                <a href="{{ $href }}" class="block rounded-full px-3.5 py-2.5 text-base font-medium no-underline hover:bg-biru-tipis">{{ $label }}</a>
+                                <a href="{{ $href }}" class="block rounded-full px-3.5 py-2.5 text-[15px] leading-normal font-semibold tracking-[0.005em] no-underline hover:bg-biru-tipis">{{ $label }}</a>
                             </li>
                         @endforeach
                     </ul>
                 </nav>
 
-                <div class="flex items-center gap-2.5">
-                    <a href="#" class="hidden px-3 py-2.5 text-base font-semibold text-teal no-underline sm:block">Masuk</a>
-                    <x-button href="#" size="sm">Daftar</x-button>
+                <div class="col-start-3 flex items-center gap-2.5 justify-self-end">
+                    <a href="#" class="hidden px-3 py-2.5 text-[15px] font-semibold tracking-[0.01em] text-teal no-underline sm:block">Masuk</a>
+                    <x-button href="#" size="sm" class="text-[15px]! tracking-[0.01em]"><span class="block [text-box:trim-both_cap_alphabetic]">Daftar</span></x-button>
                 </div>
             </div>
         </header>

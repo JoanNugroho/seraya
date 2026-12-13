@@ -59,3 +59,33 @@
         }
     }
 }
+
+/* Nav: satu pill biru meluncur ke link yang di-hover/fokus. Di luar layer agar menang dari hover:bg-biru-tipis (fallback tanpa anchor positioning). */
+.nav-glide { position: relative; }
+.nav-glide a { position: relative; z-index: 1; }
+
+@supports (anchor-name: --nav-target) {
+    .nav-glide a { background: transparent; }
+    .nav-glide a:hover,
+    .nav-glide a:focus-visible { anchor-name: --nav-target; }
+
+    .nav-glide::before {
+        content: "";
+        position: absolute;
+        position-anchor: --nav-target;
+        top: anchor(top);
+        bottom: anchor(bottom);
+        left: anchor(left);
+        right: anchor(right);
+        border-radius: 9999px;
+        background: var(--color-biru);
+        opacity: 0;
+        transition: left 260ms cubic-bezier(0.16, 1, 0.3, 1), right 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 140ms ease-out;
+    }
+
+    .nav-glide:has(a:hover, a:focus-visible)::before { opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .nav-glide::before { transition: opacity 140ms ease-out; }
+    }
+}
