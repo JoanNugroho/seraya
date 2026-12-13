@@ -7,7 +7,7 @@
 ![SDG](https://img.shields.io/badge/SDG-12.5-bf8b2e)
 ![Lomba](https://img.shields.io/badge/Techcomfest%202026-Web%20Application-00C254)
 
-SIRKULA mempertemukan **pemilik kain sisa tekstil layak pakai** (penjahit, konveksi, individu) dengan **pengrajin** yang membutuhkan bahan baku. Pengrajin tidak sekadar melihat daftar kain yang tersedia. Lewat fitur **Smart Fabric Matching**, mereka mendapat rekomendasi berperingkat lengkap dengan skor dan alasan kecocokannya.
+SIRKULA mempertemukan **pemilik kain sisa tekstil layak pakai** (penjahit, konveksi, individu) dengan **pengrajin** yang membutuhkan bahan baku. Pengrajin tidak sekadar melihat daftar kain yang tersedia. Lewat fitur **Smart Fabric Matching**, mereka mendapat rekomendasi berperingkat lengkap dengan skor dan alasan kecocokannya
 
 Tahap MVP difokuskan di **Surakarta dan sekitarnya**.
 
