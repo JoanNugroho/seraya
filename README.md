@@ -636,16 +636,27 @@ Prinsip desain:
 - Antarmuka responsif untuk desktop dan ponsel.
 - Tipografi mudah dibaca, kontras memadai, dan tombol nyaman disentuh.
 
-Pedoman awal dari rancangan sebelumnya:
+### Pedoman Desain Antarmuka
 
 | Elemen | Pedoman |
 |---|---|
 | Font | Tahoma atau sans-serif yang mudah dibaca. |
 | Ukuran teks | Teks isi sekitar 18 px sebagai titik awal desain. |
-| Warna | `#002D00`, `#007300`, `#00C254`. |
+| Warna dominan | `#FAF7F2` (60%) — Latar belakang utama halaman. |
+| Warna sekunder | `#BFDDE2` (30%) — Card, panel, dan elemen pendukung. |
+| Warna aksen | `#E53935` (10%) — Tombol utama, CTA, dan penanda aktif. |
 | Tombol | Tinggi target minimal 48 px. |
-| Aksesibilitas | Pertimbangkan pengaturan ukuran huruf dan bantuan pembacaan. |
+| Aksesibilitas | Kontras warna yang memadai, ukuran huruf yang dapat disesuaikan, dan kemudahan navigasi. |
 
+### Palet Warna
+
+SIRKULA menggunakan prinsip **60–30–10** untuk menciptakan keseimbangan visual, konsistensi antarmuka, dan kenyamanan pengguna.
+
+| Warna | Kode HEX | Proporsi | Fungsi |
+|---|---|---|---|
+| Cream | `#FAF7F2` | 60% | Background utama dan area konten. |
+| Light Blue | `#BFDDE2` | 30% | Card, sidebar, panel, dan filter. |
+| Red | `#E53935` | 10% | Call to Action (CTA), tombol utama, dan highlight. |
 **Prototype Figma:**  
 Masih akan diperbarui pada versi desain terbaru.
 
