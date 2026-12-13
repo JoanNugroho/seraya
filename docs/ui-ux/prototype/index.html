@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SERAYA — Every Fiber Holds Potential</title>
+<meta name="description" content="Prototype landing page SERAYA: platform pengadaan material tekstil untuk UMKM kreatif dengan Collective Fabric Matching.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Token ===== */
+  :root {
+    --krem: #FAF7F2;      /* 60% latar */
+    --biru: #BFDDE2;      /* 30% panel */
+    --biru-tipis: #E4F0F2;
+    --teal: #2F5E6B;      /* judul & teks penting, dari logo */
+    --teal-logo: #86B3BF;
+    --merah: #E53935;     /* aksen & highlight */
+    --merah-tombol: #C62828; /* tombol bertulisan putih, kontras ~5.6:1 */
+    --tinta: #22312F;     /* teks isi */
+    --abu: #5B6B6E;
+    --putih: #FFFFFF;
+    --garis: #D9E6E8;
+
+    --serif: "Young Serif", Georgia, serif;
+    --sans: "Plus Jakarta Sans", Tahoma, system-ui, sans-serif;
+
+    --r-besar: 28px;
+    --r-kartu: 18px;
+    --r-kecil: 10px;
+    --lebar: 1160px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--krem);
+    color: var(--tinta);
+    font: 400 18px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--serif); color: var(--teal); font-weight: 400; margin: 0; line-height: 1.12; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  :focus-visible { outline: 3px solid var(--merah); outline-offset: 3px; border-radius: 6px; }
+
+  .wadah { width: min(var(--lebar), 100% - 48px); margin-inline: auto; }
+  .bagian { padding-block: 112px; }
+  .judul-bagian { font-size: clamp(32px, 4vw, 46px); max-width: 18ch; }
+  .lead { color: var(--abu); max-width: 58ch; margin-top: 16px; }
+
+  /* ===== Tombol ===== */
+  .tombol {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 52px; padding: 0 26px; border-radius: 999px;
+    font: 600 17px/1 var(--sans); text-decoration: none; cursor: pointer; border: 0;
+    transition: background-color .2s, transform .2s;
+  }
+  .tombol-utama { background: var(--merah-tombol); color: var(--putih); }
+  .tombol-utama:hover { background: #A91F1F; }
+  .tombol-kedua { background: var(--putih); color: var(--teal); box-shadow: inset 0 0 0 1.5px var(--garis); }
+  .tombol-kedua:hover { box-shadow: inset 0 0 0 1.5px var(--teal-logo); }
+
+  /* ===== Navigasi ===== */
+  .nav { position: sticky; top: 0; z-index: 20; background: rgba(250,247,242,.88); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(47,94,107,.08); }
+  .nav .wadah { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
+  .logo { display: block; width: 132px; height: 41px; overflow: hidden; position: relative; flex: none; }
+  .logo img { position: absolute; width: 185px; max-width: none; left: -30px; top: -29px; }
+  .nav-tautan { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .nav-tautan a { display: block; padding: 10px 14px; border-radius: 999px; font-size: 16px; font-weight: 500; text-decoration: none; color: var(--tinta); }
+  .nav-tautan a:hover { background: var(--biru-tipis); }
+  .nav-aksi { display: flex; gap: 10px; align-items: center; }
+  .nav-aksi .tombol { min-height: 44px; padding: 0 20px; font-size: 16px; }
+  .masuk { font-weight: 600; font-size: 16px; text-decoration: none; color: var(--teal); padding: 10px 12px; }
+
+  /* ===== Hero ===== */
+  .hero { padding-top: 88px; text-align: center; background: linear-gradient(180deg, var(--biru-tipis) 0%, var(--krem) 62%); }
+  .status { display: inline-flex; gap: 8px; align-items: center; font-size: 15px; font-weight: 600; color: var(--teal); background: var(--putih); padding: 8px 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--garis); }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--merah); }
+  .hero h1 { font-size: clamp(44px, 7vw, 84px); margin: 24px auto 0; max-width: 14ch; }
+  .hero .lead { margin: 22px auto 0; font-size: 19px; }
+  .hero-aksi { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+
+  /* Visual paket kain */
+  .panggung { position: relative; margin-top: 72px; height: 460px; }
+  .kain-tumpuk { position: absolute; inset: 40px 12% 0; display: grid; align-content: end; gap: 0; }
+  .lembar {
+    height: 92px; border-radius: 22px 22px 0 0; margin-top: -28px; position: relative;
+    box-shadow: 0 -6px 18px rgba(34,49,47,.08);
+  }
+  .lembar:nth-child(1) { margin-inline: 14%; background: var(--teal-logo); }
+  .lembar:nth-child(2) { margin-inline: 8%; background: var(--biru); }
+  .lembar:nth-child(3) { margin-inline: 3%; background-color: var(--merah); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23F28B82' fill-opacity='.55'%3E%3Cellipse cx='24' cy='12' rx='6' ry='10'/%3E%3Cellipse cx='24' cy='36' rx='6' ry='10'/%3E%3Cellipse cx='12' cy='24' rx='10' ry='6'/%3E%3Cellipse cx='36' cy='24' rx='10' ry='6'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='2.5' fill='%23FAF7F2'/%3E%3C/svg%3E"); }
+  .lembar:nth-child(4) { margin-inline: 0; height: 150px; background: var(--teal); border-radius: 22px 22px 0 0; }
+
+  .kartu-apung {
+    position: absolute; background: var(--putih); border-radius: var(--r-kartu); padding: 18px 20px; text-align: left;
+    box-shadow: 0 18px 40px -18px rgba(47,94,107,.45), inset 0 0 0 1px var(--garis); width: 250px;
+  }
+  .kartu-apung .label { font-size: 14px; color: var(--abu); font-weight: 500; }
+  .kartu-apung .nilai { font-family: var(--serif); font-size: 30px; color: var(--teal); line-height: 1.1; margin-top: 4px; }
+  .kartu-apung .catatan { font-size: 14px; color: var(--abu); margin-top: 6px; }
+  .ka-kebutuhan { left: 2%; top: 30px; }
+  .ka-paket { left: 50%; transform: translateX(-50%); bottom: 40px; width: min(520px, 90%); }
+  .ka-penyedia { right: 2%; top: 70px; }
+
+  .bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--biru-tipis); margin-top: 14px; gap: 3px; }
+  .bar span { display: block; height: 100%; transform-origin: left; }
+  .bar .a { flex: 4; background: var(--teal); }
+  .bar .b { flex: 3; background: var(--teal-logo); }
+  .bar .c { flex: 3; background: var(--merah); }
+  .bar-legenda { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 14px; color: var(--abu); }
+  .bar-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bar span { animation: isi 1s cubic-bezier(.2,.8,.2,1) both; }
+    .bar .b { animation-delay: .35s; }
+    .bar .c { animation-delay: .7s; }
+    @keyframes isi { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+
+  /* ===== Fitur ===== */
+  .fitur-kepala { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; }
+  .fitur-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 48px; }
+  .fitur { background: var(--putih); border-radius: var(--r-kartu); padding: 26px; box-shadow: inset 0 0 0 1px var(--garis); display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; align-content: start; }
+  .fitur .ikon { display: grid; place-items: center; color: var(--teal); }
+  .fitur.inti { background: var(--teal); box-shadow: none; }
+  .fitur.inti h3, .fitur.inti p { color: var(--putih); }
+  .fitur.inti .ikon { color: var(--putih); }
+  .fitur h3 { font-family: var(--sans); font-size: 19px; font-weight: 700; line-height: 1.25; }
+  .fitur p { grid-column: 1 / -1; font-size: 16px; color: var(--abu); margin-top: 14px; }
+
+  /* ===== Contoh kasus ===== */
+  .kasus { background: var(--putih); border-radius: var(--r-besar); padding: 64px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+  .kasus .lead { font-size: 17px; }
+  .catatan-kecil { font-size: 15px; color: var(--abu); margin-top: 22px; padding-left: 14px; border-left: 3px solid var(--biru); max-width: 52ch; }
+  .penyedia-daftar { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .penyedia-daftar li { display: grid; grid-template-columns: 44px 1fr auto; gap: 16px; align-items: center; padding: 16px 18px; border-radius: 14px; background: var(--krem); }
+  .huruf { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--putih); background: var(--teal); }
+  .penyedia-daftar .nama { font-weight: 600; }
+  .penyedia-daftar .rinci { font-size: 15px; color: var(--abu); }
+  .ambil { font-weight: 700; color: var(--teal); text-align: right; font-size: 17px; }
+  .ambil small { display: block; font-weight: 500; font-size: 13px; color: var(--abu); }
+  .penyedia-daftar li.tolak { background: transparent; }
+  .penyedia-daftar li.tolak { box-shadow: none; outline: 1.5px dashed #C9D6D8; outline-offset: -1.5px; }
+  .penyedia-daftar li.tolak .huruf { background: var(--abu); }
+  .penyedia-daftar li.tolak .ambil { color: var(--merah-tombol); font-size: 15px; }
+  .total { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding: 18px 20px; border-radius: 14px; background: var(--biru); font-weight: 700; color: var(--teal); }
+
+  /* ===== Dashboard ===== */
+  .tengah { text-align: center; }
+  .tengah .judul-bagian, .tengah .lead { margin-inline: auto; }
+  .bingkai { margin-top: 52px; background: var(--putih); border-radius: var(--r-besar); box-shadow: 0 40px 80px -40px rgba(47,94,107,.45), inset 0 0 0 1px var(--garis); overflow: hidden; text-align: left; }
+  .bingkai-atas { display: flex; align-items: center; justify-content: space-between; padding: 14px 22px; border-bottom: 1px solid var(--garis); font-size: 14px; color: var(--abu); }
+  .titik { display: flex; gap: 6px; } .titik i { width: 10px; height: 10px; border-radius: 50%; background: var(--garis); }
+  .lencana { font-size: 13px; font-weight: 600; color: var(--teal); background: var(--biru-tipis); padding: 4px 10px; border-radius: 999px; }
+  .dasbor { display: grid; grid-template-columns: 220px 1fr; min-height: 520px; }
+  .samping { background: var(--krem); padding: 22px 14px; border-right: 1px solid var(--garis); }
+  .samping a { display: block; padding: 11px 14px; border-radius: 10px; font-size: 15px; font-weight: 500; text-decoration: none; color: var(--tinta); }
+  .samping a[aria-current] { background: var(--biru); color: var(--teal); font-weight: 700; }
+  .isi { padding: 28px 32px; }
+  .kebutuhan-aktif { display: flex; justify-content: space-between; align-items: start; gap: 20px; flex-wrap: wrap; padding-bottom: 22px; border-bottom: 1px solid var(--garis); }
+  .kebutuhan-aktif h3 { font-size: 26px; }
+  .kebutuhan-aktif p { font-size: 15px; color: var(--abu); margin-top: 6px; }
+  .syarat { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .syarat span { font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 8px; background: var(--biru-tipis); color: var(--teal); }
+  .syarat span.pref { background: var(--krem); color: var(--abu); box-shadow: inset 0 0 0 1px var(--garis); }
+  .paket-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+  .paket { border-radius: 16px; padding: 20px; box-shadow: inset 0 0 0 1px var(--garis); display: flex; flex-direction: column; gap: 12px; }
+  .paket.utama { box-shadow: inset 0 0 0 2px var(--teal); }
+  .paket-kepala { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--teal); }
+  .pita { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+  .pita.penuh { background: var(--teal); color: var(--putih); }
+  .pita.sebagian { background: #FDECEA; color: var(--merah-tombol); }
+  .paket .kuantitas { font-family: var(--serif); font-size: 30px; color: var(--tinta); line-height: 1; }
+  .paket .kuantitas small { font-family: var(--sans); font-size: 14px; color: var(--abu); }
+  .paket ul { list-style: none; margin: 0; padding: 0; font-size: 14px; display: grid; gap: 6px; }
+  .paket li { display: flex; justify-content: space-between; }
+  .paket .alasan { font-size: 14px; color: var(--abu); background: var(--krem); border-radius: 10px; padding: 10px 12px; }
+  .paket .tombol { min-height: 44px; font-size: 15px; margin-top: auto; }
+
+  /* ===== Bergantian ===== */
+  .baris { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .baris + .baris { margin-top: 112px; }
+  .baris.balik .gambar { order: 2; }
+  .gambar { border-radius: var(--r-besar); background: var(--biru); padding: 40px; min-height: 380px; display: grid; place-items: center; position: relative; overflow: hidden; }
+  .gambar.hangat { background: var(--teal); }
+  .baris ul.poin { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .baris ul.poin li { padding-left: 30px; position: relative; }
+  .baris ul.poin li::before { content: ""; position: absolute; left: 0; top: 9px; width: 14px; height: 14px; border-radius: 4px; background: var(--biru); box-shadow: inset 0 0 0 3px var(--teal-logo); }
+
+  .stok-kartu { background: var(--putih); border-radius: 18px; padding: 22px; width: min(360px, 100%); box-shadow: 0 24px 50px -24px rgba(34,49,47,.4); }
+  .stok-kartu + .stok-kartu { margin-top: -18px; margin-left: 60px; }
+  .stok-kartu .judul-kecil { font-weight: 700; color: var(--teal); }
+  .stok-kartu .rinci { font-size: 14px; color: var(--abu); margin-top: 4px; }
+  .stok-kartu .permintaan { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; padding: 10px 12px; border-radius: 10px; background: var(--biru-tipis); color: var(--teal); font-weight: 600; }
+  .tumpuk { display: grid; }
+
+  .dampak { width: min(380px, 100%); display: grid; gap: 14px; }
+  .dampak-item { background: rgba(255,255,255,.1); border-radius: 16px; padding: 18px 20px; color: var(--putih); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+  .dampak-item .angka { font-family: var(--serif); font-size: 34px; line-height: 1.1; }
+  .dampak-item .ket { font-size: 14px; opacity: .85; }
+  .dampak-catatan { font-size: 13px; color: rgba(255,255,255,.75); }
+
+  /* ===== Langkah ===== */
+  .langkah-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 52px; counter-reset: langkah; border-top: 2px solid var(--biru); }
+  .langkah { padding: 28px 24px 0 0; counter-increment: langkah; }
+  .langkah::before { content: counter(langkah); display: grid; place-items: center; width: 40px; height: 40px; margin-top: -49px; border-radius: 50%; background: var(--krem); box-shadow: inset 0 0 0 2px var(--teal); font-weight: 700; color: var(--teal); }
+  .langkah h3 { font-family: var(--sans); font-size: 18px; font-weight: 700; margin-top: 18px; }
+  .langkah p { font-size: 16px; color: var(--abu); margin-top: 6px; }
+  .langkah .siapa { display: inline-block; font-size: 13px; font-weight: 600; color: var(--teal); margin-top: 12px; }
+
+  /* ===== CTA ===== */
+  .cta { background: var(--teal); border-radius: var(--r-besar); padding: 72px 64px; color: var(--putih); display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; position: relative; overflow: hidden; }
+  .cta h2 { color: var(--putih); font-size: clamp(32px, 4vw, 48px); max-width: 16ch; }
+  .cta p { color: rgba(255,255,255,.85); margin-top: 16px; max-width: 46ch; }
+  .cta .nilai-grid { display: grid; gap: 12px; }
+  .cta .nilai-item { background: var(--krem); color: var(--tinta); border-radius: 16px; padding: 16px 20px; }
+  .cta .nilai-item b { color: var(--teal); display: block; }
+  .cta .nilai-item span { font-size: 15px; color: var(--abu); }
+  .cta .hero-aksi { justify-content: flex-start; margin-top: 30px; }
+  .cta .tombol-kedua { background: transparent; color: var(--putih); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); }
+
+  /* ===== Footer ===== */
+  footer { padding: 72px 0 40px; }
+  .kaki { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 40px; }
+  .kaki h4 { margin: 0 0 14px; font-size: 15px; color: var(--teal); }
+  .kaki ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+  .kaki a { text-decoration: none; color: var(--abu); }
+  .kaki a:hover { color: var(--teal); }
+  .kaki p { font-size: 15px; color: var(--abu); margin-top: 14px; max-width: 34ch; }
+  .kaki-bawah { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--garis); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 14px; color: var(--abu); }
+
+  /* ===== Responsif ===== */
+  @media (max-width: 1000px) {
+    .nav-tautan { display: none; }
+    .fitur-grid { grid-template-columns: repeat(2, 1fr); }
+    .kasus, .baris, .cta { grid-template-columns: 1fr; }
+    .kasus { padding: 40px 28px; }
+    .baris.balik .gambar { order: 0; }
+    .dasbor { grid-template-columns: 1fr; }
+    .samping { display: none; }
+    .paket-grid { grid-template-columns: 1fr; }
+    .langkah-grid { grid-template-columns: repeat(2, 1fr); row-gap: 48px; }
+    .kaki { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .bagian { padding-block: 80px; }
+    .masuk { display: none; }
+    .panggung { height: auto; display: grid; gap: 14px; padding-bottom: 0; }
+    .kain-tumpuk { display: none; }
+    .kartu-apung { position: static; width: 100%; transform: none; }
+    .fitur-grid, .langkah-grid, .kaki { grid-template-columns: 1fr; }
+    .isi { padding: 22px 18px; }
+    .cta { padding: 48px 24px; }
+    .gambar { padding: 24px; min-height: 0; }
+    .stok-kartu + .stok-kartu { margin-left: 0; margin-top: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Prototype — data pada halaman ini adalah contoh ilustrasi, bukan data riil. -->
+
+<header class="nav">
+  <div class="wadah">
+    <a class="logo" href="#" aria-label="SERAYA, ke beranda">
+      <img src="../../assets/seraya-logo.webp" alt="">
+    </a>
+    <nav aria-label="Navigasi utama">
+      <ul class="nav-tautan">
+        <li><a href="#fitur">Fitur</a></li>
+        <li><a href="#cara-kerja">Cara kerja</a></li>
+        <li><a href="#penyedia">Untuk penyedia</a></li>
+        <li><a href="#dampak">Dampak</a></li>
+      </ul>
+    </nav>
+    <div class="nav-aksi">
+      <a class="masuk" href="#">Masuk</a>
+      <a class="tombol tombol-utama" href="#">Daftar</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wadah">
+      <span class="status">Pengadaan kain untuk UMKM kreatif</span>
+      <h1>Setiap serat punya daya.</h1>
+      <p class="lead">Stok kain dari satu penyedia sering tidak cukup. SERAYA menggabungkan stok yang cocok dari beberapa penyedia menjadi satu paket pasokan untuk kebutuhan produksimu.</p>
+      <div class="hero-aksi">
+        <a class="tombol tombol-utama" href="#">Cari material</a>
+        <a class="tombol tombol-kedua" href="#">Tawarkan stok kain</a>
+      </div>
+
+      <div class="panggung" aria-label="Contoh paket pasokan">
+        <div class="kain-tumpuk" aria-hidden="true">
+          <div class="lembar"></div><div class="lembar"></div><div class="lembar"></div><div class="lembar"></div>
+        </div>
+
+        <div class="kartu-apung ka-kebutuhan">
+          <div class="label">Kebutuhan pengrajin</div>
+          <div class="nilai">10 kg</div>
+          <div class="catatan">Kain jeans tebal untuk produksi tas</div>
+        </div>
+
+        <div class="kartu-apung ka-penyedia">
+          <div class="label">Penyedia dalam paket</div>
+          <div class="nilai">3 penyedia</div>
+          <div class="catatan">Semua lolos syarat wajib</div>
+        </div>
+
+        <div class="kartu-apung ka-paket">
+          <div class="label">Paket rekomendasi</div>
+          <div class="nilai">Terpenuhi 10 dari 10 kg</div>
+          <div class="bar" role="img" aria-label="Penyedia A 4 kg, penyedia B 3 kg, penyedia C 3 kg">
+            <span class="a"></span><span class="b"></span><span class="c"></span>
+          </div>
+          <div class="bar-legenda">
+            <span><i style="background:var(--teal)"></i>Penyedia A, 4 kg</span>
+            <span><i style="background:var(--teal-logo)"></i>Penyedia B, 3 kg</span>
+            <span><i style="background:var(--merah)"></i>Penyedia C, 3 kg</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fitur -->
+  <section class="bagian" id="fitur">
+    <div class="wadah">
+      <div class="fitur-kepala">
+        <h2 class="judul-bagian">Dari mencari kain sampai memesan, di satu tempat.</h2>
+        <p class="lead">Bukan sekadar katalog. SERAYA membandingkan spesifikasi dan stok untukmu, lalu menjelaskan kenapa sebuah paket direkomendasikan.</p>
+      </div>
+      <div class="fitur-grid">
+        <article class="fitur">
+          <div class="ikon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+          <h3>Material Marketplace</h3>
+          <p>Cari dan saring penawaran kain berdasarkan jenis, ketebalan, ukuran, kondisi, dan lokasi.</p>
+        </article>
+        <article class="fitur">
+          <div class="ikon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11"/></svg></div>
+          <h3>Kebutuhan material</h3>
+          <p>Tulis kebutuhanmu dan tandai mana yang wajib sama, mana yang boleh mirip.</p>
+        </article>
+        <article class="fitur inti">
+          <div class="ikon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="8.5" y="14" width="7" height="7" rx="2"/></svg></div>
+          <h3>Collective Fabric Matching</h3>
+          <p>Gabungkan stok dari beberapa penyedia yang cocok menjadi satu paket yang memenuhi kebutuhan.</p>
+        </article>
+        <article class="fitur">
+          <div class="ikon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-4 16-4-7-8-1Z"/></svg></div>
+          <h3>Permintaan pengadaan</h3>
+          <p>Kirim permintaan ke semua penyedia dalam paket dan pantau siapa yang sudah menerima.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contoh kasus -->
+  <section class="bagian" style="padding-top:0">
+    <div class="wadah">
+      <div class="kasus">
+        <div>
+          <h2 class="judul-bagian">Butuh 10 kg, tapi tak ada yang punya 10 kg.</h2>
+          <p class="lead">Penyedia A, B, dan C masing-masing hanya punya sedikit stok jeans tebal. Sendiri-sendiri tidak cukup. Digabung, kebutuhanmu terpenuhi.</p>
+          <p class="catatan-kecil">Penyedia D tidak dimasukkan karena jenis kainnya berbeda. Syarat wajib tidak bisa ditukar dengan skor tinggi di atribut lain.</p>
+        </div>
+        <div>
+          <ul class="penyedia-daftar">
+            <li><span class="huruf">A</span><div><div class="nama">Jeans tebal</div><div class="rinci">Stok 4 kg</div></div><div class="ambil">4 kg<small>diambil semua</small></div></li>
+            <li><span class="huruf">B</span><div><div class="nama">Jeans tebal</div><div class="rinci">Stok 3 kg</div></div><div class="ambil">3 kg<small>diambil semua</small></div></li>
+            <li><span class="huruf">C</span><div><div class="nama">Jeans tebal</div><div class="rinci">Stok 5 kg</div></div><div class="ambil">3 kg<small>sisa 2 kg</small></div></li>
+            <li class="tolak"><span class="huruf">D</span><div><div class="nama">Katun tipis</div><div class="rinci">Stok 10 kg</div></div><div class="ambil">Tidak sesuai jenis</div></li>
+          </ul>
+          <div class="total"><span>Total paket</span><span>10 kg dari 3 penyedia</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section class="bagian" style="padding-top:0">
+    <div class="wadah tengah">
+      <h2 class="judul-bagian">Bandingkan paket, lihat alasannya.</h2>
+      <p class="lead">Setiap paket menunjukkan jumlah dari tiap penyedia, seberapa cocok materialnya, dan peringatan kalau kebutuhan baru terpenuhi sebagian.</p>
+
+      <div class="bingkai">
+        <div class="bingkai-atas">
+          <div class="titik" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span>Dashboard pengrajin</span>
+          <span class="lencana">Data contoh</span>
+        </div>
+        <div class="dasbor">
+          <nav class="samping" aria-label="Menu dashboard (contoh)">
+            <a href="#">Beranda</a>
+            <a href="#">Kebutuhan saya</a>
+            <a href="#" aria-current="page">Paket rekomendasi</a>
+            <a href="#">Marketplace</a>
+            <a href="#">Permintaan</a>
+          </nav>
+          <div class="isi">
+            <div class="kebutuhan-aktif">
+              <div>
+                <h3>Jeans tebal, 10 kg</h3>
+                <p>Untuk produksi 40 tas selempang</p>
+                <div class="syarat">
+                  <span>Wajib: jenis jeans</span>
+                  <span>Wajib: ketebalan tebal</span>
+                  <span>Wajib: warna seragam</span>
+                  <span class="pref">Preferensi: dekat Surakarta</span>
+                </div>
+              </div>
+              <span class="lencana">3 paket ditemukan</span>
+            </div>
+            <div class="paket-grid">
+              <article class="paket utama">
+                <div class="paket-kepala">Paket 1 <span class="pita penuh">Terpenuhi</span></div>
+                <div class="kuantitas">10 kg <small>dari 10 kg</small></div>
+                <ul><li><span>Penyedia A</span><b>4 kg</b></li><li><span>Penyedia B</span><b>3 kg</b></li><li><span>Penyedia C</span><b>3 kg</b></li></ul>
+                <p class="alasan">Satu-satunya paket yang memenuhi seluruh kebutuhan. Semua material lolos syarat wajib.</p>
+                <a class="tombol tombol-utama" href="#">Pilih paket ini</a>
+              </article>
+              <article class="paket">
+                <div class="paket-kepala">Paket 2 <span class="pita sebagian">Sebagian</span></div>
+                <div class="kuantitas">9 kg <small>dari 10 kg</small></div>
+                <ul><li><span>Penyedia C</span><b>5 kg</b></li><li><span>Penyedia A</span><b>4 kg</b></li></ul>
+                <p class="alasan">Lebih sederhana, cukup 2 penyedia. Kurang 1 kg dari kebutuhan.</p>
+                <a class="tombol tombol-kedua" href="#">Lihat rincian</a>
+              </article>
+              <article class="paket">
+                <div class="paket-kepala">Paket 3 <span class="pita sebagian">Sebagian</span></div>
+                <div class="kuantitas">8 kg <small>dari 10 kg</small></div>
+                <ul><li><span>Penyedia C</span><b>5 kg</b></li><li><span>Penyedia B</span><b>3 kg</b></li></ul>
+                <p class="alasan">Kedua penyedia berada di area yang sama. Kurang 2 kg dari kebutuhan.</p>
+                <a class="tombol tombol-kedua" href="#">Lihat rincian</a>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cara kerja -->
+  <section class="bagian" id="cara-kerja" style="padding-top:0">
+    <div class="wadah">
+      <h2 class="judul-bagian">Cara kerjanya</h2>
+      <div class="langkah-grid">
+        <div class="langkah"><h3>Unggah stok kain</h3><p>Penyedia mencatat jenis, ukuran, ketebalan, jumlah, dan lokasi kain.</p><span class="siapa">Penyedia</span></div>
+        <div class="langkah"><h3>Tulis kebutuhan</h3><p>Pengrajin menentukan spesifikasi, jumlah, dan syarat yang wajib dipenuhi.</p><span class="siapa">Pengrajin</span></div>
+        <div class="langkah"><h3>Pilih paket</h3><p>Sistem menyaring, mencocokkan, dan menyusun beberapa alternatif paket.</p><span class="siapa">Sistem dan pengrajin</span></div>
+        <div class="langkah"><h3>Konfirmasi permintaan</h3><p>Setiap penyedia menerima atau menolak bagiannya. Stok diperiksa ulang sebelum disepakati.</p><span class="siapa">Penyedia</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bergantian -->
+  <section class="bagian" style="padding-top:0">
+    <div class="wadah">
+      <div class="baris" id="penyedia">
+        <div class="gambar">
+          <div class="tumpuk">
+            <div class="stok-kartu">
+              <div class="judul-kecil">Kain kanvas sisa produksi</div>
+              <div class="rinci">6 kg, ketebalan sedang, Surakarta</div>
+              <div class="permintaan"><span>Permintaan baru</span><span>2 kg</span></div>
+            </div>
+            <div class="stok-kartu">
+              <div class="judul-kecil">Kebutuhan pasar minggu ini</div>
+              <div class="rinci">Kanvas dan jeans paling banyak dicari</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h2 class="judul-bagian">Stok sisa jadi peluang baru.</h2>
+          <p class="lead">Penjahit dan konveksi sering menyimpan kain sisa yang masih layak pakai. Di SERAYA, stok itu bisa ditemukan oleh pengrajin yang memang membutuhkannya.</p>
+          <ul class="poin">
+            <li>Catat stok sekali, perbarui kapan saja.</li>
+            <li>Terima permintaan dan putuskan sendiri jumlah yang dilepas.</li>
+            <li>Lihat jenis kain yang sedang banyak dicari.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="baris balik" id="dampak">
+        <div class="gambar hangat">
+          <div class="dampak">
+            <div class="dampak-item"><div class="angka">10 kg</div><div class="ket">kain diterima pengrajin</div></div>
+            <div class="dampak-item"><div class="angka">3 penyedia</div><div class="ket">ikut memasok satu kebutuhan</div></div>
+            <p class="dampak-catatan">Contoh tampilan Circular Impact Tracker. Angka hanya tercatat setelah serah terima dan pemanfaatan dikonfirmasi.</p>
+          </div>
+        </div>
+        <div>
+          <h2 class="judul-bagian">Dampak yang tercatat, bukan sekadar klaim.</h2>
+          <p class="lead">Circular Impact Tracker mencatat material yang benar-benar sudah diserahterimakan dan dimanfaatkan kembali, berdasarkan konfirmasi pengguna.</p>
+          <ul class="poin">
+            <li>Berat material yang diterima dan digunakan ulang.</li>
+            <li>Jumlah kebutuhan yang terpenuhi lewat paket gabungan.</li>
+            <li>Mendukung SDG 8 dan SDG 12.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bagian" style="padding-top:0">
+    <div class="wadah">
+      <div class="cta">
+        <div>
+          <h2>Mulai dari satu kebutuhan.</h2>
+          <p>Tulis kain yang kamu cari, atau tawarkan stok yang kamu punya. Uji coba awal berfokus di Surakarta dan sekitarnya.</p>
+          <div class="hero-aksi">
+            <a class="tombol tombol-utama" href="#">Daftar sebagai pengrajin</a>
+            <a class="tombol tombol-kedua" href="#">Daftar sebagai penyedia</a>
+          </div>
+        </div>
+        <div class="nilai-grid">
+          <div class="nilai-item"><b>Pemberdayaan ekonomi</b><span>Akses bahan baku yang lebih mudah bagi UMKM.</span></div>
+          <div class="nilai-item"><b>Pengadaan cerdas</b><span>Bandingkan dan gabungkan pasokan sesuai kebutuhan.</span></div>
+          <div class="nilai-item"><b>Ekonomi sirkular</b><span>Kain layak pakai tidak berakhir terbuang.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wadah">
+    <div class="kaki">
+      <div>
+        <a class="logo" href="#" aria-label="SERAYA"><img src="../../assets/seraya-logo.webp" alt=""></a>
+        <p>Serat dan daya. Platform pengadaan material tekstil untuk UMKM kreatif.</p>
+      </div>
+      <div><h4>Produk</h4><ul><li><a href="#fitur">Fitur</a></li><li><a href="#cara-kerja">Cara kerja</a></li><li><a href="#">Marketplace</a></li></ul></div>
+      <div><h4>Pengguna</h4><ul><li><a href="#">Pengrajin dan UMKM</a></li><li><a href="#penyedia">Penyedia material</a></li><li><a href="#dampak">Dampak</a></li></ul></div>
+      <div><h4>Tim</h4><ul><li><a href="#">JARtim</a></li><li><a href="#">Universitas Muhammadiyah Surakarta</a></li></ul></div>
+    </div>
+    <div class="kaki-bawah">
+      <span>SERAYA, prototype untuk Techcomfest 2027</span>
+      <span>Data pada halaman ini adalah contoh ilustrasi.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/* Token desain SERAYA — palet 60-30-10 dari README (Desain UI/UX) */
+@theme {
+    --font-sans: 'Plus Jakarta Sans', Tahoma, ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Young Serif', Georgia, ui-serif, serif;
+
+    --color-krem: #FAF7F2;          /* 60% — latar utama */
+    --color-biru: #BFDDE2;          /* 30% — card, panel, filter */
+    --color-biru-tipis: #E4F0F2;
+    --color-teal: #2F5E6B;          /* judul dan teks penting, dari logo */
+    --color-teal-logo: #86B3BF;
+    --color-merah: #E53935;         /* 10% — aksen dan highlight */
+    --color-merah-tombol: #C62828;  /* tombol bertulisan putih (kontras ~5.6:1) */
+    --color-merah-tua: #A91F1F;
+    --color-tinta: #22312F;         /* teks isi */
+    --color-abu: #5B6B6E;
+    --color-garis: #D9E6E8;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-krem font-sans text-lg leading-relaxed text-tinta antialiased;
+    }
+
+    h1, h2, h3 {
+        @apply font-serif font-normal leading-[1.12] tracking-[-0.01em] text-teal;
+    }
+
+    :focus-visible {
+        @apply rounded-md outline-3 outline-offset-3 outline-merah;
+    }
+}
+
+@layer components {
+    /* Lembar kain bermotif kawung pada hero */
+    .motif-kawung {
+        background-color: var(--color-merah);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23F28B82' fill-opacity='.55'%3E%3Cellipse cx='24' cy='12' rx='6' ry='10'/%3E%3Cellipse cx='24' cy='36' rx='6' ry='10'/%3E%3Cellipse cx='12' cy='24' rx='10' ry='6'/%3E%3Cellipse cx='36' cy='24' rx='10' ry='6'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='2.5' fill='%23FAF7F2'/%3E%3C/svg%3E");
+    }
+
+    /* Satu-satunya animasi otomatis: bar paket terisi saat halaman dibuka */
+    @media (prefers-reduced-motion: no-preference) {
+        .bar-isi {
+            transform-origin: left;
+            animation: bar-isi 1s cubic-bezier(.2, .8, .2, 1) both;
+        }
+
+        @keyframes bar-isi {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+    }
+}

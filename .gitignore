@@ -28,3 +28,10 @@ desktop.ini
 .idea/
 .vscode/
 *.swp
+
+# Laravel
+/storage/pail
+/public/fonts-manifest.dev.json
+/.phpunit.cache
+.phpunit.result.cache
+/auth.json
