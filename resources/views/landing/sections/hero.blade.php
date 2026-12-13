@@ -1,60 +1,86 @@
-<section class="bg-linear-to-b from-biru-tipis from-0% to-krem to-62% pt-22 text-center">
+{{--
+    Hero: susunannya mengikuti video referensi (judul besar dengan dua stiker,
+    deretan kartu yang dikipas, lalu "pijakan" di bawahnya). Pijakannya di sini
+    adalah gulungan kain 3D (resources/js/kain-gulung.js) yang terbentang ke
+    bawah halaman saat di-scroll.
+--}}
+<section class="relative z-[2] overflow-x-clip pt-34 pb-10 text-center sm:pt-38">
+    {{-- Kancing yang melayang pelan, pengganti kupu-kupu di video --}}
+    <div class="pointer-events-none absolute inset-x-0 top-24 bottom-0" aria-hidden="true">
+    @foreach ([
+        // posisi, ukuran, warna, jumlah lubang, durasi, arah, sembunyi di layar kecil
+        ['top-[30%] left-[8%]', 'size-9', 'text-merah', 4, '9s', 'normal', true],
+        ['top-[6%] right-[7%]', 'size-7', 'text-teal', 2, '11s', 'reverse', true],
+        ['top-[12%] left-[16%]', 'size-5', 'text-teal-logo', 2, '8s', 'normal', true],
+        ['top-[46%] right-[11%]', 'size-10', 'text-merah-tombol', 4, '12s', 'reverse', true],
+        ['top-[58%] left-[4%]', 'size-6', 'text-teal', 4, '10s', 'normal', true],
+        ['top-[13%] right-[26%]', 'size-4', 'text-merah', 2, '7s', 'reverse', true],
+        ['top-[70%] right-[4%]', 'size-7', 'text-teal-logo', 4, '13s', 'normal', true],
+        ['top-[3%] left-[38%]', 'size-4', 'text-merah', 4, '9.5s', 'reverse', true],
+        ['top-[40%] left-[20%]', 'size-5', 'text-merah-tombol', 2, '11.5s', 'normal', true],
+        ['top-[4%] left-[5%]', 'size-6', 'text-teal-logo', 4, '10.5s', 'reverse', false],
+        ['top-[34%] right-[3%]', 'size-5', 'text-merah', 2, '8.5s', 'normal', false],
+    ] as [$posisi, $ukuran, $warna, $lubang, $durasi, $arah, $hanyaLebar])
+        <svg class="kancing-melayang absolute {{ $posisi }} {{ $ukuran }} {{ $warna }} {{ $hanyaLebar ? 'hidden md:block' : '' }}"
+             style="animation-duration: {{ $durasi }}; animation-direction: {{ $arah }}; animation-delay: -{{ $loop->index * 1.3 }}s"
+             viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" fill="currentColor"/>
+            <circle cx="20" cy="20" r="13" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="1.5"/>
+            <g fill="#fff" fill-opacity=".85">
+                @if ($lubang === 4)
+                    <circle cx="15.5" cy="15.5" r="2.2"/><circle cx="24.5" cy="15.5" r="2.2"/><circle cx="15.5" cy="24.5" r="2.2"/><circle cx="24.5" cy="24.5" r="2.2"/>
+                @else
+                    <circle cx="16" cy="20" r="2.4"/><circle cx="24" cy="20" r="2.4"/>
+                @endif
+            </g>
+        </svg>
+    @endforeach
+    </div>
+
     <div class="mx-auto w-[min(1160px,100%-48px)]">
-        <span class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[15px] font-semibold text-teal ring-1 ring-garis ring-inset">
-            <span class="size-2 rounded-full bg-merah" aria-hidden="true"></span>
-            Pengadaan kain untuk UMKM kreatif
-        </span>
+        <h1 class="mx-auto max-w-[18ch] text-[clamp(42px,6.6vw,84px)] lg:max-w-none">
+            <span class="stiker stiker-merah muncul-stiker [--putar:-3deg]">Gabungkan</span>
+            <span class="muncul-naik mt-2 block">Kain dari banyak penyedia</span>
+            <span class="stiker stiker-biru muncul-stiker mt-3 [--putar:2deg] [animation-delay:.55s]">jadi satu paket!</span>
+        </h1>
 
-        <h1 class="mx-auto mt-6 max-w-[14ch] text-[clamp(44px,7vw,84px)]">Setiap serat punya daya.</h1>
-
-        <p class="mx-auto mt-5.5 max-w-[58ch] text-[19px] text-abu">
-            Stok kain dari satu penyedia sering tidak cukup. SERAYA menggabungkan stok yang cocok dari beberapa penyedia menjadi satu paket pasokan untuk kebutuhan produksimu.
+        <p class="muncul-naik mx-auto mt-6 max-w-[46ch] text-[19px] text-abu [animation-delay:.75s]">
+            Setiap serat punya daya. SERAYA mencocokkan stok kain dari beberapa penyedia sampai kebutuhan produksi UMKM kreatifmu terpenuhi.
         </p>
 
-        <div class="mt-8.5 flex flex-wrap justify-center gap-3">
+        <div class="muncul-naik mt-8 flex flex-wrap justify-center gap-3 [animation-delay:.9s]">
             <x-button href="#">Cari material</x-button>
             <x-button href="#" variant="kedua">Tawarkan stok kain</x-button>
         </div>
 
-        {{-- Visual paket pasokan: tumpukan kain + kartu data contoh --}}
-        <div class="relative mt-18 grid gap-3.5 sm:block sm:h-[460px]" aria-label="Contoh paket pasokan">
-            <div class="absolute inset-x-[12%] top-10 bottom-0 hidden content-end sm:grid" aria-hidden="true">
-                <div class="mx-[14%] -mt-7 h-23 rounded-t-[22px] bg-teal-logo shadow-[0_-6px_18px_rgba(34,49,47,.08)]"></div>
-                <div class="mx-[8%] -mt-7 h-23 rounded-t-[22px] bg-biru shadow-[0_-6px_18px_rgba(34,49,47,.08)]"></div>
-                <div class="motif-kawung mx-[3%] -mt-7 h-23 rounded-t-[22px] shadow-[0_-6px_18px_rgba(34,49,47,.08)]"></div>
-                <div class="-mt-7 h-[150px] rounded-t-[22px] bg-teal shadow-[0_-6px_18px_rgba(34,49,47,.08)]"></div>
-            </div>
+        {{-- Potongan contoh kain (tanpa bingkai) yang dikipas di atas gulungan --}}
+        <div class="relative mx-auto mt-10 h-[190px] w-[min(640px,100%)] sm:h-[230px]">
+            @foreach ([
+                ['kelas' => 'kain-denim', 'nama' => 'Jeans tebal', 'x' => '-150%', 'y' => '26px', 'r' => '-11deg'],
+                ['kelas' => 'kain-lurik', 'nama' => 'Lurik', 'x' => '-52%', 'y' => '4px', 'r' => '-3.5deg'],
+                ['kelas' => 'motif-kawung', 'nama' => 'Katun kawung', 'x' => '48%', 'y' => '6px', 'r' => '4deg'],
+                ['kelas' => 'kain-kanvas', 'nama' => 'Kanvas', 'x' => '146%', 'y' => '28px', 'r' => '11deg'],
+            ] as $i => $k)
+                <figure class="kartu-kipas absolute bottom-0 left-1/2 w-[clamp(78px,21vw,138px)]"
+                        style="--x: {{ $k['x'] }}; --y: {{ $k['y'] }}; --r: {{ $k['r'] }}; animation-delay: {{ .95 + $i * .08 }}s">
+                    <div class="potongan-kain {{ $k['kelas'] }} aspect-[4/5]"></div>
+                    <figcaption class="mt-2 text-[11px] font-semibold whitespace-nowrap text-teal sm:text-sm">{{ $k['nama'] }}</figcaption>
+                </figure>
+            @endforeach
 
-            @php
-                $kartu = 'rounded-[18px] bg-white p-5 text-left shadow-[0_18px_40px_-18px_rgba(47,94,107,.45)] ring-1 ring-garis ring-inset sm:absolute sm:w-[250px]';
-            @endphp
-
-            <div class="{{ $kartu }} sm:top-[30px] sm:left-[2%]">
-                <div class="text-sm font-medium text-abu">Kebutuhan pengrajin</div>
-                <div class="mt-1 font-serif text-3xl leading-tight text-teal">10 kg</div>
-                <div class="mt-1.5 text-sm text-abu">Kain jeans tebal untuk produksi tas</div>
+            <div class="penanda penanda-kiri muncul-naik absolute top-0 left-0 hidden -translate-x-[62%] items-end gap-1 lg:flex [animation-delay:1.35s]">
+                <span class="stiker-kecil -rotate-6">Stok sisa produksi</span>
+                <svg class="mb-[-22px] h-10 w-12 text-teal" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6c14 0 26 6 32 26"/><path d="m29 27 7 6 4-9"/></svg>
             </div>
-
-            <div class="{{ $kartu }} sm:top-[70px] sm:right-[2%]">
-                <div class="text-sm font-medium text-abu">Penyedia dalam paket</div>
-                <div class="mt-1 font-serif text-3xl leading-tight text-teal">3 penyedia</div>
-                <div class="mt-1.5 text-sm text-abu">Semua lolos syarat wajib</div>
+            <div class="penanda penanda-kanan muncul-naik absolute right-0 bottom-14 hidden translate-x-[92%] flex-row-reverse items-start gap-1 lg:flex [animation-delay:1.45s]">
+                <span class="stiker-kecil rotate-3">Dari banyak penyedia</span>
+                <svg class="mt-[-26px] h-10 w-12 -scale-x-100 text-teal" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 34c14 0 26-6 32-26"/><path d="m29 13 7-6 4 9"/></svg>
             </div>
+        </div>
 
-            <div class="{{ $kartu }} sm:bottom-10 sm:left-1/2 sm:w-[min(520px,90%)] sm:-translate-x-1/2">
-                <div class="text-sm font-medium text-abu">Paket rekomendasi</div>
-                <div class="mt-1 font-serif text-3xl leading-tight text-teal">Terpenuhi 10 dari 10 kg</div>
-                <div class="mt-3.5 flex h-3.5 gap-[3px] overflow-hidden rounded-full bg-biru-tipis" role="img" aria-label="Penyedia A 4 kg, penyedia B 3 kg, penyedia C 3 kg">
-                    <span class="bar-isi block flex-4 bg-teal"></span>
-                    <span class="bar-isi block flex-3 bg-teal-logo [animation-delay:.35s]"></span>
-                    <span class="bar-isi block flex-3 bg-merah [animation-delay:.7s]"></span>
-                </div>
-                <div class="mt-3 flex flex-wrap gap-x-4.5 gap-y-1.5 text-sm text-abu">
-                    <span><i class="mr-1.5 inline-block size-2.5 rounded-[3px] bg-teal"></i>Penyedia A, 4 kg</span>
-                    <span><i class="mr-1.5 inline-block size-2.5 rounded-[3px] bg-teal-logo"></i>Penyedia B, 3 kg</span>
-                    <span><i class="mr-1.5 inline-block size-2.5 rounded-[3px] bg-merah"></i>Penyedia C, 3 kg</span>
-                </div>
-            </div>
+        {{-- Titik awal gulungan. Fallback statis (tanpa WebGL / reduced motion) digambar dengan CSS. --}}
+        <div data-kain-anchor class="relative mt-6 sm:mt-8 h-[var(--gulung-d)] [--gulung-d:96px] sm:[--gulung-d:120px]">
+            <div class="gulungan-statis absolute inset-y-0 left-1/2 w-[var(--kain-w)] -translate-x-1/2" aria-hidden="true"></div>
         </div>
     </div>
 </section>

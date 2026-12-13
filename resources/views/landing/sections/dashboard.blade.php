@@ -1,4 +1,4 @@
-<section class="pb-20 text-center sm:pb-28">
+<section class="relative z-[2] pb-20 text-center sm:pb-28">
     <div class="mx-auto w-[min(1160px,100%-48px)]">
         <h2 class="mx-auto max-w-[18ch] text-[clamp(32px,4vw,46px)]">Bandingkan paket, lihat alasannya.</h2>
         <p class="mx-auto mt-4 max-w-[58ch] text-abu">Setiap paket menunjukkan jumlah dari tiap penyedia, seberapa cocok materialnya, dan peringatan kalau kebutuhan baru terpenuhi sebagian.</p>

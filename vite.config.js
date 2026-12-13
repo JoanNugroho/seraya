@@ -19,6 +19,10 @@ export default defineConfig({
         }),
         tailwindcss(),
     ],
+    build: {
+        // Three.js (~134 kB gzip) dimuat terpisah, hanya saat gulungan kain 3D dipakai.
+        chunkSizeWarningLimit: 600,
+    },
     server: {
         watch: {
             ignored: ['**/storage/framework/views/**'],

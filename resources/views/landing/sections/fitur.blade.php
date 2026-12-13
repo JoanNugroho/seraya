@@ -1,4 +1,4 @@
-<section id="fitur" class="py-20 sm:py-28">
+<section id="fitur" class="relative z-[2] py-20 sm:py-28">
     <div class="mx-auto w-[min(1160px,100%-48px)]">
         <div class="flex flex-wrap items-end justify-between gap-8">
             <h2 class="max-w-[18ch] text-[clamp(32px,4vw,46px)]">Dari mencari kain sampai memesan, di satu tempat.</h2>

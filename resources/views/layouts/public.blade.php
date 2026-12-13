@@ -7,11 +7,15 @@
         <meta name="description" content="@yield('description', 'SERAYA: platform pengadaan material tekstil untuk UMKM kreatif dengan Collective Fabric Matching.')">
 
         @fonts
+        {{-- Cabinet Grotesk (Fontshare, lisensi gratis ITF) khusus untuk header --}}
+        <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap">
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body>
-        <header class="sticky top-0 z-20 border-b border-teal/10 bg-krem/90 backdrop-blur">
-            <div class="mx-auto grid h-19 w-[min(1160px,100%-48px)] grid-cols-[1fr_auto_1fr] items-center gap-x-6">
+        {{-- Bar putih mengambang; sedikit mengecil saat di-scroll (lihat app.css dan app.js) --}}
+        <header data-header class="header-utama sticky top-0 z-20 -mb-19">
+            <div class="header-isi mx-auto grid font-nav h-19 w-[min(1160px,100%-48px)] grid-cols-[1fr_auto_1fr] items-center gap-x-6">
                 <a href="{{ route('landing') }}" aria-label="SERAYA, ke beranda" class="justify-self-start">
                     <x-logo />
                 </a>
@@ -20,15 +24,15 @@
                     <ul class="nav-glide flex gap-1.5">
                         @foreach (['#fitur' => 'Fitur', '#cara-kerja' => 'Cara kerja', '#penyedia' => 'Untuk penyedia', '#dampak' => 'Dampak'] as $href => $label)
                             <li>
-                                <a href="{{ $href }}" class="block rounded-full px-3.5 py-2.5 text-[15px] leading-normal font-semibold tracking-[0.005em] no-underline hover:bg-biru-tipis">{{ $label }}</a>
+                                <a href="{{ $href }}" class="block rounded-full px-4 py-2.5 text-[19px] leading-normal font-bold tracking-[-0.01em] text-tinta no-underline hover:bg-biru-tipis">{{ $label }}</a>
                             </li>
                         @endforeach
                     </ul>
                 </nav>
 
                 <div class="col-start-3 flex items-center gap-2.5 justify-self-end">
-                    <a href="#" class="hidden px-3 py-2.5 text-[15px] font-semibold tracking-[0.01em] text-teal no-underline sm:block">Masuk</a>
-                    <x-button href="#" size="sm" class="text-[15px]! tracking-[0.01em]"><span class="block [text-box:trim-both_cap_alphabetic]">Daftar</span></x-button>
+                    <a href="#" class="hidden px-3 py-2.5 text-[19px] font-bold tracking-[0.01em] text-teal no-underline sm:block">Masuk</a>
+                    <x-button href="#" size="sm" class="text-[19px]! px-6! tracking-[0.01em]"><span class="block [text-box:trim-both_cap_alphabetic]">Daftar</span></x-button>
                 </div>
             </div>
         </header>
@@ -37,7 +41,7 @@
             @yield('content')
         </main>
 
-        <footer class="pt-18 pb-10">
+        <footer data-kain-akhir class="relative z-[2] pt-18 pb-10">
             <div class="mx-auto w-[min(1160px,100%-48px)]">
                 <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
                     <div>

@@ -2,7 +2,7 @@
     $poin = 'relative pl-7.5 before:absolute before:top-[9px] before:left-0 before:size-3.5 before:rounded before:bg-biru before:shadow-[inset_0_0_0_3px_var(--color-teal-logo)]';
 @endphp
 
-<section class="pb-20 sm:pb-28">
+<section class="relative z-[2] pb-20 sm:pb-28">
     <div class="mx-auto grid w-[min(1160px,100%-48px)] gap-28">
         <div id="penyedia" class="grid items-center gap-12 lg:grid-cols-2 lg:gap-18">
             <div class="grid min-h-[380px] place-items-center rounded-[28px] bg-biru p-6 sm:p-10">

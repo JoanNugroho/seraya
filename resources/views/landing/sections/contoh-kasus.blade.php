@@ -1,6 +1,6 @@
-<section class="pb-20 sm:pb-28">
+<section class="relative z-[2] pb-20 sm:pb-28">
     <div class="mx-auto w-[min(1160px,100%-48px)]">
-        <div class="grid items-center gap-14 rounded-[28px] bg-white px-7 py-10 lg:grid-cols-[1fr_1.15fr] lg:p-16">
+        <div class="grid items-center gap-14 rounded-[28px] bg-white px-7 py-10 outline-2 outline-dashed -outline-offset-10 outline-biru lg:grid-cols-[1fr_1.15fr] lg:p-16">
             <div>
                 <h2 class="max-w-[18ch] text-[clamp(32px,4vw,46px)]">Butuh 10 kg, tapi tak ada yang punya 10 kg.</h2>
                 <p class="mt-4 max-w-[58ch] text-[17px] text-abu">Penyedia A, B, dan C masing-masing hanya punya sedikit stok jeans tebal. Sendiri-sendiri tidak cukup. Digabung, kebutuhanmu terpenuhi.</p>

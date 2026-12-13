@@ -1,6 +1,6 @@
-<section class="pb-20 sm:pb-28">
+<section class="relative z-[2] pb-20 sm:pb-28">
     <div class="mx-auto w-[min(1160px,100%-48px)]">
-        <div class="grid items-center gap-10 rounded-[28px] bg-teal px-6 py-12 text-white lg:grid-cols-[1.3fr_1fr] lg:px-16 lg:py-18">
+        <div class="grid items-center gap-10 rounded-[28px] bg-teal px-6 py-12 outline-2 outline-dashed -outline-offset-10 outline-white/35 text-white lg:grid-cols-[1.3fr_1fr] lg:px-16 lg:py-18">
             <div>
                 <h2 class="max-w-[16ch] text-[clamp(32px,4vw,48px)] text-white">Mulai dari satu kebutuhan.</h2>
                 <p class="mt-4 max-w-[46ch] text-white/85">Tulis kain yang kamu cari, atau tawarkan stok yang kamu punya. Uji coba awal berfokus di Surakarta dan sekitarnya.</p>
