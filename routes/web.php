@@ -9,6 +9,7 @@ use App\Http\Controllers\LandingController;
 use App\Http\Controllers\MarketplaceController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Provider;
+use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', LandingController::class)->name('landing');
@@ -31,6 +32,7 @@ Route::middleware('auth')->group(function () {
     // Material Marketplace: semua peran yang sudah login
     Route::get('/katalog', [MarketplaceController::class, 'index'])->name('marketplace.index');
     Route::get('/katalog/{offer}', [MarketplaceController::class, 'show'])->name('marketplace.show');
+    Route::post('/katalog/{offer}/laporkan', [ReportController::class, 'store'])->name('reports.store');
 
     // Penyedia material
     Route::middleware('role:provider')->prefix('penyedia')->name('provider.')->group(function () {
@@ -73,5 +75,19 @@ Route::middleware('auth')->group(function () {
     // Administrator
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/', Admin\DashboardController::class)->name('dashboard');
+
+        Route::resource('kategori', Admin\CategoryController::class)
+            ->parameters(['kategori' => 'category'])
+            ->except('show')
+            ->names('categories');
+
+        Route::get('pengguna', [Admin\UserController::class, 'index'])->name('users.index');
+        Route::get('pengguna/{user}', [Admin\UserController::class, 'show'])->name('users.show');
+        Route::patch('pengguna/{user}/status', [Admin\UserController::class, 'updateStatus'])->name('users.status');
+
+        Route::get('laporan', [Admin\ReportController::class, 'index'])->name('reports.index');
+        Route::get('laporan/{report}', [Admin\ReportController::class, 'show'])->name('reports.show');
+        Route::post('laporan/{report}/selesaikan', [Admin\ReportController::class, 'resolve'])->name('reports.resolve');
+        Route::post('laporan/{report}/abaikan', [Admin\ReportController::class, 'dismiss'])->name('reports.dismiss');
     });
 });

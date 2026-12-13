@@ -46,6 +46,12 @@ class MaterialOfferPolicy
         return $this->owns($user, $offer);
     }
 
+    /** Melaporkan penawaran: siapa saja yang bisa melihatnya, kecuali pemiliknya. */
+    public function report(User $user, MaterialOffer $offer): bool
+    {
+        return $offer->provider_id !== $user->id && $this->view($user, $offer);
+    }
+
     private function owns(User $user, MaterialOffer $offer): bool
     {
         return $user->isRole(UserRole::Provider) && $offer->provider_id === $user->id;

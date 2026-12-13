@@ -32,4 +32,19 @@
         <h2 class="mt-6 mb-2 text-xl">Deskripsi</h2>
         <p>{{ $offer->description }}</p>
     @endif
+
+    @can('report', $offer)
+        <details class="mt-10 max-w-xl" @if ($errors->has('reason')) open @endif>
+            <summary class="min-h-12 cursor-pointer">Laporkan penawaran ini</summary>
+            <form method="POST" action="{{ route('reports.store', $offer) }}" class="mt-3" novalidate>
+                @csrf
+                <x-form.select name="reason" label="Alasan" :options="array_combine(\App\Models\Report::REASONS, \App\Models\Report::REASONS)" required />
+                <div class="mb-4">
+                    <label for="report-description" class="mb-1 block font-semibold">Keterangan (opsional)</label>
+                    <textarea id="report-description" name="description" rows="3" class="block w-full rounded-lg border border-garis bg-white px-3 py-2">{{ old('description') }}</textarea>
+                </div>
+                <x-button type="submit" variant="kedua">Kirim laporan</x-button>
+            </form>
+        </details>
+    @endcan
 @endsection

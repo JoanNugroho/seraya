@@ -25,6 +25,10 @@
                         @elseif (auth()->user()->isRole(\App\Enums\UserRole::Buyer))
                             <a href="{{ route('buyer.needs.index') }}">Kebutuhan saya</a>
                             <a href="{{ route('buyer.procurement.index') }}">Permintaan saya</a>
+                        @elseif (auth()->user()->isAdmin())
+                            <a href="{{ route('admin.categories.index') }}">Kategori</a>
+                            <a href="{{ route('admin.users.index') }}">Pengguna</a>
+                            <a href="{{ route('admin.reports.index') }}">Laporan</a>
                         @endif
                         <a href="{{ route('profile.edit') }}">Profil</a>
                         <span class="text-abu">{{ auth()->user()->name }} ({{ auth()->user()->role->label() }})</span>

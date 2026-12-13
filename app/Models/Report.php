@@ -18,6 +18,15 @@ class Report extends Model
     /** @use HasFactory<ReportFactory> */
     use HasFactory;
 
+    /** Alasan laporan yang bisa dipilih pengguna. */
+    public const REASONS = [
+        'Informasi tidak sesuai',
+        'Foto tidak sesuai',
+        'Stok sudah tidak ada',
+        'Mencurigakan atau penipuan',
+        'Lainnya',
+    ];
+
     protected function casts(): array
     {
         return [
