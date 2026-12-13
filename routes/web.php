@@ -42,6 +42,11 @@ Route::middleware('auth')->group(function () {
             ->names('offers');
         Route::delete('penawaran/{offer}/foto/{image}', [Provider\MaterialOfferController::class, 'destroyImage'])
             ->name('offers.images.destroy');
+
+        // Permintaan pengadaan masuk
+        Route::get('permintaan', [Provider\ProcurementItemController::class, 'index'])->name('requests.index');
+        Route::post('permintaan/{item}/terima', [Provider\ProcurementItemController::class, 'accept'])->name('requests.accept');
+        Route::post('permintaan/{item}/tolak', [Provider\ProcurementItemController::class, 'reject'])->name('requests.reject');
     });
 
     // Pengrajin / UMKM pembeli
@@ -55,6 +60,14 @@ Route::middleware('auth')->group(function () {
         // Collective Fabric Matching
         Route::post('kebutuhan/{need}/matching', [Buyer\MatchingController::class, 'store'])->name('matching.store');
         Route::get('matching/{run}', [Buyer\MatchingController::class, 'show'])->name('matching.show');
+
+        // Permintaan pengadaan
+        Route::get('permintaan', [Buyer\ProcurementController::class, 'index'])->name('procurement.index');
+        Route::get('permintaan/{procurement}', [Buyer\ProcurementController::class, 'show'])->name('procurement.show');
+        Route::post('paket/{bundle}/permintaan', [Buyer\ProcurementController::class, 'store'])->name('procurement.store');
+        Route::post('permintaan/{procurement}/batal', [Buyer\ProcurementController::class, 'cancel'])->name('procurement.cancel');
+        Route::post('permintaan/{procurement}/cocokkan-ulang', [Buyer\ProcurementController::class, 'rematch'])->name('procurement.rematch');
+        Route::post('permintaan/{procurement}/paket/{bundle}', [Buyer\ProcurementController::class, 'append'])->name('procurement.append');
     });
 
     // Administrator

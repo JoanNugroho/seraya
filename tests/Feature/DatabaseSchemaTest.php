@@ -78,7 +78,7 @@ class DatabaseSchemaTest extends TestCase
         $request = ProcurementRequest::factory()->for($buyer, 'buyer')->for($need, 'need')->for($bundle, 'bundle')->create();
         $requestItem = ProcurementRequestItem::factory()->for($request, 'request')->for($offer, 'offer')->create();
 
-        $this->assertSame(['thickness' => 'tebal', 'uniform_color' => true], $need->fresh()->required_attributes);
+        $this->assertEquals(['thickness' => 'tebal', 'uniform_color' => true], $need->fresh()->required_attributes);
         $this->assertTrue($buyer->needs->contains($need));
         $this->assertTrue($need->matchingRuns->first()->bundles->first()->items->first()->is($item));
         $this->assertTrue($item->offer->is($offer));

@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Buyer;
 
 use App\Enums\NeedStatus;
+use App\Enums\ProcurementStatus;
 use App\Http\Controllers\Controller;
 use App\Models\MatchingRun;
 use App\Models\MaterialNeed;
+use App\Models\ProcurementRequest;
 use App\Services\Matching\CollectiveMatchingService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
@@ -35,10 +37,14 @@ class MatchingController extends Controller
         Gate::authorize('view', $run->need);
 
         $run->load(['need.category', 'bundles.items.offer.provider']);
+        $rematchFor = $run->matching_parameters['pencocokan_ulang']['permintaan_id'] ?? null;
 
         return view('matching.show', [
             'run' => $run,
             'need' => $run->need,
+            'rematchRequest' => $rematchFor ? ProcurementRequest::find($rematchFor) : null,
+            'activeRequest' => $run->need->procurementRequests()
+                ->whereIn('status', [ProcurementStatus::Pending, ProcurementStatus::PartiallyAccepted])->first(),
             'labels' => [
                 'kecocokan' => 'Kecocokan material', 'pemenuhan' => 'Pemenuhan jumlah', 'biaya' => 'Biaya',
                 'lokasi' => 'Lokasi', 'jumlah_penyedia' => 'Jumlah penyedia',

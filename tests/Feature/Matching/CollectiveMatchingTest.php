@@ -45,6 +45,10 @@ class CollectiveMatchingTest extends TestCase
             'color' => 'biru',
             'pattern' => 'polos',
             'price' => 20000,
+            // Nilai tetap supaya ranking deterministik (factory mengacak lokasi dan ukuran).
+            'location' => 'Surakarta',
+            'length' => 100,
+            'width' => 90,
         ], $attrs));
     }
 
@@ -166,7 +170,8 @@ class CollectiveMatchingTest extends TestCase
 
         $this->assertLessThanOrEqual(3, $run->bundles->count());
         $bundle = $run->bundles->first();
-        $this->assertSame(['kecocokan', 'pemenuhan', 'biaya', 'lokasi', 'jumlah_penyedia'], array_keys($bundle->score_breakdown['komponen']));
+        // MySQL mengurutkan ulang kunci JSON; yang penting kelengkapannya.
+        $this->assertEqualsCanonicalizing(['kecocokan', 'pemenuhan', 'biaya', 'lokasi', 'jumlah_penyedia'], array_keys($bundle->score_breakdown['komponen']));
         $this->assertStringStartsWith('Memenuhi 10 dari 10 kg', $bundle->explanation['ringkasan']);
         $this->assertNotEmpty($bundle->explanation['alasan']);
         $item = $bundle->items->first();

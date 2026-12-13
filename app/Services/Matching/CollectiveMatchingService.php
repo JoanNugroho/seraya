@@ -34,16 +34,20 @@ class CollectiveMatchingService
     ) {}
 
     /**
+     * @param  float|null  $quantity  jumlah yang dicari; default jumlah kebutuhan (diisi saat pencocokan ulang)
+     * @param  list<int>  $excludeOfferIds  penawaran yang tidak boleh dipakai (pencocokan ulang)
+     * @param  int|null  $forRequestId  permintaan pengadaan asal pencocokan ulang
+     *
      * @throws InvalidArgumentException jika kebutuhan tidak berstatus terbuka
      */
-    public function run(MaterialNeed $need): MatchingRun
+    public function run(MaterialNeed $need, ?float $quantity = null, array $excludeOfferIds = [], ?int $forRequestId = null): MatchingRun
     {
         if ($need->status !== NeedStatus::Open) {
             throw new InvalidArgumentException('Matching hanya bisa dijalankan untuk kebutuhan yang masih terbuka.');
         }
 
         $criteria = $need->criteria();
-        $needed = (float) $need->required_quantity;
+        $needed = $quantity ?? (float) $need->required_quantity;
         $buyerLocation = $need->user->location;
 
         // Penyaringan murah di database (NFR-07); CandidateFilter memeriksa ulang semuanya.
@@ -53,6 +57,7 @@ class CollectiveMatchingService
             ->where('status', OfferStatus::Active)
             ->where('quantity_available', '>', 0)
             ->whereHas('provider', fn (Builder $q) => $q->where('status', UserStatus::Active))
+            ->when($excludeOfferIds !== [], fn (Builder $q) => $q->whereNotIn('id', $excludeOfferIds))
             ->get();
 
         $filtered = $this->filter->filter($offers, $criteria, $need->unit);
@@ -62,7 +67,7 @@ class CollectiveMatchingService
 
         [$required, $preferred] = $criteria->toJson();
 
-        return DB::transaction(function () use ($need, $ranked, $filtered, $offers, $needed, $required, $preferred, $buyerLocation) {
+        return DB::transaction(function () use ($need, $ranked, $filtered, $offers, $needed, $required, $preferred, $buyerLocation, $excludeOfferIds, $forRequestId) {
             $run = new MatchingRun([
                 'run_id' => (string) Str::uuid(),
                 'matching_parameters' => [
@@ -78,6 +83,11 @@ class CollectiveMatchingService
                     'jumlah_penawaran_diperiksa' => $offers->count(),
                     'jumlah_kandidat' => count($filtered->passed),
                     'ditolak' => array_slice($this->formatter->formatRejected($filtered->rejected), 0, self::MAX_REJECTED_STORED),
+                    'pencocokan_ulang' => $forRequestId === null ? null : [
+                        'permintaan_id' => $forRequestId,
+                        'sisa' => $needed,
+                        'dikecualikan' => array_values($excludeOfferIds),
+                    ],
                 ],
             ]);
             $run->need()->associate($need);

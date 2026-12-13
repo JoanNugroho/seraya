@@ -53,8 +53,9 @@ class MaterialNeedCrudTest extends TestCase
         $this->assertSame(Unit::Kg, $need->unit);
         $this->assertEquals(10, (float) $need->required_quantity);
         $this->assertSame(NeedStatus::Open, $need->status);
-        $this->assertSame(['category_id' => $this->jeans->id, 'thickness' => 'tebal', 'uniform_color' => true], $need->required_attributes);
-        $this->assertSame(['condition' => 'baik', 'color' => 'biru'], $need->preferred_attributes);
+        // assertEquals: kolom JSON MySQL tidak menjaga urutan kunci.
+        $this->assertEquals(['category_id' => $this->jeans->id, 'thickness' => 'tebal', 'uniform_color' => true], $need->required_attributes);
+        $this->assertEquals(['condition' => 'baik', 'color' => 'biru'], $need->preferred_attributes);
     }
 
     public function test_daftar_hanya_milik_sendiri(): void
