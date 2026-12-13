@@ -51,6 +51,10 @@ Route::middleware('auth')->group(function () {
         Route::resource('kebutuhan', Buyer\MaterialNeedController::class)
             ->parameters(['kebutuhan' => 'need'])
             ->names('needs');
+
+        // Collective Fabric Matching
+        Route::post('kebutuhan/{need}/matching', [Buyer\MatchingController::class, 'store'])->name('matching.store');
+        Route::get('matching/{run}', [Buyer\MatchingController::class, 'show'])->name('matching.show');
     });
 
     // Administrator

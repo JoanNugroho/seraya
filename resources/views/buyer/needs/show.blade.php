@@ -40,6 +40,31 @@
         </table>
     @endif
 
+    <h2 class="mt-8 mb-2 text-xl">Collective Fabric Matching</h2>
+    @error('matching')
+        <p class="mb-4 text-merah-tombol">{{ $message }}</p>
+    @enderror
+    @if ($need->status === \App\Enums\NeedStatus::Open)
+        <form method="POST" action="{{ route('buyer.matching.store', $need) }}" class="mb-4">
+            @csrf
+            <x-button type="submit">Jalankan Collective Fabric Matching</x-button>
+        </form>
+    @else
+        <p class="mb-4 text-abu">Matching hanya bisa dijalankan untuk kebutuhan yang masih terbuka.</p>
+    @endif
+
+    @if ($need->matchingRuns->isNotEmpty())
+        <h3 class="mb-2 text-lg">Riwayat matching</h3>
+        <ul class="mb-6 list-disc pl-6">
+            @foreach ($need->matchingRuns as $run)
+                <li>
+                    <a href="{{ route('buyer.matching.show', $run) }}">{{ $run->created_at->format('d/m/Y H:i') }}</a>
+                    · {{ $run->bundles_count }} paket
+                </li>
+            @endforeach
+        </ul>
+    @endif
+
     <div class="mt-6 flex flex-wrap items-center gap-4">
         <x-button :href="route('buyer.needs.edit', $need)" variant="kedua">Ubah</x-button>
         <form method="POST" action="{{ route('buyer.needs.destroy', $need) }}" onsubmit="return confirm('Hapus kebutuhan ini?')">
