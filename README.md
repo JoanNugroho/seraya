@@ -12,7 +12,7 @@
 
 > Platform digital untuk membantu UMKM kreatif merencanakan dan mengoptimalkan pengadaan bahan baku tekstil melalui pencocokan kebutuhan dan penggabungan pasokan dari beberapa penyedia.
 
-**Status:** Perancangan  
+**Status:** Pengembangan MVP (backend inti selesai, antarmuka final dalam pengerjaan)  
 **Platform:** Web responsif  
 **Fokus:** UMKM kreatif  
 **SDG:** 8 (utama) dan 12 (pendukung)  
@@ -285,6 +285,21 @@ Setelah pengguna memilih paket:
 - Sistem memeriksa kembali stok sebelum konfirmasi.
 - Jika sebagian penyedia menolak, sistem dapat menjalankan pencocokan ulang untuk mencari pengganti.
 - Perubahan stok dan status permintaan harus dilakukan secara konsisten agar tidak terjadi alokasi berlebih.
+
+### Parameter Implementasi Awal
+
+Versi MVP sudah mengimplementasikan tahapan di atas di `app/Services/Matching/`. Semua angka disimpan di `config/matching.php` agar mudah diuji ulang bersama pengguna. Rumus lengkapnya ada di [`docs/superpowers/plans/2026-12-13-tahap-4-matching.md`](docs/superpowers/plans/2026-12-13-tahap-4-matching.md).
+
+| Komponen | Aturan awal |
+|---|---|
+| Filter wajib | Penawaran aktif, stok > 0, satuan sama, akun penyedia aktif, dan semua atribut yang ditandai wajib terpenuhi. |
+| Skor penawaran (0–100) | Jenis 30, ketebalan 25, dimensi 20, kondisi 15, warna/pola 10. Atribut yang tidak diisi dikeluarkan, lalu bobot dinormalisasi ulang. |
+| Nilai atribut | Jenis sama 100; ketebalan sama 100, berdekatan 50; dimensi `min(tersedia / dibutuhkan, 1) × 100`; kondisi memenuhi 100, satu tingkat di bawah 50; warna/pola cocok 100. |
+| Pembentukan paket | Heuristik greedy dengan beberapa urutan (kecocokan, jumlah penyedia, biaya, lokasi) dan variasi, bukan mencoba semua kombinasi. Maksimal 4 penyedia dan 3 alternatif berbeda per hasil. Alokasi tidak pernah melebihi stok. |
+| Ranking paket | Kecocokan 40, pemenuhan jumlah 35, biaya 10, lokasi 10, jumlah penyedia 5. |
+| Penjelasan | Setiap paket menyimpan parameter, rincian skor, alasan, dan peringatan pemenuhan sebagian. |
+
+Bobot di atas adalah angka awal tim dan belum divalidasi dengan pengguna.
 
 > Collective Fabric Matching adalah rancangan algoritma optimasi berbasis aturan. Fitur ini tidak diklaim menggunakan Machine Learning atau AI generatif. Keberhasilan dan kualitas rekomendasi harus dibuktikan melalui pengujian dengan skenario data yang terukur.
 
@@ -617,6 +632,16 @@ erDiagram
 
 > ERD ini merupakan rancangan konseptual. Detail constraint, indeks, enum, relasi opsional, dan normalisasi JSON perlu disesuaikan saat implementasi database.
 
+**Penyesuaian pada implementasi MVP:**
+- `users` ditambah `status` (aktif/nonaktif). Peran: `provider`, `buyer`, `admin`.
+- `material_offers` ditambah `color` dan `pattern`. Ketebalan: `tipis`, `sedang`, `tebal`. Kondisi: `sangat_baik`, `baik`, `cacat_ringan`. Satuan: `kg`, `meter`, `lembar` (tanpa konversi).
+- `material_needs` ditambah `title`. Format atribut wajib/preferensi diatur oleh `app/DTOs/NeedCriteria.php`.
+- `match_bundles` ditambah `rank`, `total_quantity`, `final_score`, `provider_count`, dan `score_breakdown`.
+- `procurement_requests` ditambah `need_id`; `procurement_request_items` ditambah `provider_note` dan `responded_at`.
+- `reports` ditambah `reviewed_at` dan `admin_note`.
+- `production_plans` dan `impact_records` belum dibuat karena berada di luar MVP.
+- Nilai enum disimpan sebagai string dan dipetakan ke PHP enum di `app/Enums/`.
+
 ### Catatan Integritas Data
 
 - Stok harus diperiksa kembali ketika penyedia mengonfirmasi permintaan.
@@ -629,18 +654,16 @@ erDiagram
 
 ## Tech Stack
 
-Stack berikut merupakan **rencana implementasi**, bukan klaim bahwa seluruh komponen sudah diterapkan.
-
-| Lapisan | Teknologi Rencana | Keterangan |
+| Lapisan | Teknologi | Keterangan |
 |---|---|---|
-| Backend | PHP + Laravel | Routing, autentikasi, validasi, business logic, dan service layer. |
-| Frontend | Laravel Blade + Tailwind CSS | Antarmuka web responsif. |
-| Database | MySQL | Penyimpanan data relasional. |
+| Backend | PHP 8.4 + Laravel 13 | Routing, autentikasi, validasi, business logic, dan service layer. |
+| Frontend | Laravel Blade + Tailwind CSS 4 (Vite) | Antarmuka web responsif. Tampilan aplikasi setelah login masih sederhana dan sedang dikerjakan tim UI. |
+| Database | MySQL 8 | Penyimpanan data relasional. SQLite dipakai untuk pengembangan cepat dan test otomatis. |
 | Matching Engine | PHP service / domain service | Hard filtering, compatibility scoring, bundle generation, dan ranking. |
 | UI/UX | Figma | Perancangan dan pengujian prototipe. |
 | Version Control | Git + GitHub | Kolaborasi dan pengelolaan source code. |
 
-Implementasi awal dapat menggunakan algoritma deterministik di backend Laravel. Penggunaan layanan AI eksternal tidak menjadi ketergantungan untuk menjalankan fitur inti.
+Collective Fabric Matching berjalan sebagai algoritma deterministik di backend Laravel. Fitur inti tidak memakai layanan AI eksternal.
 
 ## Desain UI/UX
 
@@ -711,23 +734,27 @@ Masih akan diperbarui pada versi desain terbaru.
 4. Memantau aktivitas pengadaan dan kualitas data.
 5. Melihat ringkasan dampak berdasarkan data yang telah dikonfirmasi.
 
+> Production Material Planner dan ringkasan dampak belum tersedia di MVP saat ini. Pengrajin membuat kebutuhan secara langsung.
+
 ---
 
 ## Instalasi dan Menjalankan Proyek
 
-> Petunjuk ini perlu disesuaikan setelah repository berisi implementasi Laravel dan konfigurasi final.
+Kebutuhan: PHP 8.4, Composer 2, Node.js, dan MySQL 8 (atau SQLite untuk percobaan cepat).
 
 ```bash
 git clone https://github.com/JoanNugroho/seraya.git
 cd seraya
 
-# Setelah proyek Laravel tersedia:
 composer install
 cp .env.example .env
 php artisan key:generate
 
-# Sesuaikan konfigurasi database pada file .env
-php artisan migrate
+# Atur DB_* di .env. Bawaan .env.example adalah MySQL dengan database "seraya".
+# Isi SEED_DEMO_PASSWORD di .env untuk password akun data contoh,
+# atau biarkan kosong agar seeder membuat password acak dan menampilkannya sekali.
+php artisan migrate --seed
+php artisan storage:link
 
 npm install
 npm run build
@@ -735,10 +762,18 @@ npm run build
 php artisan serve
 ```
 
-Untuk menjalankan proses pengembangan frontend, gunakan:
+Seeder membuat kategori dan **data contoh** dari contoh kasus README (penyedia A–D dan kebutuhan 10 kg jeans tebal). Akun contohnya memakai email `admin@`, `pengrajin@`, dan `penyedia.a@` sampai `penyedia.d@contoh.seraya.test`. Data ini bukan data pengguna sungguhan.
+
+Akun administrator tidak bisa dibuat lewat halaman registrasi. Buat lewat perintah berikut; password diketik sendiri dan tidak ditampilkan:
 
 ```bash
-npm run dev
+php artisan seraya:admin email@domain.test --name="Nama Admin"
+```
+
+Untuk pengembangan antarmuka, jalankan `npm run dev`. Untuk menjalankan seluruh test otomatis:
+
+```bash
+php artisan test
 ```
 
 Jangan mengisi kredensial database atau secret key ke repository. Gunakan file `.env` lokal dan sediakan `.env.example` tanpa nilai rahasia.
@@ -756,18 +791,20 @@ Jangan mengisi kredensial database atau secret key ke repository. Gunakan file `
   - [ ] Menentukan aturan kompatibilitas, satuan, kondisi, dan atribut wajib.
   - [ ] Menetapkan metrik keberhasilan Collective Fabric Matching.
 - [ ] **Tahap 2 — Pembangunan MVP**
-  - [ ] Setup Laravel, database, autentikasi, dan role.
-  - [ ] Material Marketplace dan manajemen stok.
-  - [ ] Form kebutuhan material dan Production Planner dasar.
-  - [ ] Hard filtering dan compatibility scoring.
-  - [ ] Bundle generation dan ranking.
-  - [ ] Procurement Requests multi-penyedia dan validasi stok.
-  - [ ] Dashboard administrator.
+  - [x] Setup Laravel, database, autentikasi, dan role.
+  - [x] Material Marketplace dan manajemen stok.
+  - [x] Form kebutuhan material.
+  - [ ] Production Planner dasar.
+  - [x] Hard filtering dan compatibility scoring.
+  - [x] Bundle generation dan ranking.
+  - [x] Procurement Requests multi-penyedia dan validasi stok.
+  - [x] Dashboard administrator.
+  - [ ] Antarmuka final sesuai desain Figma.
 - [ ] **Tahap 3 — Pengujian**
-  - [ ] Unit test untuk aturan filter dan scoring.
-  - [ ] Pengujian kombinasi pasokan dan pemenuhan kuantitas.
-  - [ ] Pengujian satuan, stok bersamaan, penolakan penyedia, dan pencocokan ulang.
-  - [ ] Pengujian fungsional dan integrasi.
+  - [x] Unit test untuk aturan filter dan scoring.
+  - [x] Pengujian kombinasi pasokan dan pemenuhan kuantitas.
+  - [x] Pengujian satuan, stok bersamaan, penolakan penyedia, dan pencocokan ulang.
+  - [x] Pengujian fungsional dan integrasi otomatis.
   - [ ] Usability testing versi terbaru.
 - [ ] **Tahap 4 — Pengembangan lanjutan**
   - [ ] Demand Intelligence Dashboard.
@@ -790,6 +827,19 @@ Data berikut berasal dari riset dan prototype versi sebelumnya, saat proyek ini 
 |---|---|---|
 | Wawancara (27 Oktober 2026) | 2 penjahit, 1 pengrajin keset rempel | Mendukung indikasi awal adanya masalah penyaluran kain dan pencarian material. |
 | Usability test SUS (7–8 November 2026) | 2 penjahit, 1 pengrajin | Skor 75, 80, dan 77,5; rata-rata 77,5. |
+
+### Pengujian Otomatis
+
+Repository berisi 191 test otomatis (PHPUnit) yang lulus di SQLite dan MySQL 8.4. Jalankan dengan `php artisan test`. Skenario yang diuji antara lain:
+
+- Kebutuhan 10 kg jeans tebal dengan penawaran A 4 kg, B 3 kg, C 5 kg jeans tebal, dan D 10 kg katun tipis: D tidak ikut dan total alokasi tepat 10 kg.
+- Total stok kurang dari kebutuhan: hasil ditandai sebagai pemenuhan sebagian.
+- Satuan berbeda tidak digabung.
+- Warna wajib seragam dengan stok berbeda warna: satu paket tidak mencampur warna.
+- Dua permintaan diterima untuk stok yang sama: stok tidak pernah minus. Penguncian baris (`lockForUpdate`) juga dicoba dengan dua proses bersamaan di MySQL.
+- Pengguna tidak bisa melihat atau mengubah data milik orang lain.
+
+Test otomatis membuktikan aturan berjalan sesuai rancangan. Kualitas rekomendasi tetap perlu divalidasi bersama calon pengguna.
 
 ### Rencana Validasi Konsep Baru
 
