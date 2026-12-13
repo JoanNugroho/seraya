@@ -1,4 +1,10 @@
-# SIRKULA — Intelligent Circular Supply Chain for Creative SMEs
+# SERAYA.
+
+### Every Fiber Holds Potential.
+
+*Every material has a story. Every resource has a purpose.*
+
+**Intelligent Circular Supply Chain for Creative SMEs**
 
 > Platform digital untuk membantu UMKM kreatif merencanakan dan mengoptimalkan pengadaan bahan baku tekstil melalui pencocokan kebutuhan dan penggabungan pasokan dari beberapa penyedia.
 
@@ -8,16 +14,25 @@
 **SDG:** 8 (utama) dan 12 (pendukung)  
 **Target:** Techcomfest 2027
 
-**SIRKULA** adalah platform pengadaan material tekstil yang menghubungkan penjahit, konveksi, pemilik stok kain, pengrajin, dan UMKM kreatif. Platform ini membantu pengguna menemukan material yang sesuai dengan kebutuhan produksi, termasuk ketika jumlah yang dibutuhkan tidak tersedia dari satu penyedia.
+**SERAYA** adalah platform pengadaan material tekstil yang menghubungkan penjahit, konveksi, pemilik stok kain, pengrajin, dan UMKM kreatif. Platform ini membantu pengguna menemukan material yang sesuai dengan kebutuhan produksi, termasuk ketika jumlah yang dibutuhkan tidak tersedia dari satu penyedia.
 
-Melalui **Collective Fabric Matching**, SIRKULA menganalisis beberapa penawaran yang kompatibel dan menyusun alternatif paket pasokan. Pengguna dapat membandingkan kecocokan material, jumlah yang dapat dipenuhi, estimasi biaya, dan penyedia yang terlibat sebelum mengajukan permintaan.
+Melalui **Collective Fabric Matching**, SERAYA menganalisis beberapa penawaran yang kompatibel dan menyusun alternatif paket pasokan. Pengguna dapat membandingkan kecocokan material, jumlah yang dapat dipenuhi, estimasi biaya, dan penyedia yang terlibat sebelum mengajukan permintaan.
 
-SIRKULA dirancang sebagai platform yang mendukung:
+SERAYA dirancang sebagai platform yang mendukung:
 - **Pemberdayaan ekonomi UMKM:** membantu pengrajin memperoleh akses bahan baku.
 - **Efisiensi pengadaan:** menyederhanakan pencarian dan penggabungan pasokan.
 - **Ekonomi sirkular:** mendorong pemanfaatan kembali material tekstil yang masih layak digunakan.
 
 Tahap uji coba awal direncanakan berfokus di **Surakarta dan sekitarnya**.
+
+## Filosofi SERAYA
+
+**SERAT + DAYA**
+
+- **Serat:** merepresentasikan material tekstil sebagai sumber daya.
+- **Daya:** menggambarkan potensi, nilai ekonomi, dan kemampuan untuk menciptakan sesuatu yang baru.
+
+SERAYA membawa filosofi bahwa setiap material memiliki potensi untuk menghasilkan nilai dan peluang baru.
 
 ---
 
@@ -59,22 +74,22 @@ Riset awal tim pada 27 Oktober 2026 melalui wawancara dengan dua penjahit dan sa
 - Pasokan bahan baku dapat terhenti ketika stok dari sumber langganan habis.
 - Informasi penawaran dan kebutuhan masih banyak disampaikan melalui kontak pribadi.
 
-Temuan tersebut menjadi dasar awal pengembangan SIRKULA. Konsep baru perlu divalidasi kembali dengan calon pengguna, khususnya untuk memastikan kebutuhan penggabungan pasokan dari beberapa penyedia memang terjadi dan bernilai bagi UMKM.
+Temuan tersebut menjadi dasar awal pengembangan SERAYA. Konsep baru perlu divalidasi kembali dengan calon pengguna, khususnya untuk memastikan kebutuhan penggabungan pasokan dari beberapa penyedia memang terjadi dan bernilai bagi UMKM.
 
 ## Masalah yang Diselesaikan
 
-SIRKULA berangkat dari empat masalah utama:
+SERAYA berangkat dari empat masalah utama:
 
 1. **Informasi pasokan tersebar.** Pengrajin kesulitan mengetahui material yang tersedia dari berbagai penyedia.
 2. **Jumlah stok tidak selalu mencukupi.** Satu penyedia mungkin tidak memiliki seluruh jumlah material yang dibutuhkan.
 3. **Pencarian material membutuhkan waktu.** Pengrajin harus membandingkan spesifikasi dan ketersediaan secara manual.
 4. **Penyedia tidak selalu mengetahui kebutuhan pasar.** Penjahit atau konveksi dapat memiliki stok yang belum tersalurkan tanpa mengetahui siapa yang membutuhkannya.
 
-SIRKULA membantu menghubungkan data penawaran dan kebutuhan, menganalisis kecocokan material, serta menyusun rekomendasi pengadaan dari satu atau beberapa penyedia.
+SERAYA membantu menghubungkan data penawaran dan kebutuhan, menganalisis kecocokan material, serta menyusun rekomendasi pengadaan dari satu atau beberapa penyedia.
 
 ## Solusi dan Nilai Utama
 
-SIRKULA bukan hanya katalog atau marketplace kain. SIRKULA dirancang sebagai **intelligent material procurement platform** dengan tiga nilai utama:
+SERAYA bukan hanya katalog atau marketplace kain. SERAYA dirancang sebagai **intelligent material procurement platform** dengan tiga nilai utama:
 
 | Nilai | Penjelasan |
 |---|---|
@@ -97,7 +112,7 @@ SIRKULA bukan hanya katalog atau marketplace kain. SIRKULA dirancang sebagai **i
 
 ## Alur Kerja Platform
 
-Alur utama SIRKULA dirancang sebagai berikut:
+Alur utama SERAYA dirancang sebagai berikut:
 
 ```mermaid
 flowchart TD
@@ -173,7 +188,7 @@ Fitur dibagi menjadi **MVP (prioritas implementasi)** dan **pengembangan lanjuta
 
 ## Collective Fabric Matching
 
-**Collective Fabric Matching** adalah inovasi inti SIRKULA. Sistem ini mencari kombinasi penawaran dari beberapa penyedia agar kebutuhan pengrajin dapat dipenuhi tanpa mengabaikan kesesuaian material.
+**Collective Fabric Matching** adalah inovasi inti SERAYA. Sistem ini mencari kombinasi penawaran dari beberapa penyedia agar kebutuhan pengrajin dapat dipenuhi tanpa mengabaikan kesesuaian material.
 
 Berbeda dari pencocokan satu penawaran dengan satu kebutuhan, sistem mengevaluasi **paket pasokan** yang dapat terdiri dari satu atau beberapa penyedia.
 
@@ -273,7 +288,7 @@ Setelah pengguna memilih paket:
 
 ## Arsitektur Sistem
 
-SIRKULA dirancang sebagai aplikasi web dengan pola **Model–View–Controller (MVC)** dan service layer untuk memisahkan logika bisnis.
+SERAYA dirancang sebagai aplikasi web dengan pola **Model–View–Controller (MVC)** dan service layer untuk memisahkan logika bisnis.
 
 ```mermaid
 flowchart TB
@@ -317,12 +332,12 @@ flowchart TB
 
 ## Struktur Folder Proyek
 
-SIRKULA menggunakan pendekatan **Hybrid Laravel MVC + Domain Service**. Struktur ini mempertahankan konvensi dasar Laravel, sekaligus memisahkan logika bisnis berdasarkan domain agar pengembangan fitur, pengujian, dan kolaborasi tim lebih terarah.
+SERAYA menggunakan pendekatan **Hybrid Laravel MVC + Domain Service**. Struktur ini mempertahankan konvensi dasar Laravel, sekaligus memisahkan logika bisnis berdasarkan domain agar pengembangan fitur, pengujian, dan kolaborasi tim lebih terarah.
 
 Struktur berikut merupakan **rancangan target repository**. Direktori dan file akan dibuat sesuai kebutuhan selama implementasi; pencantuman di README tidak berarti seluruhnya sudah tersedia atau selesai dibuat.
 
 ```text
-sirkula/
+seraya/
 ├── app/
 │   ├── Enums/                         # Nilai tetap: role, status, dan tipe
 │   ├── DTOs/                          # Objek transfer data antarproses
@@ -422,7 +437,7 @@ sirkula/
 
 ### Pembagian Komponen Collective Matching
 
-Agar inovasi utama SIRKULA mudah dikembangkan dan diuji, proses matching dipisahkan menjadi komponen berikut:
+Agar inovasi utama SERAYA mudah dikembangkan dan diuji, proses matching dipisahkan menjadi komponen berikut:
 
 | File | Tanggung jawab |
 |---|---|
@@ -625,7 +640,7 @@ Implementasi awal dapat menggunakan algoritma deterministik di backend Laravel. 
 
 ## Desain UI/UX
 
-SIRKULA ditujukan untuk pengguna dengan tingkat literasi digital yang beragam, termasuk penjahit dan pengrajin yang lebih nyaman dengan alur sederhana.
+SERAYA ditujukan untuk pengguna dengan tingkat literasi digital yang beragam, termasuk penjahit dan pengrajin yang lebih nyaman dengan alur sederhana.
 
 Prinsip desain:
 - Navigasi konsisten berdasarkan peran.
@@ -650,7 +665,7 @@ Prinsip desain:
 
 ### Palet Warna
 
-SIRKULA menggunakan prinsip **60–30–10** untuk menciptakan keseimbangan visual, konsistensi antarmuka, dan kenyamanan pengguna.
+SERAYA menggunakan prinsip **60–30–10** untuk menciptakan keseimbangan visual, konsistensi antarmuka, dan kenyamanan pengguna.
 
 | Warna | Kode HEX | Proporsi | Fungsi |
 |---|---|---|---|
@@ -660,7 +675,7 @@ SIRKULA menggunakan prinsip **60–30–10** untuk menciptakan keseimbangan visu
 **Prototype Figma:**  
 Masih akan diperbarui pada versi desain terbaru.
 
-> Prototype baru akan disusun ulang agar sesuai dengan konsep SIRKULA terbaru, terutama pada alur Collective Matching, Production Material Planner, Demand Intelligence, dan tampilan antarmuka yang baru.
+> Prototype baru akan disusun ulang agar sesuai dengan konsep SERAYA terbaru, terutama pada alur Collective Matching, Production Material Planner, Demand Intelligence, dan tampilan antarmuka yang baru.
 
 ## Cara Penggunaan
 
@@ -699,8 +714,8 @@ Masih akan diperbarui pada versi desain terbaru.
 > Petunjuk ini perlu disesuaikan setelah repository berisi implementasi Laravel dan konfigurasi final.
 
 ```bash
-git clone https://github.com/JoanNugroho/sirkula.git
-cd sirkula
+git clone https://github.com/JoanNugroho/seraya.git
+cd seraya
 
 # Setelah proyek Laravel tersedia:
 composer install
@@ -765,7 +780,7 @@ Metodologi pengembangan yang direncanakan: **Agile, Iterative-Incremental**.
 
 ### Validasi Awal dari Konsep Sebelumnya
 
-Data berikut berasal dari riset dan prototype SIRKULA versi sebelumnya. Data ini **belum memvalidasi fitur baru** seperti Collective Fabric Matching, Demand Intelligence, atau Production Material Planner.
+Data berikut berasal dari riset dan prototype versi sebelumnya, saat proyek ini masih bernama SIRKULA. Data ini **belum memvalidasi fitur baru** seperti Collective Fabric Matching, Demand Intelligence, atau Production Material Planner.
 
 | Metode | Responden | Hasil |
 |---|---|---|
@@ -797,21 +812,21 @@ Target berikut adalah sasaran pengujian, bukan hasil yang sudah dicapai.
 
 ## Batasan MVP
 
-- SIRKULA merupakan **aplikasi web responsif**, bukan aplikasi native Android atau iOS.
+- SERAYA merupakan **aplikasi web responsif**, bukan aplikasi native Android atau iOS.
 - Fokus awal dibatasi pada material tekstil yang atribut dan satuannya dapat didata secara konsisten.
 - Sistem tidak boleh menggabungkan material hanya berdasarkan jenis dan jumlah; kompatibilitas kondisi, dimensi, warna, pola, dan kebutuhan produk perlu diperhatikan.
 - Kilogram, meter, dan satuan lain tidak dikonversi tanpa dasar konversi yang valid.
 - Harga dan estimasi biaya bergantung pada kelengkapan data yang dimasukkan penyedia.
 - MVP tidak menyediakan pembayaran digital, jasa kurir, pelacakan logistik, atau layanan penyimpanan material.
 - Harga akhir, pengiriman, dan serah terima disepakati langsung oleh pengguna.
-- SIRKULA tidak memeriksa mutu fisik material secara otomatis. Informasi material perlu diverifikasi oleh pengguna sebelum transaksi disepakati.
+- SERAYA tidak memeriksa mutu fisik material secara otomatis. Informasi material perlu diverifikasi oleh pengguna sebelum transaksi disepakati.
 - Demand Intelligence hanya merangkum data permintaan yang tersedia di platform; bukan prediksi pasar eksternal.
 - Circular Impact Tracker membedakan material yang ditawarkan, dipesan, diterima, dan benar-benar dimanfaatkan kembali. Angka dampak tidak boleh dihitung hanya dari jumlah penawaran.
-- SIRKULA tidak membeli, menyimpan, atau menjual material atas nama sendiri; platform berfungsi sebagai penghubung dan alat bantu pengadaan.
+- SERAYA tidak membeli, menyimpan, atau menjual material atas nama sendiri; platform berfungsi sebagai penghubung dan alat bantu pengadaan.
 
 ## Target Dampak dan Indikator
 
-Dampak SIRKULA perlu diukur menggunakan data yang dapat diverifikasi.
+Dampak SERAYA perlu diukur menggunakan data yang dapat diverifikasi.
 
 | Area | Indikator |
 |---|---|
@@ -824,7 +839,7 @@ Dampak SIRKULA perlu diukur menggunakan data yang dapat diverifikasi.
 
 ## Catatan Kelayakan Kompetisi
 
-Konsep SIRKULA sebelumnya pernah diikutsertakan dalam **FOSTIFEST 2026**. Pengembangan fitur, algoritma, dan cakupan produk pada versi ini tidak dengan sendirinya menjamin bahwa karya memenuhi ketentuan orisinalitas kompetisi lain.
+Konsep SERAYA (sebelumnya bernama SIRKULA) pernah diikutsertakan dalam **FOSTIFEST 2026**. Pengembangan fitur, algoritma, dan cakupan produk pada versi ini tidak dengan sendirinya menjamin bahwa karya memenuhi ketentuan orisinalitas kompetisi lain.
 
 Sebelum mendaftarkan versi pengembangan ini ke kompetisi, tim perlu memperoleh **konfirmasi tertulis dari panitia terkait** mengenai kelayakan karya yang dikembangkan dari proyek yang pernah diikutsertakan sebelumnya.
 
@@ -859,4 +874,4 @@ Sebelum mendaftarkan versi pengembangan ini ke kompetisi, tim perlu memperoleh *
 
 ---
 
-<p align="center">Dikembangkan oleh <b>JARtim</b> — SIRKULA 🌱</p>
+<p align="center">Dikembangkan oleh <b>JARtim</b> — SERAYA 🌱</p>
