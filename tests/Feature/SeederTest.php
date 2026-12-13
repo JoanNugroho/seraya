@@ -6,6 +6,7 @@ use App\Enums\Thickness;
 use App\Enums\Unit;
 use App\Enums\UserRole;
 use App\Models\MaterialCategory;
+use App\Models\MaterialNeed;
 use App\Models\MaterialOffer;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -34,6 +35,13 @@ class SeederTest extends TestCase
         $this->assertEquals(12, $jeansTebal->sum(fn ($o) => (float) $o->quantity_available));
         $this->assertSame(4, MaterialOffer::count());
         $this->assertSame(0, MaterialOffer::where('description', 'not like', '%Data contoh%')->count());
+
+        $need = MaterialNeed::sole();
+        $this->assertStringStartsWith('Data contoh', $need->title);
+        $this->assertEquals(10, (float) $need->required_quantity);
+        $this->assertTrue($need->criteria()->categoryRequired);
+        $this->assertSame(Thickness::Tebal, $need->criteria()->thickness);
+        $this->assertTrue($need->criteria()->uniformColor);
     }
 
     public function test_seeder_bisa_dijalankan_ulang_tanpa_duplikat(): void
@@ -43,5 +51,6 @@ class SeederTest extends TestCase
 
         $this->assertSame(6, User::count());
         $this->assertSame(4, MaterialOffer::count());
+        $this->assertSame(1, MaterialNeed::count());
     }
 }

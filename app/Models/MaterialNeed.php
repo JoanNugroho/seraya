@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\DTOs\NeedCriteria;
 use App\Enums\NeedStatus;
 use App\Enums\Unit;
 use Database\Factories\MaterialNeedFactory;
@@ -12,8 +13,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Kebutuhan material pengrajin. Atribut wajib dan preferensi disimpan sebagai JSON
- * (struktur lengkapnya ditetapkan di Tahap 3).
+ * Kebutuhan material pengrajin. Atribut wajib dan preferensi disimpan sebagai JSON;
+ * formatnya dijelaskan di App\DTOs\NeedCriteria.
  */
 #[Fillable(['category_id', 'title', 'required_quantity', 'unit', 'required_attributes', 'preferred_attributes'])]
 class MaterialNeed extends Model
@@ -30,6 +31,12 @@ class MaterialNeed extends Model
             'required_attributes' => 'array',
             'preferred_attributes' => 'array',
         ];
+    }
+
+    /** Atribut wajib dan preferensi dalam bentuk objek. */
+    public function criteria(): NeedCriteria
+    {
+        return NeedCriteria::fromJson($this->required_attributes, $this->preferred_attributes);
     }
 
     public function user(): BelongsTo

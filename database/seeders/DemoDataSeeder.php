@@ -3,12 +3,14 @@
 namespace Database\Seeders;
 
 use App\Enums\MaterialCondition;
+use App\Enums\NeedStatus;
 use App\Enums\OfferStatus;
 use App\Enums\Thickness;
 use App\Enums\Unit;
 use App\Enums\UserRole;
 use App\Enums\UserStatus;
 use App\Models\MaterialCategory;
+use App\Models\MaterialNeed;
 use App\Models\MaterialOffer;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -16,7 +18,7 @@ use Illuminate\Support\Str;
 
 /**
  * Data contoh untuk demo, mengikuti contoh kasus README:
- * kebutuhan 10 kg jeans tebal, penyedia A 4 kg, B 3 kg, C 5 kg jeans tebal, D 10 kg katun tipis.
+ * kebutuhan 10 kg jeans tebal (warna seragam), penyedia A 4 kg, B 3 kg, C 5 kg jeans tebal, D 10 kg katun tipis.
  * Semua nama dan deskripsi diberi label "Data contoh". Bukan data pengguna sungguhan.
  *
  * Password diambil dari SEED_DEMO_PASSWORD di .env. Jika kosong, dibuat acak
@@ -29,7 +31,7 @@ class DemoDataSeeder extends Seeder
         $password = $this->password();
 
         $this->user('admin@contoh.seraya.test', 'Data contoh – Admin SERAYA', UserRole::Admin, 'Surakarta', $password);
-        $this->user('pengrajin@contoh.seraya.test', 'Data contoh – Pengrajin Keset', UserRole::Buyer, 'Surakarta', $password);
+        $pembeli = $this->user('pengrajin@contoh.seraya.test', 'Data contoh – Pengrajin Keset', UserRole::Buyer, 'Surakarta', $password);
 
         $jeans = MaterialCategory::where('name', 'Jeans/Denim')->firstOrFail();
         $katun = MaterialCategory::where('name', 'Katun')->firstOrFail();
@@ -68,6 +70,18 @@ class DemoDataSeeder extends Seeder
             $offer->status = OfferStatus::Active;
             $offer->save();
         }
+
+        // Kebutuhan contoh README: 10 kg jeans tebal, warna seragam.
+        $need = MaterialNeed::firstOrNew(['user_id' => $pembeli->id, 'title' => 'Data contoh – 10 kg jeans tebal untuk tas']);
+        $need->fill([
+            'category_id' => $jeans->id,
+            'required_quantity' => 10,
+            'unit' => Unit::Kg,
+            'required_attributes' => ['category_id' => $jeans->id, 'thickness' => Thickness::Tebal->value, 'uniform_color' => true],
+            'preferred_attributes' => ['condition' => MaterialCondition::Baik->value],
+        ]);
+        $need->status = NeedStatus::Open;
+        $need->save();
 
         $this->command?->info('Data contoh dibuat. Email akun: admin@, pengrajin@, penyedia.a@ s.d. penyedia.d@contoh.seraya.test');
     }

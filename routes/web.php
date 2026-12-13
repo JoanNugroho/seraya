@@ -47,6 +47,10 @@ Route::middleware('auth')->group(function () {
     // Pengrajin / UMKM pembeli
     Route::middleware('role:buyer')->prefix('pengrajin')->name('buyer.')->group(function () {
         Route::get('/', Buyer\DashboardController::class)->name('dashboard');
+
+        Route::resource('kebutuhan', Buyer\MaterialNeedController::class)
+            ->parameters(['kebutuhan' => 'need'])
+            ->names('needs');
     });
 
     // Administrator

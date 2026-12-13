@@ -8,5 +8,5 @@
         <li>Kebutuhan material: {{ $jumlahKebutuhan }}</li>
         <li>Permintaan pengadaan: {{ $jumlahPermintaan }}</li>
     </ul>
-    <p class="mt-6 text-abu">Form kebutuhan dan Collective Fabric Matching tersedia di tahap berikutnya.</p>
+    <p class="mt-6"><x-button :href="route('buyer.needs.index')">Kelola kebutuhan</x-button></p>
 @endsection

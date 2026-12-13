@@ -21,6 +21,8 @@
                         <a href="{{ route('marketplace.index') }}">Katalog</a>
                         @if (auth()->user()->isRole(\App\Enums\UserRole::Provider))
                             <a href="{{ route('provider.offers.index') }}">Penawaran saya</a>
+                        @elseif (auth()->user()->isRole(\App\Enums\UserRole::Buyer))
+                            <a href="{{ route('buyer.needs.index') }}">Kebutuhan saya</a>
                         @endif
                         <a href="{{ route('profile.edit') }}">Profil</a>
                         <span class="text-abu">{{ auth()->user()->name }} ({{ auth()->user()->role->label() }})</span>

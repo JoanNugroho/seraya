@@ -1,0 +1,103 @@
+<?php
+
+namespace App\Http\Controllers\Buyer;
+
+use App\DTOs\NeedCriteria;
+use App\Enums\MaterialCondition;
+use App\Enums\NeedStatus;
+use App\Enums\Thickness;
+use App\Enums\Unit;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Matching\MaterialNeedRequest;
+use App\Models\MaterialCategory;
+use App\Models\MaterialNeed;
+use App\Services\Material\MaterialNeedService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
+
+class MaterialNeedController extends Controller
+{
+    public function __construct(private readonly MaterialNeedService $service) {}
+
+    public function index(Request $request): View
+    {
+        Gate::authorize('viewAny', MaterialNeed::class);
+
+        return view('buyer.needs.index', [
+            'needs' => $request->user()->needs()->with('category')->latest()->paginate(15),
+        ]);
+    }
+
+    public function create(): View
+    {
+        Gate::authorize('create', MaterialNeed::class);
+
+        return view('buyer.needs.create', $this->formOptions() + [
+            'need' => new MaterialNeed,
+            'criteria' => new NeedCriteria,
+        ]);
+    }
+
+    public function store(MaterialNeedRequest $request): RedirectResponse
+    {
+        Gate::authorize('create', MaterialNeed::class);
+
+        $need = $this->service->create($request->user(), $request->validated());
+
+        return redirect()->route('buyer.needs.show', $need)->with('status', 'Kebutuhan tersimpan.');
+    }
+
+    public function show(MaterialNeed $need): View
+    {
+        Gate::authorize('view', $need);
+
+        return view('buyer.needs.show', [
+            'need' => $need->load('category'),
+            'criteria' => $need->criteria(),
+        ]);
+    }
+
+    public function edit(MaterialNeed $need): View
+    {
+        Gate::authorize('update', $need);
+
+        return view('buyer.needs.edit', $this->formOptions() + [
+            'need' => $need,
+            'criteria' => $need->criteria(),
+        ]);
+    }
+
+    public function update(MaterialNeedRequest $request, MaterialNeed $need): RedirectResponse
+    {
+        Gate::authorize('update', $need);
+
+        $this->service->update($need, $request->validated());
+
+        return redirect()->route('buyer.needs.show', $need)->with('status', 'Kebutuhan diperbarui.');
+    }
+
+    public function destroy(MaterialNeed $need): RedirectResponse
+    {
+        Gate::authorize('delete', $need);
+
+        $pesan = $this->service->delete($need)
+            ? 'Kebutuhan dihapus.'
+            : 'Kebutuhan ini sudah punya permintaan pengadaan, jadi ditutup, bukan dihapus.';
+
+        return redirect()->route('buyer.needs.index')->with('status', $pesan);
+    }
+
+    /** @return array<string, mixed> */
+    private function formOptions(): array
+    {
+        return [
+            'categories' => MaterialCategory::orderBy('name')->pluck('name', 'id'),
+            'thicknesses' => Thickness::options(),
+            'conditions' => MaterialCondition::options(),
+            'units' => Unit::options(),
+            'statuses' => [NeedStatus::Open->value => NeedStatus::Open->label(), NeedStatus::Closed->value => NeedStatus::Closed->label()],
+        ];
+    }
+}
