@@ -1,10 +1,14 @@
-# SERAYA.
+<p align="center">
+  <img src="docs/assets/seraya-logo.webp" alt="Logo SERAYA — Serat dan Daya" width="560">
+</p>
 
-### Every Fiber Holds Potential.
+<h1 align="center">SERAYA.</h1>
 
-*Every material has a story. Every resource has a purpose.*
+<h3 align="center">Every Fiber Holds Potential.</h3>
 
-**Intelligent Circular Supply Chain for Creative SMEs**
+<p align="center"><i>Every material has a story. Every resource has a purpose.</i></p>
+
+<p align="center"><b>Intelligent Circular Supply Chain for Creative SMEs</b></p>
 
 > Platform digital untuk membantu UMKM kreatif merencanakan dan mengoptimalkan pengadaan bahan baku tekstil melalui pencocokan kebutuhan dan penggabungan pasokan dari beberapa penyedia.
 
