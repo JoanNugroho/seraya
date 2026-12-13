@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Enums;
+
+/**
+ * Respons penyedia atas bagiannya dalam permintaan pengadaan.
+ */
+enum ProviderItemStatus: string
+{
+    use HasValues;
+
+    case Pending = 'pending';
+    case Accepted = 'accepted';
+    case Rejected = 'rejected';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Pending => 'Menunggu',
+            self::Accepted => 'Diterima',
+            self::Rejected => 'Ditolak',
+        };
+    }
+}

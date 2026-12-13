@@ -1,0 +1,102 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Enums\MaterialCondition;
+use App\Enums\OfferStatus;
+use App\Enums\Thickness;
+use App\Enums\Unit;
+use App\Enums\UserRole;
+use App\Enums\UserStatus;
+use App\Models\MaterialCategory;
+use App\Models\MaterialOffer;
+use App\Models\User;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
+
+/**
+ * Data contoh untuk demo, mengikuti contoh kasus README:
+ * kebutuhan 10 kg jeans tebal, penyedia A 4 kg, B 3 kg, C 5 kg jeans tebal, D 10 kg katun tipis.
+ * Semua nama dan deskripsi diberi label "Data contoh". Bukan data pengguna sungguhan.
+ *
+ * Password diambil dari SEED_DEMO_PASSWORD di .env. Jika kosong, dibuat acak
+ * dan ditampilkan sekali di terminal. Tidak ada password yang ditulis ke repository.
+ */
+class DemoDataSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $password = $this->password();
+
+        $this->user('admin@contoh.seraya.test', 'Data contoh – Admin SERAYA', UserRole::Admin, 'Surakarta', $password);
+        $this->user('pengrajin@contoh.seraya.test', 'Data contoh – Pengrajin Keset', UserRole::Buyer, 'Surakarta', $password);
+
+        $jeans = MaterialCategory::where('name', 'Jeans/Denim')->firstOrFail();
+        $katun = MaterialCategory::where('name', 'Katun')->firstOrFail();
+
+        $penyedia = [
+            ['A', 'Laweyan, Surakarta', $jeans, Thickness::Tebal, 4, 'biru'],
+            ['B', 'Kartasura, Sukoharjo', $jeans, Thickness::Tebal, 3, 'biru'],
+            ['C', 'Colomadu, Karanganyar', $jeans, Thickness::Tebal, 5, 'biru'],
+            ['D', 'Banjarsari, Surakarta', $katun, Thickness::Tipis, 10, 'putih'],
+        ];
+
+        foreach ($penyedia as [$kode, $lokasi, $kategori, $tebal, $stok, $warna]) {
+            $user = $this->user(
+                'penyedia.'.strtolower($kode).'@contoh.seraya.test',
+                "Data contoh – Penyedia {$kode}",
+                UserRole::Provider,
+                $lokasi,
+                $password,
+            );
+
+            $offer = MaterialOffer::firstOrNew(['provider_id' => $user->id, 'title' => "{$kategori->name} {$tebal->label()} – Penyedia {$kode}"]);
+            $offer->fill([
+                'category_id' => $kategori->id,
+                'description' => 'Data contoh dari contoh kasus README. Bukan stok sungguhan.',
+                'thickness' => $tebal,
+                'length' => 100,
+                'width' => 90,
+                'quantity_available' => $stok,
+                'unit' => Unit::Kg,
+                'condition' => MaterialCondition::Baik,
+                'color' => $warna,
+                'pattern' => 'polos',
+                'price' => 20000,
+                'location' => $lokasi,
+            ]);
+            $offer->status = OfferStatus::Active;
+            $offer->save();
+        }
+
+        $this->command?->info('Data contoh dibuat. Email akun: admin@, pengrajin@, penyedia.a@ s.d. penyedia.d@contoh.seraya.test');
+    }
+
+    private function user(string $email, string $name, UserRole $role, string $location, string $password): User
+    {
+        $user = User::firstOrNew(['email' => $email]);
+        $user->fill(['name' => $name, 'location' => $location, 'password' => $password]);
+        $user->role = $role;
+        $user->status = UserStatus::Active;
+        $user->email_verified_at ??= now();
+        $user->save();
+
+        return $user;
+    }
+
+    private function password(): string
+    {
+        // Seeder hanya dijalankan lewat CLI di lingkungan dev, jadi env() langsung aman di sini.
+        $password = (string) env('SEED_DEMO_PASSWORD', '');
+
+        if ($password !== '') {
+            return $password;
+        }
+
+        $password = Str::password(16, symbols: false);
+        $this->command?->warn("SEED_DEMO_PASSWORD kosong. Password semua akun data contoh: {$password}");
+        $this->command?->warn('Simpan sekarang; password ini tidak disimpan di mana pun.');
+
+        return $password;
+    }
+}
