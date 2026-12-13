@@ -8,5 +8,5 @@
         <li>Penawaran material: {{ $jumlahPenawaran }}</li>
         <li>Permintaan menunggu respons: {{ $permintaanMenunggu }}</li>
     </ul>
-    <p class="mt-6 text-abu">Kelola penawaran tersedia di tahap berikutnya.</p>
+    <p class="mt-6"><x-button :href="route('provider.offers.index')">Kelola penawaran</x-button></p>
 @endsection

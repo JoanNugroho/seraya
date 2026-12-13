@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Buyer;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\MarketplaceController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Provider;
 use Illuminate\Support\Facades\Route;
@@ -27,9 +28,20 @@ Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profil', [ProfileController::class, 'update'])->name('profile.update');
 
+    // Material Marketplace: semua peran yang sudah login
+    Route::get('/katalog', [MarketplaceController::class, 'index'])->name('marketplace.index');
+    Route::get('/katalog/{offer}', [MarketplaceController::class, 'show'])->name('marketplace.show');
+
     // Penyedia material
     Route::middleware('role:provider')->prefix('penyedia')->name('provider.')->group(function () {
         Route::get('/', Provider\DashboardController::class)->name('dashboard');
+
+        Route::resource('penawaran', Provider\MaterialOfferController::class)
+            ->parameters(['penawaran' => 'offer'])
+            ->except('show')
+            ->names('offers');
+        Route::delete('penawaran/{offer}/foto/{image}', [Provider\MaterialOfferController::class, 'destroyImage'])
+            ->name('offers.images.destroy');
     });
 
     // Pengrajin / UMKM pembeli

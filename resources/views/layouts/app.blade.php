@@ -18,6 +18,10 @@
                 @auth
                     <nav aria-label="Navigasi akun" class="flex flex-wrap items-center gap-4 text-base">
                         <a href="{{ route('dashboard') }}">Dashboard</a>
+                        <a href="{{ route('marketplace.index') }}">Katalog</a>
+                        @if (auth()->user()->isRole(\App\Enums\UserRole::Provider))
+                            <a href="{{ route('provider.offers.index') }}">Penawaran saya</a>
+                        @endif
                         <a href="{{ route('profile.edit') }}">Profil</a>
                         <span class="text-abu">{{ auth()->user()->name }} ({{ auth()->user()->role->label() }})</span>
                         <form method="POST" action="{{ route('logout') }}">

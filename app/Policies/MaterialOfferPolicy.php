@@ -25,7 +25,8 @@ class MaterialOfferPolicy
 
     public function view(User $user, MaterialOffer $offer): bool
     {
-        return $offer->status === OfferStatus::Active
+        // Penawaran dari penyedia nonaktif disembunyikan seperti penawaran nonaktif.
+        return ($offer->status === OfferStatus::Active && $offer->provider->isActive())
             || $this->owns($user, $offer)
             || $user->isAdmin();
     }
