@@ -472,3 +472,13 @@
             var(--color-garis) 6px 9px);
     }
 }
+
+/* ===== Permintaan pengadaan ===== */
+@layer components {
+    /* Bagian yang masih menunggu jawaban penyedia: arsir teal muda (beda pola dengan "belum diminta") */
+    .pola-menunggu {
+        background: repeating-linear-gradient(45deg,
+            var(--color-biru) 0 7px,
+            var(--color-teal-logo) 7px 11px);
+    }
+}
