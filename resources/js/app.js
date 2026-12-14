@@ -25,7 +25,9 @@ const lenis = wadahKain && !gerakDikurangi && window.matchMedia('(pointer: fine)
 // jadi halaman pertama terbuka tanpa beban WebGL. Pengecekan WebGL juga ditunda karena
 // membuat konteks WebGL itu sendiri cukup mahal.
 if (wadahKain && !gerakDikurangi) {
-    const pemicu = ['wheel', 'scroll', 'pointermove', 'pointerdown', 'touchstart', 'keydown'];
+    // Event 'scroll' sengaja tidak dipakai: scroll otomatis browser (misalnya membuka URL #fitur)
+    // bukan interaksi pengunjung dan tidak boleh memicu pemuatan WebGL.
+    const pemicu = ['wheel', 'pointermove', 'pointerdown', 'touchstart', 'keydown'];
     let sudah = false;
 
     const muatKain = () => {

@@ -821,7 +821,7 @@ Metodologi pengembangan yang direncanakan: **Agile, Iterative-Incremental**.
 
 ### Validasi Awal dari Konsep Sebelumnya
 
-Data berikut berasal dari riset dan prototype versi sebelumnya, saat proyek ini masih bernama SIRKULA. Data ini **belum memvalidasi fitur baru** seperti Collective Fabric Matching, Demand Intelligence, atau Production Material Planner.
+Data berikut berasal dari riset dan prototype versi sebelumnya. Data ini **belum memvalidasi fitur baru** seperti Collective Fabric Matching, Demand Intelligence, atau Production Material Planner.
 
 | Metode | Responden | Hasil |
 |---|---|---|
@@ -893,7 +893,7 @@ Dampak SERAYA perlu diukur menggunakan data yang dapat diverifikasi.
 
 ## Catatan Kelayakan Kompetisi
 
-Konsep SERAYA (sebelumnya bernama SIRKULA) pernah diikutsertakan dalam **FOSTIFEST 2026**. Pengembangan fitur, algoritma, dan cakupan produk pada versi ini tidak dengan sendirinya menjamin bahwa karya memenuhi ketentuan orisinalitas kompetisi lain.
+Konsep SERAYA pernah diikutsertakan dalam **FOSTIFEST 2026**. Pengembangan fitur, algoritma, dan cakupan produk pada versi ini tidak dengan sendirinya menjamin bahwa karya memenuhi ketentuan orisinalitas kompetisi lain.
 
 Sebelum mendaftarkan versi pengembangan ini ke kompetisi, tim perlu memperoleh **konfirmasi tertulis dari panitia terkait** mengenai kelayakan karya yang dikembangkan dari proyek yang pernah diikutsertakan sebelumnya.
 
