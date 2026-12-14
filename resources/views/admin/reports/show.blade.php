@@ -2,42 +2,81 @@
 
 @section('title', 'Laporan #'.$report->id)
 
-@section('content')
-    <p class="mb-4"><a href="{{ route('admin.reports.index') }}">Kembali ke daftar laporan</a></p>
-    <h1 class="mb-6 text-3xl">Laporan #{{ $report->id }}</h1>
+@use('App\Enums\ReportStatus')
 
-    <dl class="mb-6 grid max-w-2xl grid-cols-[auto_1fr] gap-x-6 gap-y-2">
-        <dt class="font-semibold">Penawaran</dt>
-        <dd><a href="{{ route('marketplace.show', $report->offer) }}">{{ $report->offer->title }}</a> ({{ $report->offer->status->label() }})</dd>
-        <dt class="font-semibold">Penyedia</dt><dd><a href="{{ route('admin.users.show', $report->offer->provider) }}">{{ $report->offer->provider->name }}</a></dd>
-        <dt class="font-semibold">Pelapor</dt><dd>{{ $report->reporter->name }}</dd>
-        <dt class="font-semibold">Alasan</dt><dd>{{ $report->reason }}</dd>
-        <dt class="font-semibold">Keterangan</dt><dd>{{ $report->description ?? '-' }}</dd>
-        <dt class="font-semibold">Status</dt><dd>{{ $report->status->label() }}</dd>
-        @if ($report->reviewer)
-            <dt class="font-semibold">Ditinjau</dt><dd>{{ $report->reviewer->name }}, {{ $report->reviewed_at->format('d/m/Y H:i') }}</dd>
-            <dt class="font-semibold">Catatan admin</dt><dd>{{ $report->admin_note ?? '-' }}</dd>
-        @endif
-    </dl>
+@php
+    // Nomor memakai font-sans: angka Young Serif mudah terbaca sebagai huruf (1 seperti I).
+    $judulHalaman = new \Illuminate\Support\HtmlString(e('Laporan').' <span class="font-sans font-bold">#'.e($report->id).'</span>');
+@endphp
+
+@section('content')
+    <x-page-header :judul="$judulHalaman" :kembali="route('admin.reports.index')" kembali-label="Kembali ke daftar laporan" class="mb-6">
+        <x-slot:aksi><x-badge :status="$report->status" /></x-slot:aksi>
+    </x-page-header>
 
     @error('report')
-        <p role="alert" class="mb-4 text-merah-tombol">{{ $message }}</p>
+        <x-alert jenis="error" class="mb-6">{{ $message }}</x-alert>
     @enderror
 
-    @if ($report->status === \App\Enums\ReportStatus::Open)
-        <form method="POST" action="{{ route('admin.reports.resolve', $report) }}" class="max-w-xl">
-            @csrf
-            <div class="mb-4">
-                <label for="admin_note" class="mb-1 block font-semibold">Catatan tindak lanjut (opsional)</label>
-                <textarea id="admin_note" name="admin_note" rows="3" class="block w-full rounded-lg border border-garis bg-white px-3 py-2"></textarea>
-            </div>
-            <label class="mb-4 flex min-h-12 items-center gap-2">
-                <input type="checkbox" name="deactivate_offer" value="1" class="size-5"> Nonaktifkan penawaran ini
-            </label>
-            <div class="flex flex-wrap gap-4">
-                <x-button type="submit">Selesaikan</x-button>
-                <x-button type="submit" variant="kedua" formaction="{{ route('admin.reports.dismiss', $report) }}">Abaikan</x-button>
-            </div>
-        </form>
-    @endif
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+        <div class="grid content-start gap-6">
+            <section aria-labelledby="judul-isi" class="rounded-3xl border border-garis bg-white p-6 sm:p-8">
+                <h2 id="judul-isi" class="text-2xl">{{ $report->reason }}</h2>
+                @if ($report->description)
+                    <blockquote class="mt-3 border-l-2 border-teal-logo pl-4 text-lg text-tinta">{{ $report->description }}</blockquote>
+                @else
+                    <p class="mt-3 text-abu">Pelapor tidak menulis keterangan.</p>
+                @endif
+                <p class="mt-4 text-base text-abu">
+                    Dilaporkan oleh <span class="font-semibold text-tinta">{{ $report->reporter->name }}</span>
+                    pada <span class="font-sans">{{ $report->created_at->format('d/m/Y H:i') }}</span>.
+                </p>
+            </section>
+
+            <section aria-labelledby="judul-penawaran" class="rounded-3xl border border-garis bg-white p-6 sm:p-8">
+                <h2 id="judul-penawaran" class="mb-4 text-xl">Penawaran yang dilaporkan</h2>
+                <dl class="divide-y divide-garis">
+                    <div class="grid gap-x-6 gap-y-0.5 py-2.5 sm:grid-cols-[8rem_minmax(0,1fr)]">
+                        <dt class="text-base font-semibold text-abu">Penawaran</dt>
+                        <dd><a href="{{ route('marketplace.show', $report->offer) }}" class="font-semibold text-teal">{{ $report->offer->title }}</a></dd>
+                    </div>
+                    <div class="grid gap-x-6 gap-y-0.5 py-2.5 sm:grid-cols-[8rem_minmax(0,1fr)]">
+                        <dt class="text-base font-semibold text-abu">Status</dt>
+                        <dd><x-badge :status="$report->offer->status" /></dd>
+                    </div>
+                    <div class="grid gap-x-6 gap-y-0.5 py-2.5 sm:grid-cols-[8rem_minmax(0,1fr)]">
+                        <dt class="text-base font-semibold text-abu">Penyedia</dt>
+                        <dd><a href="{{ route('admin.users.show', $report->offer->provider) }}" class="font-semibold text-teal">{{ $report->offer->provider->name }}</a></dd>
+                    </div>
+                </dl>
+            </section>
+        </div>
+
+        @if ($report->status === ReportStatus::Open)
+            <section aria-labelledby="judul-tindak" class="self-start rounded-3xl bg-biru p-6 sm:p-8">
+                <h2 id="judul-tindak" class="mb-1 text-2xl">Tindak lanjut</h2>
+                <p class="mb-5 text-base text-tinta">Selesaikan kalau laporan ini benar. Abaikan kalau penawarannya sudah sesuai.</p>
+                <form method="POST" action="{{ route('admin.reports.resolve', $report) }}">
+                    @csrf
+                    <x-form.textarea name="admin_note" label="Catatan tindak lanjut (opsional)" rows="3" maxlength="1000"
+                        hint="Disimpan bersama laporan sebagai catatan administrator." />
+                    <x-form.checkbox name="deactivate_offer" label="Nonaktifkan penawaran ini"
+                        hint="Penawaran tidak lagi tampil di katalog maupun matching." />
+                    <div class="mt-2 flex flex-wrap gap-3">
+                        <x-button type="submit">Selesaikan</x-button>
+                        <x-button type="submit" variant="kedua" formaction="{{ route('admin.reports.dismiss', $report) }}">Abaikan</x-button>
+                    </div>
+                </form>
+            </section>
+        @elseif ($report->reviewer)
+            <section aria-labelledby="judul-tinjauan" class="self-start rounded-3xl bg-biru-tipis p-6 sm:p-8">
+                <h2 id="judul-tinjauan" class="mb-3 text-2xl">Tinjauan administrator</h2>
+                <p class="text-base text-tinta">
+                    {{ $report->status->label() }} oleh <span class="font-semibold">{{ $report->reviewer->name }}</span>
+                    pada <span class="font-sans">{{ $report->reviewed_at->format('d/m/Y H:i') }}</span>.
+                </p>
+                <p class="mt-3 text-tinta">{{ $report->admin_note ?? 'Tanpa catatan.' }}</p>
+            </section>
+        @endif
+    </div>
 @endsection

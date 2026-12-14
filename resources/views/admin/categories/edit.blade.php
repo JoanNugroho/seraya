@@ -3,11 +3,18 @@
 @section('title', 'Ubah kategori')
 
 @section('content')
-    <h1 class="mb-6 text-3xl">Ubah kategori</h1>
-    <form method="POST" action="{{ route('admin.categories.update', $category) }}" class="max-w-xl" novalidate>
-        @csrf
-        @method('PUT')
-        @include('admin.categories._form')
-        <x-button type="submit">Simpan perubahan</x-button>
-    </form>
+    <x-page-header judul="Ubah kategori" :kembali="route('admin.categories.index')" kembali-label="Kembali ke kategori"
+        deskripsi="Perubahan nama langsung terlihat di semua penawaran dan kebutuhan yang memakai kategori ini." />
+
+    <x-card class="max-w-2xl">
+        <form method="POST" action="{{ route('admin.categories.update', $category) }}" novalidate>
+            @csrf
+            @method('PUT')
+            @include('admin.categories._form')
+            <div class="flex flex-wrap items-center gap-4">
+                <x-button type="submit">Simpan perubahan</x-button>
+                <a href="{{ route('admin.categories.index') }}" class="inline-flex min-h-12 items-center font-semibold text-teal">Batal</a>
+            </div>
+        </form>
+    </x-card>
 @endsection
