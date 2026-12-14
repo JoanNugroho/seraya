@@ -17,12 +17,33 @@ function dukungWebGL() {
 
 // Scroll halus di landing: posisi scroll diatur di requestAnimationFrame, jadi isi halaman,
 // kain 3D, dan gulungan bergerak di frame yang sama (tidak tertinggal saat scroll cepat).
-const lenis = wadahKain && !gerakDikurangi ? new Lenis({ autoRaf: true, lerp: 0.11, anchors: { offset: -96 } }) : null;
+// Hanya untuk mouse/trackpad: di layar sentuh, scroll bawaan browser sudah halus dan Lenis tidak menghaluskan sentuhan.
+const lenis = wadahKain && !gerakDikurangi && window.matchMedia('(pointer: fine)').matches ? new Lenis({ autoRaf: true, lerp: 0.11, anchors: { offset: -96 } }) : null;
 
-if (wadahKain && !gerakDikurangi && dukungWebGL()) {
-    import('./kain-gulung.js')
-        .then(({ mulaiGulunganKain }) => mulaiGulunganKain(wadahKain, lenis))
-        .catch(() => document.documentElement.classList.remove('kain-3d'));
+// Three.js (~134 kB gzip) dan WebGL baru disiapkan saat pengunjung mulai berinteraksi
+// (scroll, gerak kursor, sentuh, keyboard). Sebelum itu gulungan CSS statis yang tampil,
+// jadi halaman pertama terbuka tanpa beban WebGL. Pengecekan WebGL juga ditunda karena
+// membuat konteks WebGL itu sendiri cukup mahal.
+if (wadahKain && !gerakDikurangi) {
+    const pemicu = ['wheel', 'scroll', 'pointermove', 'pointerdown', 'touchstart', 'keydown'];
+    let sudah = false;
+
+    const muatKain = () => {
+        if (sudah) return;
+        sudah = true;
+        pemicu.forEach((n) => window.removeEventListener(n, muatKain));
+        if (!dukungWebGL()) {
+            document.documentElement.classList.remove('kain-js');
+            return;
+        }
+        import('./kain-gulung.js')
+            .then(({ mulaiGulunganKain }) => mulaiGulunganKain(wadahKain, lenis))
+            .catch(() => document.documentElement.classList.remove('kain-3d', 'kain-js'));
+    };
+
+    pemicu.forEach((n) => window.addEventListener(n, muatKain, { passive: true }));
+} else {
+    document.documentElement.classList.remove('kain-js');
 }
 
 // Potongan kain di hero: miring mengikuti kursor dan kilapnya ikut bergeser

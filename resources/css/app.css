@@ -208,16 +208,31 @@
     .kain-jalur::before { left: 18px; }
     .kain-jalur::after { right: 18px; }
 
-    /* Gulungan versi CSS: tampil kalau WebGL tidak dipakai */
+    /* Gulungan versi CSS: tampil sebelum kain 3D dimuat dan kalau WebGL tidak dipakai.
+       Dibuat semirip mungkin dengan gulungan 3D: pita tepi biru, jahitan merah, ujung teal. */
     .gulungan-statis {
-        border-radius: 9999px;
+        border-radius: 14px / 50%;
         background-image:
-            linear-gradient(to bottom, rgb(255 255 255 / .6), rgb(255 255 255 / 0) 38%, rgb(34 49 47 / .22)),
-            linear-gradient(to right, var(--color-biru) 0 8px, transparent 8px calc(100% - 8px), var(--color-biru) calc(100% - 8px)),
-            repeating-linear-gradient(90deg, rgb(47 94 107 / .05) 0 1px, transparent 1px 4px);
-        box-shadow: 0 22px 26px -18px rgb(34 49 47 / .45);
+            linear-gradient(to bottom, rgb(255 255 255 / .75), rgb(255 255 255 / .1) 30%, rgb(255 255 255 / 0) 45%, rgb(47 94 107 / .14) 72%, rgb(34 49 47 / .32)),
+            linear-gradient(to right, var(--color-teal-logo) 0 6px, var(--color-biru) 6px 14px, transparent 14px calc(100% - 14px), var(--color-biru) calc(100% - 14px) calc(100% - 6px), var(--color-teal-logo) calc(100% - 6px)),
+            repeating-linear-gradient(90deg, rgb(47 94 107 / .06) 0 1px, transparent 1px 4px),
+            repeating-linear-gradient(0deg, rgb(47 94 107 / .05) 0 1px, transparent 1px 4px);
+        box-shadow: 0 24px 26px -18px rgb(34 49 47 / .45);
     }
+    .gulungan-statis::before,
+    .gulungan-statis::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        border-left: 2px dashed rgb(229 57 53 / .55);
+    }
+    .gulungan-statis::before { left: 22px; }
+    .gulungan-statis::after { right: 22px; }
     .kain-3d .gulungan-statis { visibility: hidden; }
+    /* Selama kain 3D belum dimuat, jalur CSS disembunyikan supaya tidak bergeser saat JS mengatur posisinya */
+    .kain-js:not(.kain-3d) .kain-jalur { visibility: hidden; }
+    /* Section di bawah lipatan tidak dirender sampai mendekati layar */
+    [data-kain-isi] > section { content-visibility: auto; contain-intrinsic-size: auto 900px; }
     /* Mode 3D: jalur CSS hanya jadi bayangan kain di latar, kainnya digambar WebGL */
     .kain-3d .kain-jalur {
         background: none;
@@ -232,11 +247,13 @@
         .kartu-kipas { animation: kartu-kipas .9s cubic-bezier(.2, .9, .25, 1.05) both; }
         .kancing-melayang { animation: kancing-melayang 9s ease-in-out infinite; }
 
+        /* Mulai dari opacity .01 (bukan 0): tampak sama, tetapi browser sudah menghitung teks hero
+           sebagai konten yang terlihat, jadi LCP tidak tertunda oleh jeda animasi. */
         @keyframes muncul-naik {
-            from { opacity: 0; transform: translateY(18px); }
+            from { opacity: .01; transform: translateY(18px); }
         }
         @keyframes muncul-stiker {
-            from { opacity: 0; transform: rotate(calc(var(--putar, 0deg) - 10deg)) scale(.6); }
+            from { opacity: .01; transform: rotate(calc(var(--putar, 0deg) - 10deg)) scale(.6); }
         }
         @keyframes kartu-kipas {
             from { opacity: 0; transform: translateX(-50%) translateY(60px) rotate(0deg) scale(.9); }

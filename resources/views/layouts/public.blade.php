@@ -6,10 +6,15 @@
         <title>@yield('title', 'SERAYA — Every Fiber Holds Potential')</title>
         <meta name="description" content="@yield('description', 'SERAYA: platform pengadaan material tekstil untuk UMKM kreatif dengan Collective Fabric Matching.')">
 
+        {{-- Tandai lebih awal bahwa kain 3D akan dipakai, supaya jalur kain CSS tidak tampil lalu bergeser (CLS) --}}
+        <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('kain-js');</script>
+
         @fonts
-        {{-- Cabinet Grotesk (Fontshare, lisensi gratis ITF) khusus untuk header --}}
+        {{-- Cabinet Grotesk (Fontshare, lisensi gratis ITF) khusus untuk header; dimuat tanpa memblokir render --}}
         <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap">
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+        <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap"></noscript>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body>
@@ -17,7 +22,7 @@
         <header data-header class="header-utama sticky top-0 z-20 -mb-19">
             <div class="header-isi mx-auto grid font-nav h-19 w-[min(1160px,100%-48px)] grid-cols-[1fr_auto_1fr] items-center gap-x-6">
                 <a href="{{ route('landing') }}" aria-label="SERAYA, ke beranda" class="justify-self-start">
-                    <x-logo />
+                    <x-logo prioritas />
                 </a>
 
                 <nav aria-label="Navigasi utama" class="hidden lg:block">
