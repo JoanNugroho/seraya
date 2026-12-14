@@ -462,3 +462,13 @@
     [data-atribut][data-kosong] .sakelar-input:not(:checked) { opacity: .55; }
     [data-atribut][data-kosong] [data-catatan-kosong] { display: block; }
 }
+
+/* ===== Hasil Collective Fabric Matching ===== */
+@layer components {
+    /* Bagian bar yang belum terpenuhi: arsir tipis, supaya beda dengan segmen penyedia tanpa warna baru */
+    .bar-kurang {
+        background: repeating-linear-gradient(-45deg,
+            var(--color-biru-tipis) 0 6px,
+            var(--color-garis) 6px 9px);
+    }
+}
