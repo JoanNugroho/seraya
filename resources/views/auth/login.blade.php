@@ -3,21 +3,23 @@
 @section('title', 'Masuk')
 
 @section('content')
-    <div class="max-w-md">
-        <h1 class="mb-6 text-3xl">Masuk</h1>
+    <x-auth.kerangka judul="Masuk" deskripsi="Masuk untuk mengelola material, kebutuhan, atau permintaan pengadaanmu.">
+        @if ($errors->any())
+            <x-alert jenis="error" class="mb-6">{{ $errors->first() }}</x-alert>
+        @endif
 
         <form method="POST" action="{{ route('login') }}" novalidate>
             @csrf
             <x-form.field name="email" label="Email" type="email" required autocomplete="email" autofocus />
-            <x-form.field name="password" label="Password" type="password" required autocomplete="current-password" />
+            <x-form.password name="password" label="Password" required autocomplete="current-password" />
 
-            <label class="mb-6 flex items-center gap-2">
-                <input type="checkbox" name="remember" value="1" class="size-5"> Ingat saya
-            </label>
+            <x-form.checkbox name="remember" label="Ingat saya di perangkat ini" class="mb-6" />
 
-            <x-button type="submit">Masuk</x-button>
+            <x-button type="submit" class="w-full sm:w-auto">Masuk</x-button>
         </form>
 
-        <p class="mt-6">Belum punya akun? <a href="{{ route('register') }}">Daftar</a></p>
-    </div>
+        <x-slot:bawah>
+            Belum punya akun? <a href="{{ route('register') }}" class="font-semibold text-teal">Daftar sebagai penyedia atau pengrajin</a>
+        </x-slot:bawah>
+    </x-auth.kerangka>
 @endsection

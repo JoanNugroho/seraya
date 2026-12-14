@@ -51,3 +51,16 @@ if (dialog && typeof dialog.showModal === 'function') {
         formTertunda = null;
     });
 }
+
+// Tombol "Tampilkan" pada input password: mengganti type password/text dan aria-pressed.
+document.querySelectorAll('[data-tampilkan-password]').forEach((tombol) => {
+    const input = document.getElementById(tombol.getAttribute('aria-controls'));
+    if (!input) return;
+
+    tombol.addEventListener('click', () => {
+        const tampil = input.type === 'password';
+        input.type = tampil ? 'text' : 'password';
+        tombol.setAttribute('aria-pressed', String(tampil));
+        tombol.firstChild.textContent = tampil ? 'Sembunyikan' : 'Tampilkan';
+    });
+});

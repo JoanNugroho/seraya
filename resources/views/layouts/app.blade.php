@@ -52,7 +52,7 @@
                     <nav aria-label="Menu tamu" class="ml-auto flex items-center gap-1 sm:gap-2">
                         <a href="{{ route('login') }}" @if (request()->routeIs('login')) aria-current="page" @endif
                            class="nav-app flex min-h-12 items-center rounded-full px-3 text-[17px] font-bold text-teal no-underline sm:px-4">Masuk</a>
-                        <x-button :href="route('register')" class="min-h-12! px-5! text-[17px]! sm:px-6.5!">Daftar</x-button>
+                        <x-button :href="route('register')" :aria-current="request()->routeIs('register') ? 'page' : null" class="min-h-12! px-5! text-[17px]! sm:px-6.5!">Daftar</x-button>
                     </nav>
                 @endauth
             </div>
