@@ -42,9 +42,9 @@ const WARNA = {
 
 const FOV = 30;
 const UBIN = 128; // tinggi satu ubin tekstur tenunan (px)
-const KOLOM = 28;
-const BARIS = 140;
-const PUDAR = 240; // panjang bagian awal kain yang memudar ke latar (px)
+const KOLOM = 24;
+const BARIS = 90;
+const PUDAR = 48; // panjang bagian awal kain yang memudar ke latar (px)
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const halus = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
@@ -135,7 +135,9 @@ function buatCanvas(z) {
 
 function buatRenderer(canvas) {
     const r = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    r.setPixelRatio(
+    Math.min(window.devicePixelRatio || 1, 1.25)
+);
     return r;
 }
 
@@ -159,6 +161,39 @@ export function mulaiGulunganKain(wadah, lenis = null) {
 
     const rBelakang = buatRenderer(buatCanvas(1));
     const rDepan = buatRenderer(buatCanvas(15));
+    // Membatasi area animasi kain agar tidak masuk ke hero
+function buatPembatas(renderer, zIndex) {
+    const pembatas = document.createElement('div');
+
+    Object.assign(pembatas.style, {
+        position: 'absolute',
+        inset: '0',
+        pointerEvents: 'none',
+        zIndex: String(zIndex),
+        clipPath: 'inset(100% 0 0 0)',
+    });
+
+    pembatas.setAttribute('aria-hidden', 'true');
+
+    wadah.appendChild(pembatas);
+    pembatas.appendChild(renderer.domElement);
+
+    return pembatas;
+}
+
+const batasKain = buatPembatas(rBelakang, 1);
+const batasGulungan = buatPembatas(rDepan, 15);
+const penutup = document.createElement('div');
+
+Object.assign(penutup.style, {
+    position: 'fixed',
+    inset: '0',
+    background: 'var(--color-krem, #FAF7F2)',
+    pointerEvents: 'none',
+    zIndex: '1',
+});
+
+batasGulungan.prepend(penutup);
     const sBelakang = new Scene();
     const sDepan = new Scene();
     pasangCahaya(sBelakang);
@@ -301,6 +336,19 @@ export function mulaiGulunganKain(wadah, lenis = null) {
         const rBaru = Math.round(kotak.height / 2);
         const wBaru = Math.round(jalur.offsetWidth);
         anchorY = kotak.top + sy + rBaru;
+        // Batas permanen di bawah empat foto kain
+const posisiWadah = wadah.getBoundingClientRect();
+
+const batasAwal = Math.max(
+    0,
+    kotak.top - posisiWadah.top
+);
+
+batasGulungan.style.clipPath =
+    `inset(${batasAwal}px 0 0 0)`;
+
+batasKain.style.clipPath =
+    `inset(${batasAwal + rBaru}px 0 0 0)`;
         rc = Math.max(12, rBaru * 0.34);
         const batas = akhir ? akhir.getBoundingClientRect().top + sy : wadah.getBoundingClientRect().bottom + sy;
         akhirY = batas - rc - 10;
@@ -348,9 +396,17 @@ export function mulaiGulunganKain(wadah, lenis = null) {
         // naik atau turun gulungan selalu tepat di ujung kain dan tidak menabrak isi.
         sHalus = sy;
 
-        const e = halus(sHalus / (vh * 0.55));
-        const parkir = vh - r0 * 0.55;
-        const yHalamanRol = clamp(sHalus + anchorY + (parkir - anchorY) * e, anchorY, akhirY);
+        const parkir = vh - r0 - 24;
+
+const yHalamanRol = clamp(
+    sy + parkir,
+    anchorY,
+    akhirY
+);
+
+const e = 1;
+        penutup.style.top = Math.max(0, yHalamanRol - sy) + 'px';      
+          
         const L = yHalamanRol - anchorY;
         const k = (r0 * r0 - rc * rc) / panjangMaks;
         const r = Math.sqrt(Math.max(rc * rc, r0 * r0 - k * L));
@@ -427,9 +483,11 @@ export function mulaiGulunganKain(wadah, lenis = null) {
         jalur.style.setProperty('--kain-panjang', `${Math.max(0, L - PUDAR)}px`);
         // Isi halaman hanya terlihat di bagian kain yang sudah terbentang (di atas gulungan)
         if (isi) {
-            const terlihat = clamp(yHalamanRol - isiAtas, 0, isiTinggi);
-            isi.style.clipPath = `inset(0 0 ${isiTinggi - terlihat}px 0)`;
-        }
+    const terbuka = Math.max(0, yHalamanRol - isiAtas);
+
+    isi.style.clipPath =
+        `inset(0 0 max(0px, 100% - ${terbuka}px) 0)`;
+}
         if (akhir) {
             const selesai = L >= panjangMaks - 2;
             akhir.style.opacity = selesai ? '1' : '0';
@@ -462,14 +520,9 @@ export function mulaiGulunganKain(wadah, lenis = null) {
         }, { passive: true });
         document.addEventListener('pointerleave', () => { targetKursor = 0; aktif(); });
     }
-    if (lenis) {
-        // Gambar langsung di frame yang sama dengan perubahan scroll dari Lenis
-        lenis.on('scroll', () => {
-            terakhirGerak = performance.now();
-            if (jadwal) cancelAnimationFrame(jadwal);
-            gambar(performance.now());
-        });
-    }
+   if (lenis) {
+    lenis.on('scroll', aktif);
+}
     window.addEventListener('scroll', aktif, { passive: true });
     window.addEventListener('resize', () => { ukur(); aktif(); });
     document.addEventListener('visibilitychange', aktif);
