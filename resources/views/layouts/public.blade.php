@@ -29,7 +29,7 @@
                     <ul class="nav-glide flex gap-1.5">
                         @foreach (['#fitur' => 'Fitur', '#cara-kerja' => 'Cara kerja', '#penyedia' => 'Untuk penyedia', '#dampak' => 'Dampak'] as $href => $label)
                             <li>
-                                <a href="{{ $href }}" class="block rounded-full px-4 py-2.5 text-[19px] leading-normal font-bold tracking-[-0.01em] text-tinta no-underline hover:bg-biru-tipis">{{ $label }}</a>
+                                <a href="{{ $href }}" class="block rounded-full px-4 py-2.5 text-[19px] xl:text-[22px] leading-normal font-bold tracking-[-0.01em] text-tinta no-underline hover:bg-biru-tipis">{{ $label }}</a>
                             </li>
                         @endforeach
                     </ul>
@@ -37,10 +37,10 @@
 
                 <div class="col-start-3 flex items-center gap-2.5 justify-self-end">
                     @auth
-                        <x-button :href="route('dashboard')" size="sm" class="text-[19px]! px-6! tracking-[0.01em]"><span class="block [text-box:trim-both_cap_alphabetic]">Dashboard</span></x-button>
+                        <x-button :href="route('dashboard')" size="sm" class="text-[19px] xl:text-[22px]! px-6! tracking-[0.01em]"><span class="block [text-box:trim-both_cap_alphabetic]">Dashboard</span></x-button>
                     @else
-                        <a href="{{ route('login') }}" class="hidden px-3 py-2.5 text-[19px] font-bold tracking-[0.01em] text-teal no-underline sm:block">Masuk</a>
-                        <x-button :href="route('register')" size="sm" class="text-[19px]! px-6! tracking-[0.01em]"><span class="block [text-box:trim-both_cap_alphabetic]">Daftar</span></x-button>
+                        <a href="{{ route('login') }}" class="hidden px-3 py-2.5 text-[19px] xl:text-[22px] font-bold tracking-[0.01em] text-teal no-underline sm:block">Masuk</a>
+                        <x-button :href="route('register')" size="sm" class="text-[19px] xl:text-[22px]! px-6! tracking-[0.01em]"><span class="block [text-box:trim-both_cap_alphabetic]">Daftar</span></x-button>
                     @endauth
                 </div>
             </div>
