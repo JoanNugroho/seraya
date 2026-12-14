@@ -1,5 +1,8 @@
 // Gulungan kain 3D di landing page. Hanya dimuat kalau halaman punya [data-kain],
 // pengguna tidak meminta gerak dikurangi, dan browser mendukung WebGL.
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
+
 const wadahKain = document.querySelector('[data-kain]');
 const gerakDikurangi = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -12,9 +15,13 @@ function dukungWebGL() {
     }
 }
 
+// Scroll halus di landing: posisi scroll diatur di requestAnimationFrame, jadi isi halaman,
+// kain 3D, dan gulungan bergerak di frame yang sama (tidak tertinggal saat scroll cepat).
+const lenis = wadahKain && !gerakDikurangi ? new Lenis({ autoRaf: true, lerp: 0.11, anchors: { offset: -96 } }) : null;
+
 if (wadahKain && !gerakDikurangi && dukungWebGL()) {
     import('./kain-gulung.js')
-        .then(({ mulaiGulunganKain }) => mulaiGulunganKain(wadahKain))
+        .then(({ mulaiGulunganKain }) => mulaiGulunganKain(wadahKain, lenis))
         .catch(() => document.documentElement.classList.remove('kain-3d'));
 }
 

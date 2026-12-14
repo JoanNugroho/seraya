@@ -149,7 +149,7 @@ function pasangCahaya(scene) {
     scene.add(pantul);
 }
 
-export function mulaiGulunganKain(wadah) {
+export function mulaiGulunganKain(wadah, lenis = null) {
     const anchor = wadah.querySelector('[data-kain-anchor]');
     const jalur = wadah.querySelector('[data-kain-jalur]');
     const akhir = document.querySelector('[data-kain-akhir]');
@@ -459,6 +459,14 @@ export function mulaiGulunganKain(wadah) {
             aktif();
         }, { passive: true });
         document.addEventListener('pointerleave', () => { targetKursor = 0; aktif(); });
+    }
+    if (lenis) {
+        // Gambar langsung di frame yang sama dengan perubahan scroll dari Lenis
+        lenis.on('scroll', () => {
+            terakhirGerak = performance.now();
+            if (jadwal) cancelAnimationFrame(jadwal);
+            gambar(performance.now());
+        });
     }
     window.addEventListener('scroll', aktif, { passive: true });
     window.addEventListener('resize', () => { ukur(); aktif(); });
