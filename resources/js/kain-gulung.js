@@ -169,7 +169,6 @@ export function mulaiGulunganKain(wadah) {
     const nVert = (KOLOM + 1) * (BARIS + 1);
     const posisi = new Float32Array(nVert * 3);
     const uv = new Float32Array(nVert * 2);
-    const warna = new Float32Array(nVert * 4).fill(1); // alfa per titik untuk memudarkan ujung awal kain
     const indeks = [];
     for (let i = 0; i < BARIS; i++) {
         for (let j = 0; j < KOLOM; j++) {
@@ -181,7 +180,6 @@ export function mulaiGulunganKain(wadah) {
     const geoKain = new BufferGeometry();
     geoKain.setAttribute('position', new BufferAttribute(posisi, 3));
     geoKain.setAttribute('uv', new BufferAttribute(uv, 2));
-    geoKain.setAttribute('color', new BufferAttribute(warna, 4));
     geoKain.setIndex(indeks);
 
     const bahanKain = new MeshPhysicalMaterial({
@@ -190,8 +188,6 @@ export function mulaiGulunganKain(wadah) {
         sheenRoughness: 0.45,
         sheenColor: WARNA.biruTipis,
         side: DoubleSide,
-        vertexColors: true,
-        transparent: true,
     });
     const kain = new Mesh(geoKain, bahanKain);
     kain.frustumCulled = false;
@@ -368,6 +364,11 @@ export function mulaiGulunganKain(wadah) {
         const atas = Math.max(anchorY, sy - 160);
         const bawah = yHalamanRol;
         kain.visible = bawah - atas > 2;
+        // Ujung awal kain memudar ke latar lewat mask CSS pada canvas belakang
+        // (material tetap opaque supaya warna dan lipatan kain tidak ikut pucat).
+        const yAwal = anchorY - sy;
+        rBelakang.domElement.style.maskImage = rBelakang.domElement.style.webkitMaskImage =
+            `linear-gradient(to bottom, transparent ${yAwal}px, #000 ${yAwal + PUDAR}px)`;
         if (kain.visible) {
             const waktu = t * 0.001;
             for (let i = 0; i <= BARIS; i++) {
@@ -376,7 +377,6 @@ export function mulaiGulunganKain(wadah) {
                 const dariAwal = py - anchorY;
                 const gelombang = halus(dariRol / 220); // rata saat masuk ke gulungan
                 const tenang = halus(dariAwal / 260); // rata di dekat pangkal supaya menyambung
-                const pudar = halus(dariAwal / PUDAR);
                 for (let j = 0; j <= KOLOM; j++) {
                     const u = j / KOLOM;
                     const n = i * (KOLOM + 1) + j;
@@ -398,7 +398,6 @@ export function mulaiGulunganKain(wadah) {
                     posisi[n * 3 + 2] = lipat * gelombang * tenang + (1 - gelombang) * r * 0.6 + gembung * tenang;
                     uv[n * 2] = u;
                     uv[n * 2 + 1] = -py / UBIN;
-                    warna[n * 4 + 3] = pudar;
                 }
             }
             geoKain.attributes.position.needsUpdate = true;
