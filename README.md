@@ -768,8 +768,7 @@ cp .env.example .env
 php artisan key:generate
 
 # Atur DB_* di .env. Bawaan .env.example adalah MySQL dengan database "seraya".
-# Isi SEED_DEMO_PASSWORD di .env untuk password akun data contoh,
-# atau biarkan kosong agar seeder membuat password acak dan menampilkannya sekali.
+# Akun data contoh memakai password dari SEED_DEMO_PASSWORD (bawaan: 123, hanya untuk lokal).
 php artisan migrate --seed
 php artisan storage:link
 
@@ -779,7 +778,7 @@ npm run build
 php artisan serve
 ```
 
-Seeder membuat kategori dan **data contoh** dari contoh kasus README (penyedia A–D dan kebutuhan 10 kg jeans tebal). Akun contohnya memakai email `admin@`, `pengrajin@`, dan `penyedia.a@` sampai `penyedia.d@contoh.seraya.test`. Data ini bukan data pengguna sungguhan.
+Seeder membuat kategori dan **data contoh** dari contoh kasus README (penyedia A–D dan kebutuhan 10 kg jeans tebal). Akun contohnya memakai email `admin@`, `pengrajin@`, dan `penyedia.a@` sampai `penyedia.d@contoh.seraya.test` dengan password `123` agar mudah dipakai semua kontributor saat pengembangan lokal. Saat `APP_ENV=production`, password bawaan ini tidak dipakai dan seeder membuat password acak. Data ini bukan data pengguna sungguhan.
 
 Akun administrator tidak bisa dibuat lewat halaman registrasi. Buat lewat perintah berikut; password diketik sendiri dan tidak ditampilkan:
 

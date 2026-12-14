@@ -9,7 +9,10 @@ use App\Models\MaterialCategory;
 use App\Models\MaterialNeed;
 use App\Models\MaterialOffer;
 use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\DemoDataSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class SeederTest extends TestCase
@@ -52,5 +55,48 @@ class SeederTest extends TestCase
         $this->assertSame(6, User::count());
         $this->assertSame(4, MaterialOffer::count());
         $this->assertSame(1, MaterialNeed::count());
+    }
+
+    private function seedWithPassword(?string $value): User
+    {
+        if ($value === null) {
+            unset($_SERVER['SEED_DEMO_PASSWORD'], $_ENV['SEED_DEMO_PASSWORD']);
+        } else {
+            $_SERVER['SEED_DEMO_PASSWORD'] = $_ENV['SEED_DEMO_PASSWORD'] = $value;
+        }
+        // Panggil seeder langsung: db:seed di environment production meminta konfirmasi.
+        $this->app->make(DatabaseSeeder::class)->setContainer($this->app)->__invoke();
+
+        return User::where('email', 'pengrajin@contoh.seraya.test')->firstOrFail();
+    }
+
+    protected function tearDown(): void
+    {
+        unset($_SERVER['SEED_DEMO_PASSWORD'], $_ENV['SEED_DEMO_PASSWORD']);
+        parent::tearDown();
+    }
+
+    public function test_lokal_tanpa_isian_memakai_password_bawaan_untuk_kontributor(): void
+    {
+        $user = $this->seedWithPassword('');
+
+        $this->assertTrue(Hash::check(DemoDataSeeder::DEFAULT_PASSWORD, $user->password));
+    }
+
+    public function test_isian_env_tetap_dipakai_jika_ada(): void
+    {
+        $user = $this->seedWithPassword('pilihan-sendiri-99');
+
+        $this->assertTrue(Hash::check('pilihan-sendiri-99', $user->password));
+    }
+
+    public function test_produksi_tidak_pernah_memakai_password_bawaan(): void
+    {
+        $this->app->detectEnvironment(fn () => 'production');
+
+        foreach (['', DemoDataSeeder::DEFAULT_PASSWORD] as $value) {
+            $user = $this->seedWithPassword($value);
+            $this->assertFalse(Hash::check(DemoDataSeeder::DEFAULT_PASSWORD, $user->password), "nilai '{$value}' lolos di produksi");
+        }
     }
 }
