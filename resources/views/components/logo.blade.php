@@ -1,4 +1,5 @@
-{{-- Logo SERAYA dipotong dari file logo (docs/assets/seraya-logo.webp) agar hanya wordmark yang tampil. --}}
-<span {{ $attributes->merge(['class' => 'relative block h-[41px] w-[132px] flex-none overflow-hidden']) }}>
-    <img src="{{ asset('images/seraya-logo.webp') }}" alt="SERAYA" class="absolute top-[-29px] left-[-30px] w-[185px] max-w-none">
-</span>
+@props(['prioritas' => false])
+{{-- Wordmark SERAYA: potongan kecil (396×123, ~27 KB) dari docs/assets/seraya-logo.webp, bukan file penuh 90 KB yang dipotong dengan CSS. --}}
+<img src="{{ asset('images/seraya-wordmark.webp') }}" alt="SERAYA" width="132" height="41"
+     @if ($prioritas) fetchpriority="high" @else loading="lazy" decoding="async" @endif
+     {{ $attributes->merge(['class' => 'block h-[41px] w-[132px] flex-none']) }}>

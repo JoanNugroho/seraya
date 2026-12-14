@@ -440,7 +440,9 @@ export function mulaiGulunganKain(wadah, lenis = null) {
         rDepan.render(sDepan, kamera);
 
         const bergerak = kuatKursor > 0.01 || sy !== sHalus || t - terakhirGerak < 2500 || diHero > 0;
-        if (bergerak && !document.hidden) minta();
+        // Berhenti menggambar kalau gulungan dan kain sedang di luar layar (misalnya di hero sebelum di-scroll)
+        const diLayar = yHalamanRol - sy - r0 * 1.4 < vh;
+        if (bergerak && diLayar && !document.hidden) minta();
     }
 
     ukur();
