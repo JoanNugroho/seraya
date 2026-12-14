@@ -1,52 +1,75 @@
 {{--
-    Field form kebutuhan. Setiap atribut bisa ditandai "Wajib" (penawaran yang tidak
-    memenuhi langsung dikeluarkan) atau dibiarkan sebagai preferensi (hanya memengaruhi skor).
-    Atribut yang dikosongkan tidak dipakai.
+    Field form kebutuhan; dipakai halaman tambah dan ubah.
+    Setiap atribut spesifikasi bisa ditandai "Wajib" (penawaran yang tidak memenuhi langsung dikeluarkan)
+    atau dibiarkan sebagai preferensi (hanya memengaruhi skor). Atribut yang dikosongkan tidak dipakai.
 --}}
 @php
-    $wajib = function (string $name, bool $checked) {
-        $isChecked = old($name, $checked) ? 'checked' : '';
-
-        return '<label class="mb-4 -mt-2 inline-flex min-h-12 items-center gap-2"><input type="checkbox" name="'.$name.'" value="1" class="size-5" '.$isChecked.'> Wajib</label>';
-    };
+    $satuanAwal = old('unit', $need->unit?->value);
+    $labelSatuan = $satuanAwal ? ($units[$satuanAwal] ?? 'satuan') : 'satuan';
+    $desimal = fn ($v) => $v === null || $v === '' ? null : (float) $v;
 @endphp
 
-<x-form.field name="title" label="Nama kebutuhan" :value="$need->title" required placeholder="mis. Bahan tas jeans" />
-<x-form.field name="required_quantity" label="Jumlah dibutuhkan" type="number" step="0.01" :value="$need->required_quantity" required />
-<x-form.select name="unit" label="Satuan (selalu wajib sama)" :options="$units" :value="$need->unit?->value" required />
+<x-form.bagian nomor="1" judul="Apa yang kamu butuhkan?">
+    <x-form.field name="title" label="Nama kebutuhan" :value="$need->title" required placeholder="mis. Bahan tas jeans" />
+    <div class="grid gap-x-5 sm:grid-cols-2">
+        <x-form.select name="unit" label="Satuan" :options="$units" :value="$need->unit?->value" required data-satuan-sumber
+            hint="Selalu wajib sama: kebutuhan dalam kg hanya dicocokkan dengan penawaran dalam kg." />
+        <x-form.field name="required_quantity" label="Jumlah dibutuhkan" type="number" step="0.01" min="0" inputmode="decimal"
+            :value="$desimal($need->required_quantity)" required :akhiran="$labelSatuan" data-pola="{satuan}" />
+    </div>
+</x-form.bagian>
 
-<fieldset class="mb-6 rounded-lg border border-garis p-4">
-    <legend class="px-2 font-semibold">Spesifikasi material</legend>
-    <p class="mb-4 text-base text-abu">Kosongkan yang tidak penting. Centang "Wajib" bila penawaran harus memenuhi atribut itu.</p>
+<x-form.bagian nomor="2" judul="Spesifikasi">
+    <div class="mb-5 grid gap-2 rounded-2xl bg-biru-tipis p-4 text-base sm:grid-cols-3 sm:gap-4">
+        <p><span class="font-semibold text-teal">Wajib aktif:</span> penawaran yang tidak sesuai tidak ikut dihitung.</p>
+        <p><span class="font-semibold text-teal">Wajib mati:</span> boleh mendekati. Hanya memengaruhi urutan rekomendasi.</p>
+        <p><span class="font-semibold text-teal">Dikosongkan:</span> atribut itu tidak dipakai sama sekali.</p>
+    </div>
 
-    <x-form.select name="category_id" label="Jenis (kategori)" :options="$categories" :value="$criteria->categoryId" placeholder="Bebas" />
-    {!! $wajib('category_required', $criteria->categoryRequired) !!}
+    @foreach ([
+        'category' => 'Jenis (kategori)',
+        'thickness' => 'Ketebalan',
+        'dimension' => 'Ukuran minimal',
+        'condition' => 'Kondisi minimal',
+        'color' => 'Warna',
+        'pattern' => 'Pola/motif',
+    ] as $atribut => $judulAtribut)
+        <div data-atribut class="mb-4 rounded-2xl border border-garis p-4 sm:p-5">
+            @switch($atribut)
+                @case('category')
+                    <x-form.select name="category_id" label="Jenis (kategori)" :options="$categories" :value="$criteria->categoryId" placeholder="Bebas" />
+                    @break
+                @case('thickness')
+                    <x-form.select name="thickness" label="Ketebalan" :options="$thicknesses" :value="$criteria->thickness?->value" placeholder="Bebas" />
+                    @break
+                @case('dimension')
+                    <div class="grid gap-x-5 sm:grid-cols-2">
+                        <x-form.field name="length" label="Panjang minimal" type="number" step="0.01" min="0" inputmode="decimal" akhiran="cm" :value="$criteria->length" />
+                        <x-form.field name="width" label="Lebar minimal" type="number" step="0.01" min="0" inputmode="decimal" akhiran="cm" :value="$criteria->width" />
+                    </div>
+                    @break
+                @case('condition')
+                    <x-form.select name="condition" label="Kondisi minimal" :options="$conditions" :value="$criteria->minCondition?->value" placeholder="Bebas"
+                        hint="Kondisi yang lebih baik ikut terhitung." />
+                    @break
+                @case('color')
+                    <x-form.field name="color" label="Warna" :value="$criteria->color" placeholder="mis. biru" />
+                    @break
+                @case('pattern')
+                    <x-form.field name="pattern" label="Pola/motif" :value="$criteria->pattern" placeholder="mis. polos" />
+                    @break
+            @endswitch
 
-    <x-form.select name="thickness" label="Ketebalan" :options="$thicknesses" :value="$criteria->thickness?->value" placeholder="Bebas" />
-    {!! $wajib('thickness_required', $criteria->thicknessRequired) !!}
+            <div class="-mt-1 border-t border-garis pt-2">
+                <x-form.sakelar :name="$atribut.'_required'" :label="'Wajib'.($atribut === 'dimension' ? ' (panjang dan lebar)' : '')"
+                    :checked="$criteria->{$atribut.'Required'}" :konteks="$judulAtribut" />
+                <p data-catatan-kosong class="text-base text-abu">Isi nilainya dulu kalau ingin dijadikan wajib.</p>
+            </div>
+        </div>
+    @endforeach
+</x-form.bagian>
 
-    <x-form.field name="length" label="Panjang minimal (cm)" type="number" step="0.01" :value="$criteria->length" />
-    <x-form.field name="width" label="Lebar minimal (cm)" type="number" step="0.01" :value="$criteria->width" />
-    {!! $wajib('dimension_required', $criteria->dimensionRequired) !!}
-
-    <x-form.select name="condition" label="Kondisi minimal" :options="$conditions" :value="$criteria->minCondition?->value" placeholder="Bebas" />
-    {!! $wajib('condition_required', $criteria->conditionRequired) !!}
-
-    <x-form.field name="color" label="Warna" :value="$criteria->color" />
-    {!! $wajib('color_required', $criteria->colorRequired) !!}
-
-    <x-form.field name="pattern" label="Pola/motif" :value="$criteria->pattern" />
-    {!! $wajib('pattern_required', $criteria->patternRequired) !!}
-</fieldset>
-
-<fieldset class="mb-6 rounded-lg border border-garis p-4">
-    <legend class="px-2 font-semibold">Jika digabung dari beberapa penyedia</legend>
-    <label class="flex min-h-12 items-center gap-2">
-        <input type="checkbox" name="uniform_color" value="1" class="size-5" @checked(old('uniform_color', $criteria->uniformColor))>
-        Semua kain dalam satu paket harus sama warnanya
-    </label>
-    <label class="flex min-h-12 items-center gap-2">
-        <input type="checkbox" name="uniform_pattern" value="1" class="size-5" @checked(old('uniform_pattern', $criteria->uniformPattern))>
-        Semua kain dalam satu paket harus sama polanya
-    </label>
-</fieldset>
+<x-form.bagian nomor="3" judul="Kalau digabung dari beberapa penyedia" deskripsi="Berlaku saat satu paket berisi kain dari lebih dari satu penyedia.">
+    <x-form.checkbox name="uniform_color" label="Semua kain dalam satu paket harus sama warnanya" :checked="$criteria->uniformColor" />
+    <x-form.checkbox name="uniform_pattern" label="Semua kain dalam satu paket harus sama polanya" :checked="$criteria->uniformPattern" />
+</x-form.bagian>

@@ -113,3 +113,32 @@ document.querySelectorAll('[data-pratinjau-foto]').forEach((input) => {
         peringatan.hidden = pesan.length === 0;
     });
 });
+
+// Katalog: tombol "Filter" membuka/menutup panel filter di layar kecil.
+const tombolFilter = document.querySelector('[data-filter-tombol]');
+const panelFilter = document.querySelector('[data-panel-filter]');
+if (tombolFilter && panelFilter) {
+    tombolFilter.addEventListener('click', () => {
+        const buka = !panelFilter.hasAttribute('data-terbuka');
+        panelFilter.toggleAttribute('data-terbuka', buka);
+        tombolFilter.setAttribute('aria-expanded', String(buka));
+        if (buka) panelFilter.querySelector('select, input')?.focus();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && panelFilter.hasAttribute('data-terbuka') && panelFilter.contains(document.activeElement)) {
+            panelFilter.removeAttribute('data-terbuka');
+            tombolFilter.setAttribute('aria-expanded', 'false');
+            tombolFilter.focus();
+        }
+    });
+}
+
+// Form kebutuhan: baris atribut yang nilainya masih kosong ditandai data-kosong
+// (sakelar "Wajib" diredupkan dan diberi keterangan; tetap bisa diklik, data terkirim apa adanya).
+document.querySelectorAll('[data-atribut]').forEach((baris) => {
+    const isian = [...baris.querySelectorAll('input:not([type=checkbox]), select')];
+    const periksa = () => baris.toggleAttribute('data-kosong', isian.every((el) => el.value.trim() === ''));
+    isian.forEach((el) => el.addEventListener('input', periksa));
+    isian.forEach((el) => el.addEventListener('change', periksa));
+    periksa();
+});
