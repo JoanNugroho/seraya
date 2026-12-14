@@ -5,8 +5,9 @@
                 <h2 class="max-w-[16ch] text-[clamp(32px,4vw,48px)] text-white">Mulai dari satu kebutuhan.</h2>
                 <p class="mt-4 max-w-[46ch] text-white/85">Tulis kain yang kamu cari, atau tawarkan stok yang kamu punya. Uji coba awal berfokus di Surakarta dan sekitarnya.</p>
                 <div class="mt-7.5 flex flex-wrap gap-3">
-                    <x-button href="#">Daftar sebagai pengrajin</x-button>
-                    <x-button href="#" variant="garis-terang">Daftar sebagai penyedia</x-button>
+                    {{-- Pengguna yang sudah login diarahkan ke dashboard oleh middleware guest. --}}
+                    <x-button :href="route('register', ['peran' => 'buyer'])">Daftar sebagai pengrajin</x-button>
+                    <x-button :href="route('register', ['peran' => 'provider'])" variant="garis-terang">Daftar sebagai penyedia</x-button>
                 </div>
             </div>
             <div class="grid gap-3">

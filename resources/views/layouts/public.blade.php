@@ -36,8 +36,12 @@
                 </nav>
 
                 <div class="col-start-3 flex items-center gap-2.5 justify-self-end">
-                    <a href="#" class="hidden px-3 py-2.5 text-[19px] font-bold tracking-[0.01em] text-teal no-underline sm:block">Masuk</a>
-                    <x-button href="#" size="sm" class="text-[19px]! px-6! tracking-[0.01em]"><span class="block [text-box:trim-both_cap_alphabetic]">Daftar</span></x-button>
+                    @auth
+                        <x-button :href="route('dashboard')" size="sm" class="text-[19px]! px-6! tracking-[0.01em]"><span class="block [text-box:trim-both_cap_alphabetic]">Dashboard</span></x-button>
+                    @else
+                        <a href="{{ route('login') }}" class="hidden px-3 py-2.5 text-[19px] font-bold tracking-[0.01em] text-teal no-underline sm:block">Masuk</a>
+                        <x-button :href="route('register')" size="sm" class="text-[19px]! px-6! tracking-[0.01em]"><span class="block [text-box:trim-both_cap_alphabetic]">Daftar</span></x-button>
+                    @endauth
                 </div>
             </div>
         </header>
@@ -54,8 +58,8 @@
                         <p class="mt-3.5 max-w-[34ch] text-[15px] text-abu">Serat dan daya. Platform pengadaan material tekstil untuk UMKM kreatif.</p>
                     </div>
                     @foreach ([
-                        'Produk' => ['#fitur' => 'Fitur', '#cara-kerja' => 'Cara kerja', '#' => 'Marketplace'],
-                        'Pengguna' => ['#' => 'Pengrajin dan UMKM', '#penyedia' => 'Penyedia material', '#dampak' => 'Dampak'],
+                        'Produk' => ['#fitur' => 'Fitur', '#cara-kerja' => 'Cara kerja', route('marketplace.index') => 'Marketplace'],
+                        'Pengguna' => [route('register', ['peran' => 'buyer']) => 'Pengrajin dan UMKM', '#penyedia' => 'Penyedia material', '#dampak' => 'Dampak'],
                         'Tim' => ['#tim' => 'JARtim', '#ums' => 'Universitas Muhammadiyah Surakarta'],
                     ] as $judul => $tautan)
                         <div>

@@ -26,7 +26,7 @@
                             'border-merah-tombol' => $errors->has('role'),
                             'border-garis' => ! $errors->has('role'),
                         ])>
-                            <input type="radio" name="role" value="{{ $role->value }}"{!! old('role') === $role->value ? ' checked' : '' !!} required
+                            <input type="radio" name="role" value="{{ $role->value }}"{!! old('role', $selectedRole ?? null) === $role->value ? ' checked' : '' !!} required
                                    class="mt-1 size-5 flex-none accent-teal focus-visible:outline-none">
                             <span>
                                 <span class="block font-bold text-teal">{{ $role->label() }}</span>

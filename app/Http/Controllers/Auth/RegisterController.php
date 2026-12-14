@@ -8,14 +8,22 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class RegisterController extends Controller
 {
-    public function create(): View
+    public function create(Request $request): View
     {
-        return view('auth.register', ['roles' => UserRole::registrable()]);
+        $roles = UserRole::registrable();
+        // Tautan landing bisa memilih peran lebih dulu: /daftar?peran=provider|buyer.
+        $peran = UserRole::tryFrom((string) $request->query('peran'));
+
+        return view('auth.register', [
+            'roles' => $roles,
+            'selectedRole' => in_array($peran, $roles, true) ? $peran->value : null,
+        ]);
     }
 
     public function store(RegisterRequest $request): RedirectResponse

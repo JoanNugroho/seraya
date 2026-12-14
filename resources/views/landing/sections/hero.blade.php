@@ -49,8 +49,16 @@
         </p>
 
         <div class="muncul-naik mt-8 flex flex-wrap justify-center gap-3 [animation-delay:.9s]">
-            <x-button href="#">Cari material</x-button>
-            <x-button href="#" variant="kedua">Tawarkan stok kain</x-button>
+            {{-- Katalog butuh login: tamu diarahkan ke Masuk, lalu kembali ke katalog. --}}
+            <x-button :href="route('marketplace.index')">Cari material</x-button>
+            @php
+                $tawarkan = match (true) {
+                    auth()->guest() => route('register', ['peran' => 'provider']),
+                    auth()->user()->isRole(\App\Enums\UserRole::Provider) => route('provider.offers.create'),
+                    default => route('dashboard'),
+                };
+            @endphp
+            <x-button :href="$tawarkan" variant="kedua">Tawarkan stok kain</x-button>
         </div>
 
         {{-- Potongan contoh kain (tanpa bingkai) yang dikipas di atas gulungan --}}
