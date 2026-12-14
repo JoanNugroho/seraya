@@ -58,4 +58,12 @@ class KomponenFormTest extends TestCase
             ->assertSee('data-akhiran', false)
             ->assertSee('per kg');
     }
+
+    public function test_sakelar_memakai_role_switch(): void
+    {
+        $this->withViewErrors([])
+            ->blade('<x-form.sakelar name="color_required" label="Wajib" :checked="true" />')
+            ->assertSee('role="switch"', false)
+            ->assertSee('name="color_required" value="1" checked', false);
+    }
 }

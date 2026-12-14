@@ -376,7 +376,14 @@
         border-bottom: 1px solid var(--color-garis);
         vertical-align: top;
     }
-    .tabel-responsif tbody tr:last-child td { border-bottom: 0; }
+    .tabel-responsif tbody th {
+        padding: 14px 16px;
+        font-size: 1rem;
+        color: var(--color-tinta);
+        vertical-align: top;
+    }
+    .tabel-responsif tbody tr:last-child td,
+    .tabel-responsif tbody tr:last-child th { border-bottom: 0; }
 
     @media (max-width: 39.99rem) {
         .tabel-responsif thead {
@@ -395,24 +402,63 @@
             border-bottom: 1px solid var(--color-garis);
         }
         .tabel-responsif tbody tr:last-child { border-bottom: 0; }
-        .tabel-responsif td {
+        .tabel-responsif td,
+        .tabel-responsif tbody th {
             display: grid;
             grid-template-columns: minmax(96px, 38%) 1fr;
             gap: 12px;
             padding: 6px 16px;
             border-bottom: 0;
         }
-        .tabel-responsif td[data-label]::before {
+        .tabel-responsif td[data-label]::before,
+        .tabel-responsif tbody th[data-label]::before {
             content: attr(data-label);
             font-weight: 600;
             color: var(--color-abu);
         }
         .tabel-responsif td:not([data-label]) { grid-template-columns: 1fr; }
-        .tabel-responsif td > * { justify-self: start; }
+        .tabel-responsif td > *,
+        .tabel-responsif tbody th > * { justify-self: start; }
     }
 
     /* Panel filter katalog: di bawah lg terlipat (hanya kalau JS aktif), dibuka lewat tombol Filter */
     @media (max-width: 63.99rem) {
         .js [data-panel-filter]:not([data-terbuka]) { display: none; }
     }
+
+    /* Sakelar: checkbox asli bergaya tombol geser (role="switch") */
+    .sakelar-input {
+        appearance: none;
+        position: relative;
+        flex: none;
+        width: 52px;
+        height: 30px;
+        border-radius: 9999px;
+        background: var(--color-garis);
+        box-shadow: inset 0 0 0 2px var(--color-abu);
+        cursor: pointer;
+        transition: background-color 160ms ease-out;
+    }
+    .sakelar-input::after {
+        content: "";
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        width: 22px;
+        height: 22px;
+        border-radius: 9999px;
+        background: #fff;
+        box-shadow: 0 1px 3px rgb(34 49 47 / .35);
+        transition: transform 160ms ease-out;
+    }
+    .sakelar-input:checked { background: var(--color-teal); box-shadow: none; }
+    .sakelar-input:checked::after { transform: translateX(22px); }
+    @media (prefers-reduced-motion: reduce) {
+        .sakelar-input, .sakelar-input::after { transition: none; }
+    }
+
+    /* Baris atribut kebutuhan yang nilainya masih kosong: sakelar wajib diredupkan (tetap bisa dipakai) */
+    [data-atribut] [data-catatan-kosong] { display: none; }
+    [data-atribut][data-kosong] .sakelar-input:not(:checked) { opacity: .55; }
+    [data-atribut][data-kosong] [data-catatan-kosong] { display: block; }
 }

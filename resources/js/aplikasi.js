@@ -132,3 +132,13 @@ if (tombolFilter && panelFilter) {
         }
     });
 }
+
+// Form kebutuhan: baris atribut yang nilainya masih kosong ditandai data-kosong
+// (sakelar "Wajib" diredupkan dan diberi keterangan; tetap bisa diklik, data terkirim apa adanya).
+document.querySelectorAll('[data-atribut]').forEach((baris) => {
+    const isian = [...baris.querySelectorAll('input:not([type=checkbox]), select')];
+    const periksa = () => baris.toggleAttribute('data-kosong', isian.every((el) => el.value.trim() === ''));
+    isian.forEach((el) => el.addEventListener('input', periksa));
+    isian.forEach((el) => el.addEventListener('change', periksa));
+    periksa();
+});
