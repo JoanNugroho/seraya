@@ -12,7 +12,7 @@
 
 > Platform digital untuk membantu UMKM kreatif merencanakan dan mengoptimalkan pengadaan bahan baku tekstil melalui pencocokan kebutuhan dan penggabungan pasokan dari beberapa penyedia.
 
-**Status:** Pengembangan MVP (backend inti selesai, antarmuka final dalam pengerjaan)  
+**Status:** Pengembangan MVP (backend inti selesai; antarmuka aplikasi sudah didesain ulang untuk layout dan komponen, autentikasi, penyedia, katalog, kebutuhan, dan hasil Collective Fabric Matching; halaman pengadaan dan admin masih dalam pengerjaan)  
 **Platform:** Web responsif  
 **Fokus:** UMKM kreatif  
 **SDG:** 8 (utama) dan 12 (pendukung)  
@@ -392,11 +392,18 @@ seraya/
 │   └── seeders/                        # Data awal dan data demo
 │
 ├── resources/
-│   ├── css/                            # Stylesheet
+│   ├── css/                            # Stylesheet dan token desain (app.css)
 │   ├── js/                             # JavaScript frontend
+│   │   └── aplikasi.js                 # Menu ponsel dan dialog konfirmasi (data-konfirmasi)
 │   └── views/
 │       ├── layouts/                    # Layout utama dan layout peran
 │       ├── components/                 # Komponen Blade yang dapat digunakan ulang
+│       │   ├── app/                    # Navigasi aplikasi setelah login
+│       │   ├── auth/                   # Kerangka halaman masuk dan daftar
+│       │   ├── form/                   # Field, select, textarea, password, checkbox, sakelar
+│       │   ├── katalog/                # Kartu material di katalog
+│       │   ├── landing/                # Komponen landing page
+│       │   └── matching/               # Bar pemenuhan kebutuhan pada hasil matching
 │       ├── admin/                      # Halaman administrator
 │       ├── provider/                   # Halaman penyedia material
 │       ├── buyer/                      # Halaman pengrajin / UMKM
@@ -416,7 +423,8 @@ seraya/
 │   │   ├── Auth/                       # Pengujian autentikasi dan role
 │   │   ├── Material/                   # Pengujian katalog dan stok
 │   │   ├── Matching/                   # Pengujian alur matching dari sisi aplikasi
-│   │   └── Procurement/                # Pengujian alur permintaan pengadaan
+│   │   ├── Procurement/                # Pengujian alur permintaan pengadaan
+│   │   └── Ui/                         # Pengujian tampilan: layout, komponen, dan halaman per peran
 │   └── Unit/
 │       └── Services/
 │           └── Matching/                # Pengujian unit komponen algoritma
@@ -428,6 +436,7 @@ seraya/
 ├── docs/
 │   ├── architecture/                   # Dokumentasi arsitektur
 │   ├── matching/                       # Spesifikasi dan skenario algoritma
+│   ├── superpowers/plans/              # Rencana kerja per tahap (backend dan UI)
 │   └── ui-ux/                          # Panduan desain dan alur antarmuka
 │
 ├── .env.example                        # Contoh konfigurasi tanpa secret
@@ -657,7 +666,7 @@ erDiagram
 | Lapisan | Teknologi | Keterangan |
 |---|---|---|
 | Backend | PHP 8.4 + Laravel 13 | Routing, autentikasi, validasi, business logic, dan service layer. |
-| Frontend | Laravel Blade + Tailwind CSS 4 (Vite) | Antarmuka web responsif. Tampilan aplikasi setelah login masih sederhana dan sedang dikerjakan tim UI. |
+| Frontend | Laravel Blade + Tailwind CSS 4 (Vite) | Antarmuka web responsif dengan komponen Blade bersama dan sedikit JavaScript tanpa library (`resources/js/aplikasi.js`). Halaman pengadaan dan admin masih memakai tampilan sederhana. |
 | Database | MySQL 8 | Penyimpanan data relasional. SQLite dipakai untuk pengembangan cepat dan test otomatis. |
 | Matching Engine | PHP service / domain service | Hard filtering, compatibility scoring, bundle generation, dan ranking. |
 | UI/UX | Figma | Perancangan dan pengujian prototipe. |
@@ -682,12 +691,15 @@ Prinsip desain:
 
 | Elemen | Pedoman |
 |---|---|
-| Font | Tahoma atau sans-serif yang mudah dibaca. |
+| Font | Young Serif untuk judul; Plus Jakarta Sans untuk teks isi (cadangan: Tahoma/sans-serif). |
 | Ukuran teks | Teks isi sekitar 18 px sebagai titik awal desain. |
+| Warna teks | `#2F5E6B` (teal) untuk judul dan teks penting; `#22312F` untuk teks isi. |
 | Warna dominan | `#FAF7F2` (60%) — Latar belakang utama halaman. |
 | Warna sekunder | `#BFDDE2` (30%) — Card, panel, dan elemen pendukung. |
 | Warna aksen | `#E53935` (10%) — Tombol utama, CTA, dan penanda aktif. |
-| Tombol | Tinggi target minimal 48 px. |
+| Tombol | Tinggi target minimal 48 px. Tombol bertulisan putih memakai `#C62828` agar kontras teks memenuhi 4,5:1. |
+| Konfirmasi | Aksi yang tidak bisa dibatalkan (misalnya menghapus) memakai satu dialog konfirmasi bersama: cukup tambahkan atribut `data-konfirmasi="…"` pada form. Tanpa JavaScript, form tetap terkirim seperti biasa. |
+| Tabel | Tabel responsif: tampil sebagai tabel di layar lebar dan berubah menjadi kartu di ponsel. |
 | Aksesibilitas | Kontras warna yang memadai, ukuran huruf yang dapat disesuaikan, dan kemudahan navigasi. |
 
 ### Palet Warna
@@ -699,6 +711,11 @@ SERAYA menggunakan prinsip **60–30–10** untuk menciptakan keseimbangan visua
 | Cream | `#FAF7F2` | 60% | Background utama dan area konten. |
 | Light Blue | `#BFDDE2` | 30% | Card, sidebar, panel, dan filter. |
 | Red | `#E53935` | 10% | Call to Action (CTA), tombol utama, dan highlight. |
+| Teal | `#2F5E6B` | — | Judul dan teks penting (diambil dari logo). |
+| Merah tombol | `#C62828` | — | Latar tombol bertulisan putih. |
+
+Semua warna tersedia sebagai token Tailwind di `resources/css/app.css` (misalnya `bg-krem`, `bg-biru`, `text-teal`, `bg-merah-tombol`) sehingga tampilan tidak memakai kode hex langsung.
+
 **Prototype Figma:**  
 Masih akan diperbarui pada versi desain terbaru.
 
@@ -800,6 +817,14 @@ Jangan mengisi kredensial database atau secret key ke repository. Gunakan file `
   - [x] Procurement Requests multi-penyedia dan validasi stok.
   - [x] Dashboard administrator.
   - [ ] Antarmuka final sesuai desain Figma.
+    - [x] Layout aplikasi dan komponen bersama.
+    - [x] Halaman masuk dan daftar.
+    - [x] Halaman penyedia material.
+    - [x] Katalog material.
+    - [x] Kebutuhan material pengrajin.
+    - [x] Hasil Collective Fabric Matching.
+    - [ ] Halaman pengadaan.
+    - [ ] Halaman administrator.
 - [ ] **Tahap 3 — Pengujian**
   - [x] Unit test untuk aturan filter dan scoring.
   - [x] Pengujian kombinasi pasokan dan pemenuhan kuantitas.
@@ -830,7 +855,7 @@ Data berikut berasal dari riset dan prototype versi sebelumnya. Data ini **belum
 
 ### Pengujian Otomatis
 
-Repository berisi 191 test otomatis (PHPUnit) yang lulus di SQLite dan MySQL 8.4. Jalankan dengan `php artisan test`. Skenario yang diuji antara lain:
+Repository berisi 248 test otomatis (PHPUnit, 1.009 assertion) yang lulus di SQLite, termasuk pengujian tampilan di `tests/Feature/Ui/`. Pengujian stok bersamaan juga dijalankan di MySQL 8.4. Jalankan dengan `php artisan test`. Skenario yang diuji antara lain:
 
 - Kebutuhan 10 kg jeans tebal dengan penawaran A 4 kg, B 3 kg, C 5 kg jeans tebal, dan D 10 kg katun tipis: D tidak ikut dan total alokasi tepat 10 kg.
 - Total stok kurang dari kebutuhan: hasil ditandai sebagai pemenuhan sebagian.
