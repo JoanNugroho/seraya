@@ -113,3 +113,22 @@ document.querySelectorAll('[data-pratinjau-foto]').forEach((input) => {
         peringatan.hidden = pesan.length === 0;
     });
 });
+
+// Katalog: tombol "Filter" membuka/menutup panel filter di layar kecil.
+const tombolFilter = document.querySelector('[data-filter-tombol]');
+const panelFilter = document.querySelector('[data-panel-filter]');
+if (tombolFilter && panelFilter) {
+    tombolFilter.addEventListener('click', () => {
+        const buka = !panelFilter.hasAttribute('data-terbuka');
+        panelFilter.toggleAttribute('data-terbuka', buka);
+        tombolFilter.setAttribute('aria-expanded', String(buka));
+        if (buka) panelFilter.querySelector('select, input')?.focus();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && panelFilter.hasAttribute('data-terbuka') && panelFilter.contains(document.activeElement)) {
+            panelFilter.removeAttribute('data-terbuka');
+            tombolFilter.setAttribute('aria-expanded', 'false');
+            tombolFilter.focus();
+        }
+    });
+}

@@ -410,4 +410,9 @@
         .tabel-responsif td:not([data-label]) { grid-template-columns: 1fr; }
         .tabel-responsif td > * { justify-self: start; }
     }
+
+    /* Panel filter katalog: di bawah lg terlipat (hanya kalau JS aktif), dibuka lewat tombol Filter */
+    @media (max-width: 63.99rem) {
+        .js [data-panel-filter]:not([data-terbuka]) { display: none; }
+    }
 }
