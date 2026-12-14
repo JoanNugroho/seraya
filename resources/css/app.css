@@ -234,38 +234,12 @@
     /* Section di bawah lipatan tidak dirender sampai mendekati layar */
     [data-kain-isi] > section { content-visibility: auto; contain-intrinsic-size: auto 900px; }
     /* Mode 3D: jalur CSS hanya jadi bayangan kain di latar, kainnya digambar WebGL */
-   .kain-3d .kain-jalur {
-    background-color: #e8f1f0;
-
-    background-image:
-        repeating-linear-gradient(
-            0deg,
-            rgba(47, 94, 107, 0.07) 0px 1px,
-            transparent 1px 4px
-        ),
-        repeating-linear-gradient(
-            90deg,
-            rgba(47, 94, 107, 0.06) 0px 1px,
-            transparent 1px 4px
-        ),
-        linear-gradient(
-            110deg,
-            #faf7f2 0%,
-            #e3efef 35%,
-            #f5f5ee 65%,
-            #dcebec 100%
-        );
-
-    box-shadow:
-        14px 0 30px -18px rgb(34 49 47 / .22),
-        -14px 0 30px -18px rgb(34 49 47 / .22);
-}
-
-.kain-3d .kain-jalur::before,
-.kain-3d .kain-jalur::after {
-    display: block;
-    opacity: 0.8;
-}
+    .kain-3d .kain-jalur {
+        background: none;
+        box-shadow: 14px 0 30px -18px rgb(34 49 47 / .22), -14px 0 30px -18px rgb(34 49 47 / .22);
+    }
+    .kain-3d .kain-jalur::before,
+    .kain-3d .kain-jalur::after { display: none; }
 
     @media (prefers-reduced-motion: no-preference) {
         .muncul-naik { animation: muncul-naik .8s cubic-bezier(.2, .8, .2, 1) both; }
@@ -434,5 +408,6 @@
             color: var(--color-abu);
         }
         .tabel-responsif td:not([data-label]) { grid-template-columns: 1fr; }
+        .tabel-responsif td > * { justify-self: start; }
     }
 }

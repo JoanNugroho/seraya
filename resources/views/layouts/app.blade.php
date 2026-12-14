@@ -94,7 +94,7 @@
         {{-- Dialog konfirmasi bersama untuk <form data-konfirmasi="..."> (lihat resources/js/aplikasi.js) --}}
         <dialog data-dialog-konfirmasi aria-labelledby="konfirmasi-judul" class="dialog-konfirmasi">
             <form method="dialog" class="grid gap-6">
-                <p id="konfirmasi-judul" data-pesan class="font-serif text-2xl text-teal">Lanjutkan?</p>
+                <p id="konfirmasi-judul" data-pesan class="text-lg font-semibold text-tinta">Lanjutkan?</p>
                 <div class="flex flex-wrap justify-end gap-3">
                     <x-button type="submit" variant="kedua" value="batal">Batal</x-button>
                     <x-button type="submit" value="ya" data-tombol-ya>Ya, lanjutkan</x-button>

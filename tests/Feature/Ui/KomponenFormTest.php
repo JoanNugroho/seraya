@@ -49,4 +49,13 @@ class KomponenFormTest extends TestCase
             ->assertSee('id="photos"', false)
             ->assertSee('name="photos[]"', false);
     }
+
+    public function test_field_dengan_awalan_dan_akhiran(): void
+    {
+        $this->withViewErrors([])
+            ->blade('<x-form.field name="price" label="Harga" awalan="Rp" akhiran="per kg" />')
+            ->assertSee('Rp')
+            ->assertSee('data-akhiran', false)
+            ->assertSee('per kg');
+    }
 }

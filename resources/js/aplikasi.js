@@ -64,3 +64,52 @@ document.querySelectorAll('[data-tampilkan-password]').forEach((tombol) => {
         tombol.firstChild.textContent = tampil ? 'Sembunyikan' : 'Tampilkan';
     });
 });
+
+// Form penawaran: label satuan di samping jumlah dan harga ikut berubah saat satuan dipilih.
+const sumberSatuan = document.querySelector('[data-satuan-sumber]');
+if (sumberSatuan) {
+    const perbarui = () => {
+        const label = sumberSatuan.value ? sumberSatuan.selectedOptions[0].textContent.trim() : 'satuan';
+        document.querySelectorAll('[data-akhiran][data-pola]').forEach((el) => {
+            el.textContent = el.dataset.pola.replace('{satuan}', label);
+        });
+    };
+    sumberSatuan.addEventListener('change', perbarui);
+}
+
+// Pratinjau foto yang dipilih + peringatan awal (jumlah dan ukuran). Validasi tetap dilakukan server.
+document.querySelectorAll('[data-pratinjau-foto]').forEach((input) => {
+    const bagian = input.closest('fieldset') ?? document;
+    const wadah = bagian.querySelector('[data-pratinjau-wadah]');
+    const peringatan = bagian.querySelector('[data-pratinjau-peringatan]');
+    const sisa = Number(input.dataset.sisa || 0);
+    const maksByte = Number(input.dataset.maksKb || 2048) * 1024;
+    let urlLama = [];
+
+    input.addEventListener('change', () => {
+        urlLama.forEach((u) => URL.revokeObjectURL(u));
+        urlLama = [];
+        wadah.replaceChildren();
+
+        const file = [...input.files];
+        file.forEach((f, i) => {
+            const url = URL.createObjectURL(f);
+            urlLama.push(url);
+            const li = document.createElement('li');
+            li.className = 'overflow-hidden rounded-xl border border-garis';
+            const img = document.createElement('img');
+            img.src = url;
+            img.alt = `Pratinjau foto ${i + 1}: ${f.name}`;
+            img.className = 'aspect-[4/3] w-full object-cover';
+            li.append(img);
+            wadah.append(li);
+        });
+
+        const pesan = [];
+        if (file.length > sisa) pesan.push(`Kamu memilih ${file.length} foto, padahal hanya bisa tambah ${sisa}.`);
+        const besar = file.filter((f) => f.size > maksByte);
+        if (besar.length) pesan.push(`${besar.length} foto lebih dari 2 MB dan akan ditolak.`);
+        peringatan.textContent = pesan.join(' ');
+        peringatan.hidden = pesan.length === 0;
+    });
+});
