@@ -1,16 +1,34 @@
+﻿{{--
+    Cara kerjanya: seutas benang merah terjahit dari langkah ke langkah mengikuti scroll (resources/js/benang-langkah.js).
+    Tanpa JS atau dengan prefers-reduced-motion, keempat langkah langsung tampil lengkap dengan garis jahitan biasa.
+--}}
 <section id="cara-kerja" class="relative z-[2] pb-20 sm:pb-28">
     <div class="mx-auto w-[min(1160px,100%-48px)]">
         <h2 class="text-[clamp(32px,4vw,46px)]">Cara kerjanya</h2>
 
-        <ol class="mt-13 grid gap-y-12 border-t-2 border-dashed border-teal-logo sm:grid-cols-2 lg:grid-cols-4">
-            @foreach ($langkah as $i => $l)
-                <li class="pt-0 pr-6">
-                    <span class="-mt-5 grid size-10 place-items-center rounded-full bg-white font-bold text-teal ring-2 ring-teal ring-inset">{{ $i + 1 }}</span>
-                    <h3 class="mt-4.5 font-sans text-lg font-bold">{{ $l['judul'] }}</h3>
-                    <p class="mt-1.5 text-base text-abu">{{ $l['isi'] }}</p>
-                    <span class="mt-3 inline-block text-[13px] font-semibold text-teal">{{ $l['siapa'] }}</span>
-                </li>
-            @endforeach
-        </ol>
+        <div data-benang class="benang-langkah relative mt-13">
+            {{-- Jalur benang digambar JS dari posisi tiap nomor langkah --}}
+            <svg data-benang-svg class="pointer-events-none absolute inset-0 size-full overflow-visible" aria-hidden="true" focusable="false">
+                <path data-benang-jalur class="benang-jalur" fill="none" />
+                <path data-benang-isi class="benang-isi" fill="none" />
+                <g data-benang-jarum class="benang-jarum">
+                    <path d="M-18 0 H9" />
+                    <ellipse cx="-12" cy="0" rx="3.4" ry="1.7" />
+                </g>
+            </svg>
+
+            <ol class="benang-daftar relative grid gap-y-12 lg:grid-cols-4">
+                @foreach ($langkah as $i => $l)
+                    <li data-langkah class="langkah relative">
+                        <span data-simpul class="langkah-nomor grid size-11 place-items-center rounded-full bg-white font-bold text-teal ring-2 ring-teal ring-inset">{{ $i + 1 }}</span>
+                        <div class="langkah-isi">
+                            <h3 class="text-[21px] leading-[1.2] text-teal">{{ $l['judul'] }}</h3>
+                            <p class="mt-2 max-w-[34ch] text-[17px] leading-[1.6] text-abu">{{ $l['isi'] }}</p>
+                            <span class="mt-3.5 inline-block text-[15px] font-semibold text-tinta">Dilakukan oleh {{ Str::lower($l['siapa']) }}</span>
+                        </div>
+                    </li>
+                @endforeach
+            </ol>
+        </div>
     </div>
 </section>

@@ -2,6 +2,7 @@
 // pengguna tidak meminta gerak dikurangi, dan browser mendukung WebGL.
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
+import { mulaiBenangLangkah } from './benang-langkah.js';
 
 const wadahKain = document.querySelector('[data-kain]');
 const gerakDikurangi = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -74,3 +75,6 @@ if (header) {
     cekGulir();
     window.addEventListener('scroll', cekGulir, { passive: true });
 }
+
+// Cara kerjanya: benang terjahit dari langkah ke langkah mengikuti scroll
+mulaiBenangLangkah();
