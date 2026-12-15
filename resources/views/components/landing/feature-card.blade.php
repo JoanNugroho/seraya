@@ -1,4 +1,4 @@
-@props(['ikon', 'judul', 'inti' => false])
+@props(['ikon', 'judul', 'inti' => false, 'poin' => []])
 
 @php
     $ikonSvg = [
@@ -10,11 +10,24 @@
 @endphp
 
 <article @class([
-    'grid grid-cols-[auto_1fr] content-start items-center gap-x-3 rounded-[18px] p-6.5',
+    'kartu-fitur relative grid min-h-[236px] grid-cols-[auto_1fr] grid-rows-[auto_auto_1fr] items-center gap-x-3 overflow-hidden rounded-[22px] p-7 pb-12 lg:min-h-[260px]',
     'bg-teal' => $inti,
     'bg-white ring-1 ring-garis ring-inset' => ! $inti,
 ])>
-    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" @class(['text-white' => $inti, 'text-teal' => ! $inti])>{!! $ikonSvg !!}</svg>
-    <h3 @class(['font-sans text-[19px] font-bold leading-tight', 'text-white' => $inti])>{{ $judul }}</h3>
-    <p @class(['col-span-full mt-3.5 text-base', 'text-white/90' => $inti, 'text-abu' => ! $inti])>{{ $slot }}</p>
+    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" @class(['ikon-fitur', 'text-white' => $inti, 'text-teal' => ! $inti])>{!! $ikonSvg !!}</svg>
+    <h3 @class(['font-sans text-[21px] font-bold leading-tight', 'text-white' => $inti])>{{ $judul }}</h3>
+    <p @class(['col-span-full mt-4 self-start text-[17px] leading-relaxed', 'text-white/90' => $inti, 'text-abu' => ! $inti])>{{ $slot }}</p>
+    @if ($poin)
+        <ul @class(['poin-fitur col-span-full mt-4 grid gap-1.5 self-start text-[15px] font-medium', 'text-white' => $inti, 'text-tinta' => ! $inti])>
+            @foreach ($poin as $p)
+                <li>{{ $p }}</li>
+            @endforeach
+        </ul>
+    @endif
+
+    {{-- Jarum dan benang: menjahit tepi bawah kartu saat kartu disorot (lihat .kartu-fitur di app.css) --}}
+    <span class="jahit-kartu" aria-hidden="true">
+        <span class="jahit-benang"></span>
+        <span class="jahit-jarum"><svg viewBox="0 0 30 10" fill="none"><path d="M2 5h24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M26 5l3 0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="7" cy="5" rx="2.6" ry="1.2" fill="var(--color-merah-tombol)"/></svg></span>
+    </span>
 </article>

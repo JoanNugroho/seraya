@@ -4,6 +4,8 @@ import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { mulaiBenangLangkah } from './benang-langkah.js';
 import { mulaiStikerMencar } from './stiker-mencar.js';
+import { mulaiKetikJudul } from './ketik-judul.js';
+import { mulaiJahitPaket } from './jahit-paket.js';
 
 const wadahKain = document.querySelector('[data-kain]');
 const gerakDikurangi = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -82,3 +84,9 @@ mulaiBenangLangkah();
 
 // Hero: stiker di sudut judul memencar ke kiri-kanan saat di-scroll
 mulaiStikerMencar();
+
+// Contoh kasus: judul diketik huruf demi huruf saat masuk layar
+mulaiKetikJudul();
+
+// Contoh kasus: benang menjahit penyedia yang diambil lalu masuk ke total paket
+mulaiJahitPaket();
