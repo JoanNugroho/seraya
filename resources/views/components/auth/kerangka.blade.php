@@ -11,7 +11,7 @@
 </head>
 <body class="halaman-akun">
     <header class="menu-akun">
-        <a href="{{ route('landing') }}" class="label-beranda">
+        <a href="{{ route('landing') }}" class="label-beranda lilit-benang">
             <svg class="perca-beranda" viewBox="19.35 13.75 161.3 62.5" preserveAspectRatio="none" aria-hidden="true">
                 <defs>
                     <pattern id="kotak-beranda" width="12" height="12" patternUnits="userSpaceOnUse">
@@ -52,6 +52,8 @@
                 <path d="M20 12H4m7-7-7 7 7 7"/>
             </svg>
             Beranda
+            {{-- Benang merah yang melilit saat disorot, sama seperti tombol hero (components/benang-lilit.blade.php) --}}
+            <x-benang-lilit />
         </a>
     </header>
 

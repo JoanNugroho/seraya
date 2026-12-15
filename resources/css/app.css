@@ -760,6 +760,52 @@
     vector-effect: non-scaling-stroke;
 }
 .tombol-perca:focus-visible { outline: 3px solid var(--color-teal); outline-offset: 8px; }
+/* Benang merah yang melilit tombol saat disorot atau difokus, seperti coretan tangan di web referensi
+   (komponen components/benang-lilit.blade.php, bisa dipakai di tombol lain lewat class "lilit-benang"):
+   tergambar cepat dari ujung ke ujung (panjang jalurnya dinormalkan dengan pathLength="1"),
+   lalu selama disorot tiga versi coretannya bergantian kira-kira 8 kali per detik sehingga garisnya
+   tampak bergetar dan hidup (efek "line boil" pada animasi gambar tangan). */
+/* Wadah benang: menutupi elemen induknya, coretannya meluber keluar */
+.lilit-benang { position: relative; }
+.benang-lilit {
+    position: absolute;
+    inset: -5px -8px;
+    width: calc(100% + 16px);
+    height: calc(100% + 10px);
+    overflow: visible;
+    pointer-events: none;
+}
+.benang-lilit path {
+    fill: none;
+    stroke: var(--color-merah);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition: stroke-dashoffset .35s cubic-bezier(.5, 0, .3, 1);
+}
+.benang-lilit path:first-child { opacity: 1; }
+.lilit-benang:is(:hover, :focus-visible) .benang-lilit path,
+.tombol-perca:is(:hover, :focus-visible) .benang-lilit path {
+    stroke-dashoffset: 0;
+    transition-duration: .5s;
+    animation: benang-getar .375s steps(1, end) infinite;
+}
+/* Jeda tiap versi coretan; selektornya harus sekuat aturan hover di atas supaya tidak tertimpa shorthand animation */
+:is(.lilit-benang, .tombol-perca):is(:hover, :focus-visible) .benang-lilit path:nth-child(2) { animation-delay: -.25s; }
+:is(.lilit-benang, .tombol-perca):is(:hover, :focus-visible) .benang-lilit path:nth-child(3) { animation-delay: -.125s; }
+@keyframes benang-getar {
+    0% { opacity: 1; }
+    33.33% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .benang-lilit path { transition: none; }
+    .lilit-benang:is(:hover, :focus-visible) .benang-lilit path,
+    .tombol-perca:is(:hover, :focus-visible) .benang-lilit path { animation: none; }
+}
+
 
 .perca-merah { color: #fff; }
 .perca-merah .kain { fill: var(--color-merah-tombol); }
@@ -771,7 +817,29 @@
 .perca-lurik:hover .kain { fill: var(--color-biru-tipis); }
 .perca-lurik .jahitan { stroke: var(--color-teal); }
 
+/* Denim pudar (stiker "bersama!"): kain biru muda keabuan bertekstur kepar, jahitan merah.
+   Sengaja terang supaya tidak menyatu dengan judul "Daya besar" yang teal di belakangnya. */
+.perca-denim { color: var(--color-teal); }
+.perca-denim .kain { fill: color-mix(in srgb, var(--color-teal-logo) 60%, #fff); }
+.perca-denim .jahitan { stroke: var(--color-merah-tombol); }
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .perca-merah:hover { transform: translateY(-2px) rotate(-1.5deg); }
-    .perca-lurik:hover { transform: translateY(-2px) rotate(1.5deg); }
+    .tombol-perca.perca-merah:hover { transform: translateY(-2px) rotate(-1.5deg); }
+    .tombol-perca.perca-lurik:hover { transform: translateY(-2px) rotate(1.5deg); }
+}
+
+/* Stiker "Serat kecil" dan "bersama!" di hero memakai potongan kain yang sama dengan tombol perca.
+   Posisi tidak diubah di sini (stiker memakai lg:absolute), cukup isolation untuk menumpuk kain di belakang teks. */
+.stiker-perca {
+    isolation: isolate;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: .48em .9em .52em;
+}
+.stiker-perca .kain-perca {
+    inset: -.12em -.2em;
+    width: calc(100% + .4em);
+    height: calc(100% + .24em);
+    filter: drop-shadow(0 8px 10px rgb(34 49 47 / .18));
 }
