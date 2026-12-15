@@ -51,8 +51,8 @@
     --jarak-judul:-.018em;
 }
 .dasbor[data-peran=provider] {
-    --font-serif:'Zilla Slab', Georgia, serif;
-    --bobot-judul:700;
+    --font-serif:'Lora', Georgia, serif;
+    --bobot-judul:600;
     --jarak-judul:-.018em;
 }
 .dasbor[data-peran=buyer] {
@@ -72,9 +72,9 @@
 .dasbor .db .cap-peran { font-size:.92rem; font-weight:690; line-height:1.3; letter-spacing:.09em }
 .dasbor .db .cap-peran time { font-size:1rem; text-transform:none; letter-spacing:0; font-weight:500 }
 .dasbor .db .db-heading a,.dasbor .db .db-action,.dasbor .nav-app { font-size:1.065rem; font-weight:650; line-height:1.3 }
-.dasbor .db :is(.db-row,.baris-toko,.baris-proyek,.lapor-admin,.hitung-proyek a,.peran-admin a,.tanda-toko a) { font-size:1.03rem; line-height:1.32 }
-.dasbor .db :is(.db-row,.baris-toko,.baris-proyek,.lapor-admin) { font-weight:640 }
-.dasbor .db :is(.db-row small,.db-row time,.baris-toko small,.baris-proyek small,.lapor-admin small,.lapor-admin time,.db-caption span,.db-pill,.rekap-toko dt) { font-size:.96rem; line-height:1.33 }
+.dasbor .db :is(.db-row,.baris-proyek,.lapor-admin,.hitung-proyek a,.peran-admin a) { font-size:1.03rem; line-height:1.32 }
+.dasbor .db :is(.db-row,.baris-proyek,.lapor-admin) { font-weight:640 }
+.dasbor .db :is(.db-row small,.db-row time,.baris-proyek small,.lapor-admin small,.lapor-admin time,.db-caption span,.db-pill) { font-size:.96rem; line-height:1.33 }
 .dasbor .db .db-pill { font-weight:640 }
 .dasbor .db .db-caption strong { font:650 1.05rem/1.28 var(--font-sans); letter-spacing:-.008em }
 .dasbor .db .db-caption b,.dasbor .db .label-stok { font:680 1rem/1.25 var(--font-sans) }
@@ -88,8 +88,8 @@
 }
 .dasbor .arus-admin h2 { font-size:1.33rem }
 .dasbor .jumlah-admin strong { font-family:var(--font-serif); font-weight:700; line-height:1.05 }
-.dasbor .minggu-admin > div,.dasbor .pekan-toko p,.dasbor .db .jawab-toko { font-size:1.04rem }
-.dasbor :is(.minggu-admin span,.minggu-admin ol,.pekan-toko ol) { font-size:.93rem }
+.dasbor .minggu-admin > div { font-size:1.04rem }
+.dasbor :is(.minggu-admin span,.minggu-admin ol) { font-size:.93rem }
 .dasbor .db :is(.kaki-admin a,.lapor-tenang a,.jumlah-admin a,.rak-admin > p,.riwayat-admin) { font-size:1rem }
 .dasbor .db .db-heading h2 b { font-size:.94rem; line-height:1 }
 
@@ -107,11 +107,6 @@
     width:min(55%,2.4em); height:.42em; pointer-events:none;
     background:right center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 22%22%3E%3Cpath fill=%22none%22 stroke=%22%23bd4638%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 d=%22M2 16C32 4 70 8 90 14C114 21 112 2 102 4C90 6 98 24 124 8%22/%3E%3C/svg%3E");
 }
-.dasbor .tanda-toko time { font:600 1.52rem/1.13 var(--catatan); color:#624427 }
-.dasbor .db .tanda-toko b { font-weight:710; line-height:1.12 }
-.dasbor .db .etalase-toko .db-caption strong { font:700 1.27rem/1.16 var(--font-serif); letter-spacing:-.012em }
-.dasbor .rekap-toko .db-heading h3 { font:700 1.25rem/1.2 var(--font-serif) }
-.dasbor .pekan-toko h2 { font-size:1.32rem }
 
 /* Pengrajin. Aksen tulisan tangan hanya pada salam. */
 .dasbor .cari-proyek h1 { font-size:clamp(2.45rem,3.48vw,3.95rem); line-height:1.15; letter-spacing:-.03em }
@@ -125,8 +120,6 @@
 @media(max-width:64rem) {
     .dasbor .db h2 { font-size:1.34rem }
     .dasbor .db .db-heading a,.dasbor .db .db-action { font-size:1rem }
-    .dasbor .db .tanda-toko a { font-size:.95rem }
-    .dasbor .tanda-toko time { font-size:1.3rem }
 }
 @media(max-width:47rem) {
     .dasbor .db h1 { font-size:clamp(1.95rem,7.6vw,2.55rem) }
@@ -134,11 +127,10 @@
     .dasbor .db .cap-peran time { font-size:.87rem }
     .dasbor .db .cari-proyek h1 { font-size:clamp(1.5rem,6.6vw,2.45rem) }
     .dasbor .sapaan { display:block; margin-bottom:.1em }
-    .dasbor .db .tanda-toko a { text-wrap:balance }
     .dasbor .db .kepala-admin h1 { font-size:clamp(1.76rem,7.6vw,2.55rem) }
     .dasbor .db .db-heading a,.dasbor .db .db-action,.dasbor .db .jawab-toko { font-size:.94rem }
     .dasbor .db h2 { font-size:1.22rem }
-    .dasbor .db :is(.hitung-proyek a,.peran-admin a,.db-pill,.rekap-toko dt,.baris-toko small) { font-size:.87rem }
+    .dasbor .db :is(.hitung-proyek a,.peran-admin a,.db-pill) { font-size:.87rem }
     .dasbor .db .db-gallery .db-item .db-caption strong { font-size:1rem }
     .dasbor .db .db-caption span,.dasbor .db .db-caption b,.dasbor .db .label-stok { font-size:.9rem }
 }

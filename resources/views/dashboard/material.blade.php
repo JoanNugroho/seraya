@@ -2,7 +2,7 @@
     <div class="db-heading">
         <h2>{{ $provider ? 'Penawaran saya' : 'Material terbaru' }}</h2>
         <div class="db-links">
-            <a href="{{ route($provider ? 'provider.offers.index' : 'marketplace.index') }}">{{ $provider ? 'Kelola penawaran' : 'Buka katalog' }} <x-ikon nama="panah" /></a>
+            <a href="{{ route($provider ? 'provider.offers.index' : 'marketplace.index') }}">{{ $provider ? 'Kelola' : 'Buka katalog' }} <x-ikon nama="panah" /></a>
             @if ($materials->hasPages())
                 <nav aria-label="Halaman material">
                 @if ($materials->previousPageUrl())
@@ -22,7 +22,7 @@
                 $detail = route($provider ? 'provider.offers.edit' : 'marketplace.show', $offer);
                 $stock = rtrim(rtrim(number_format((float) $offer->quantity_available, 2, ',', '.'), '0'), ',').' '.$offer->unit->label();
             @endphp
-            <a class="db-item" title="{{ $offer->title }}" aria-label="{{ $offer->title }}, {{ $stock }}" data-panel-kartu="kain-{{ $offer->id }}" href="{{ $detail }}">
+            <a class="db-item" @unless($provider) title="{{ $offer->title }}" @endunless aria-label="{{ $offer->title }}, {{ $stock }}" data-panel-kartu="kain-{{ $offer->id }}" href="{{ $detail }}">
                 <div class="db-art">
                     @if ($photo)
                         <img src="{{ $photo->url() }}" alt="" loading="lazy" decoding="async">
@@ -31,9 +31,13 @@
                     @endif
                 </div>
                 <div class="db-caption">
+                    @if ($provider)
+                        <span class="jenis-contoh">{{ $offer->category?->name }}</span>
+                    @endif
                     <strong>{{ $offer->title }}</strong>
                     @if ($provider)
-                        <span>{{ $offer->status === \App\Enums\OfferStatus::Active && $offer->quantity_available <= 0 ? 'Stok habis' : $offer->status->label() }}</span>
+                        <span class="keadaan-kain">{{ $offer->status === \App\Enums\OfferStatus::Active && $offer->quantity_available <= 0 ? 'Stok habis' : $offer->status->label() }}</span>
+                        <b class="harga-contoh">{{ $offer->price === null ? 'Harga belum dicantumkan' : 'Rp'.number_format((float) $offer->price, 0, ',', '.').' / '.$offer->unit->label() }} <x-ikon nama="panah" /></b>
                     @elseif ($admin)
                         <span>{{ $stock }}</span>
                     @else
@@ -48,7 +52,14 @@
             <x-katalog.panel :offer="$offer" :kelola="$provider" />
         @endforeach
         @if ($materials->isEmpty())
-            <p class="db-empty">{{ $provider ? 'Penawaranmu akan tampil di sini.' : 'Belum ada material di halaman ini.' }}</p>
+            @if ($provider)
+                <a class="contoh-kosong" href="{{ route('provider.offers.create') }}">
+                    <img src="{{ asset('images/dashboard/perca.webp') }}" alt="" width="900" height="600">
+                    <span>Tambahkan penawaran pertama <x-ikon nama="panah" /></span>
+                </a>
+            @else
+                <p class="db-empty">Belum ada material di halaman ini.</p>
+            @endif
         @endif
     </div>
 </section>

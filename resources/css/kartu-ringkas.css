@@ -3,14 +3,14 @@
     --lebar-studio:min(81rem,100% - clamp(2rem,7vw,8rem));
 }
 .dasbor .db { --jeda:clamp(.9rem,1.4vw,1.35rem); gap:var(--jeda) }
-.studio-ringkas,.papan-penyedia,.buku-ringkas {
+.studio-ringkas,.buku-ringkas {
     display:grid; gap:var(--jeda); align-items:stretch;
 }
-.studio-ringkas > *,.papan-penyedia > *,.buku-ringkas > * { min-width:0 }
-.dasbor .db :is(.studio-ringkas,.papan-penyedia,.buku-ringkas) .db-heading {
+.studio-ringkas > *,.buku-ringkas > * { min-width:0 }
+.dasbor .db :is(.studio-ringkas,.buku-ringkas) .db-heading {
     flex-wrap:wrap; align-items:center; gap:.2rem .6rem; margin-bottom:.75rem;
 }
-.dasbor .db :is(.studio-ringkas,.papan-penyedia,.buku-ringkas) .db-heading a {
+.dasbor .db :is(.studio-ringkas,.buku-ringkas) .db-heading a {
     font-size:.95rem; min-height:2.15rem; gap:.25rem
 }
 
@@ -53,49 +53,6 @@
 .dasbor .analisis-admin:not([open]) { width:fit-content; max-width:100%; border-radius:.85rem }
 .dasbor .analisis-admin summary { padding:.85rem 1.2rem }
 
-/* Toko. Label stok, aktivitas dan antrean punya ruang sendiri. */
-.papan-penyedia {
-    grid-template-columns:minmax(0,1.48fr) minmax(0,.92fr) minmax(0,1.08fr);
-    grid-template-areas:"toko stok pekan" "pesan rekap rak"
-}
-.papan-penyedia .papan-stok {
-    grid-area:toko; padding:1.65rem; grid-template-columns:minmax(0,1.18fr) minmax(0,1fr); gap:.3rem
-}
-.papan-penyedia .tanda-toko { grid-area:stok; display:flex; flex-direction:column; justify-content:center }
-.papan-penyedia .pekan-toko { grid-area:pekan; display:flex; flex-direction:column; justify-content:center }
-.papan-penyedia .pesanan-toko { grid-area:pesan }
-.papan-penyedia .rekap-toko { grid-area:rekap; margin:0; border:1px solid #d6e2d7; background:white; border-radius:1.25rem }
-.papan-penyedia .etalase-toko { grid-area:rak }
-.papan-penyedia .gulungan { min-height:9.6rem }
-.db .papan-penyedia .gulungan img { width:119%; left:-10%; height:112%; top:-6% }
-.db .papan-penyedia .tanda-toko time { font-size:clamp(1.25rem,1.73vw,1.5rem); margin-bottom:1.15rem; padding-bottom:.9rem }
-.db .papan-penyedia .tanda-toko a { font-size:.97rem; text-wrap:balance }
-.papan-penyedia .tanda-toko b { margin-bottom:.4rem }
-.db .papan-penyedia :is(.rekap-toko,.pesanan-toko) { display:flex; flex-direction:column; padding:1.25rem }
-.db .papan-penyedia .jawab-toko { width:fit-content; max-width:100%; padding:.56rem .8rem; font-size:.97rem; gap:.55rem }
-.db .papan-penyedia .baris-toko { grid-template-columns:4rem minmax(0,1fr) auto 1rem; gap:.45rem .75rem; padding-bottom:.6rem }
-.papan-penyedia .baris-toko .foto-kain { grid-row:1/3 }
-.papan-penyedia .baris-toko .db-pill { grid-row:2; grid-column:2; justify-self:start }
-.papan-penyedia .baris-toko > svg { grid-row:1; grid-column:4 }
-.papan-penyedia .rekap-toko dl { flex-direction:column; flex:1 }
-.papan-penyedia .rekap-toko dl div {
-    display:flex; flex:1 1 auto; gap:.5rem; align-items:center; justify-content:space-between; padding:.45rem .85rem
-}
-.papan-penyedia .rekap-toko dd { font-size:1.22rem; margin:0 }
-.db .papan-penyedia .db-gallery { padding:0 }
-.db .papan-penyedia .db-gallery .db-single { grid-template-columns:minmax(0,1fr) }
-.db .papan-penyedia .db-single .db-item {
-    display:flex; flex-direction:column; gap:.4rem; align-items:stretch; padding:.75rem
-}
-.db .papan-penyedia .db-single .db-art { height:clamp(8rem,10vw,10rem); width:100% }
-.db .papan-penyedia .db-single .db-caption { width:100%; align-self:auto; padding:.25rem }
-.db .papan-penyedia .db-single .label-stok { position:absolute; top:1.3rem; right:0; border-radius:.45rem 0 0 .45rem }
-.papan-penyedia.banyak-stok { grid-template-areas:"toko stok pekan" "pesan rak rak" "rekap rak rak"; grid-template-rows:auto auto 1fr }
-.banyak-stok .rekap-toko { align-self:start }
-.banyak-stok .rekap-toko dl { flex-direction:row }
-.banyak-stok .rekap-toko dl div { flex-direction:column }
-.banyak-stok .db-art { height:9rem }
-
 /* Pengrajin. Pertahankan lebar asli rak material. */
 .studio-ringkas { grid-template-columns:minmax(0,1.47fr) minmax(0,1fr) minmax(0,.96fr) }
 .db .studio-ringkas .db-panel { padding:1.25rem }
@@ -137,17 +94,9 @@
     .studio-ringkas .studio-karya { grid-column:1/-1 }
     .studio-ringkas .sapaan { display:inline }
     .studio-ringkas .cari-proyek form > div { max-width:25rem }
-    .db .papan-penyedia .nama-toko .db-action { padding:.65rem 1rem; font-size:.96rem }
-    .papan-penyedia .tanda-toko { padding-inline:1rem }
-    .papan-penyedia .papan-stok { padding:1.3rem }
     .buku-ringkas .arus-admin > section { padding:1.2rem }
 }
 @media(max-width:65rem) {
-    .papan-penyedia,.papan-penyedia.banyak-stok {
-        grid-template-columns:repeat(2,minmax(0,1fr));
-        grid-template-areas:"toko stok" "pesan rak" "rekap pekan"; grid-template-rows:auto
-    }
-    .db .papan-penyedia .gulungan img { width:120%; left:-10% }
     .buku-ringkas { grid-template-columns:repeat(2,minmax(0,1fr)) }
     .buku-ringkas .daftar-admin { grid-column:auto }
     .db .buku-ringkas .daftar-admin .db-row { grid-template-columns:minmax(0,1fr) auto 1rem; gap:.2rem .5rem; padding:.68rem 0 }
@@ -159,13 +108,7 @@
     .db .buku-ringkas .jumlah-admin { flex-direction:column; align-items:start; flex-wrap:nowrap }
 }
 @media(max-width:47rem) {
-    .studio-ringkas,.papan-penyedia,.papan-penyedia.banyak-stok { grid-template-columns:minmax(0,1fr) }
-    .papan-penyedia,.papan-penyedia.banyak-stok { grid-template-areas:"toko" "pesan" "stok" "rak" "rekap" "pekan" }
-    .papan-penyedia .tanda-toko { padding:1.15rem; max-width:100% }
-    .papan-penyedia .tanda-toko time { padding-bottom:.55rem; margin-bottom:.7rem }
-    .db .papan-penyedia .nama-toko .db-action { padding-inline:.6rem; font-size:.87rem }
-    .db .papan-penyedia .gulungan img { width:110%; left:-8% }
-    .papan-penyedia .gulungan { min-height:8rem }
+    .studio-ringkas { grid-template-columns:minmax(0,1fr) }
     .studio-ringkas .sapaan { display:block }
     .studio-ringkas .cari-proyek { padding:1.5rem 1.25rem }
     .db .studio-ringkas .cari-proyek h1 { font-size:clamp(1.4rem,6.6vw,2.35rem) }
@@ -178,10 +121,6 @@
     .db .buku-ringkas .sulaman { display:none }
 }
 @media(max-width:36rem) {
-    .db .papan-penyedia .baris-toko { grid-template-columns:3rem minmax(0,1fr) 1rem }
-    .papan-penyedia .baris-toko .foto-kain { grid-row:1 }
-    .papan-penyedia .baris-toko > svg { grid-column:3 }
-    .papan-penyedia .baris-toko .db-pill { grid-column:2/4; justify-self:end }
     .buku-ringkas .rak-admin { padding-inline:1rem }
     .dasbor .db .buku-ringkas .rak-admin .db-cards { gap:.65rem }
     .dasbor .db .buku-ringkas .db-caption strong { font-size:.9rem }
