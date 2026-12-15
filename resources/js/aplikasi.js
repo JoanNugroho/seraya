@@ -398,7 +398,7 @@ document.querySelectorAll('[data-ringkasan]').forEach((ringkasan) => {
 const rincian = document.getElementById('rincian');
 if (rincian && document.getElementById('kebutuhan')) {
     const bukaKategori = () => { rincian.open = true; };
-    document.querySelector('.db-stats a[href="#kebutuhan"]')?.addEventListener('click', bukaKategori);
+    document.querySelector('.arus-admin a[href="#kebutuhan"]')?.addEventListener('click', bukaKategori);
     if (location.hash === '#kebutuhan') bukaKategori();
 }
 

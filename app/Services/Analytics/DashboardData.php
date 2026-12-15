@@ -50,8 +50,11 @@ class DashboardData
             'statuses' => $statuses,
             'materials' => $this->materials($user->offers()),
             'weekly' => $this->weekly($user->incomingRequestItems()),
+            // Tampilkan pekerjaan yang masih perlu dijawab, lalu riwayat saat antrean kosong.
             'recent' => $user->incomingRequestItems()->with(['offer.images', 'offer.category', 'request.buyer', 'request.need'])
-                ->latest()->orderByDesc('id')->limit(4)->get(),
+                ->when($menunggu > 0, fn ($items) => $items->awaitingResponse()->oldest()->orderBy('id'),
+                    fn ($items) => $items->latest()->orderByDesc('id'))
+                ->limit(4)->get(),
         ];
     }
 

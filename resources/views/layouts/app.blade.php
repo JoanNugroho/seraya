@@ -19,7 +19,7 @@
         <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap"></noscript>
         @vite(['resources/css/app.css', 'resources/js/aplikasi.js'])
     </head>
-    <body data-seraya="v12" data-peran="{{ auth()->user()?->role->value }}" @class(['flex min-h-dvh flex-col', 'db-page' => request()->routeIs('buyer.*', 'provider.*', 'admin.*', 'marketplace.*'), 'koleksi' => request()->routeIs('admin.categories.*', 'admin.users.*', 'admin.reports.*', 'marketplace.*', 'buyer.needs.*', 'buyer.procurement.*', 'buyer.matching.*', 'provider.offers.*', 'provider.requests.*'), 'ruang' => request()->routeIs('buyer.*', 'provider.*')])>
+    <body data-seraya="v13" data-peran="{{ auth()->user()?->role->value }}" @class(['flex min-h-dvh flex-col', 'db-page' => request()->routeIs('buyer.*', 'provider.*', 'admin.*', 'marketplace.*'), 'koleksi' => request()->routeIs('admin.categories.*', 'admin.users.*', 'admin.reports.*', 'marketplace.*', 'buyer.needs.*', 'buyer.procurement.*', 'buyer.matching.*', 'provider.offers.*', 'provider.requests.*'), 'ruang' => request()->routeIs('buyer.*', 'provider.*')])>
         <a href="#konten" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-semibold">Langsung ke konten</a>
 
         <header class="sticky top-0 z-30 border-b border-garis bg-white/95 backdrop-blur">

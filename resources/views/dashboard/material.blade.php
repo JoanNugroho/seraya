@@ -33,7 +33,7 @@
                 <div class="db-caption">
                     <strong>{{ $offer->title }}</strong>
                     @if ($provider)
-                        <span>{{ $offer->status->label() }}</span>
+                        <span>{{ $offer->status === \App\Enums\OfferStatus::Active && $offer->quantity_available <= 0 ? 'Stok habis' : $offer->status->label() }}</span>
                     @elseif ($admin)
                         <span>{{ $stock }}</span>
                     @else
