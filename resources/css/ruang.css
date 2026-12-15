@@ -1,0 +1,118 @@
+/* Halaman kerja pengrajin dan penyedia */
+.ruang .db-row { grid-template-columns:minmax(0,1fr) 4rem 6.6rem 1rem }
+.ruang .db-tindak {
+    display:flex; align-items:center; justify-content:space-between; gap:.65rem; padding:.95rem 1.1rem;
+    border-radius:1rem; background:#e4f0f2; outline:1px dashed #8ebec5; outline-offset:-5px;
+    font-size:.91rem; color:#184852;
+}
+.ruang .db-tindak small { display:block; font-size:.84rem; font-weight:500; margin-top:.18rem }
+.ruang .db-tindak svg { flex:none }
+.ruang .db-tindak strong { display:block }
+.ruang .db-list:has(.jawaban) .db-row:last-of-type { padding-bottom:.4rem }
+.ruang .inventaris .carik .db-example { bottom:1rem; left:.75rem }
+.ruang .db-list .db-pill { white-space:normal; text-align:center }
+.ruang .db-list .db-pill[data-status="pending"] { background:#ffedc2; color:#67400f }
+.ruang .db-list .db-pill:is([data-status="cancelled"],[data-status="rejected"],[data-status="closed"]) { background:#f6e2de; color:#852f21 }
+.ruang .db-list .db-empty { padding:1.5rem 1.1rem; background:#edf7f7; border-radius:1rem; margin-top:1rem }
+.ruang .db-alert { background:#ffe8ba; border:0; outline:1px dashed #a26c31; outline-offset:-6px }
+.baris-filter,.baris-filter nav,.meta-rak,.aksi-jawaban {
+    display:flex; align-items:center; gap:.65rem; flex-wrap:wrap;
+}
+.baris-filter { justify-content:space-between; margin-bottom:1.55rem; color:#52686d; font-size:.94rem }
+.baris-filter nav { gap:.4rem }
+.baris-filter a {
+    display:inline-flex; align-items:center; min-height:2.8rem; padding:.5rem 1.15rem;
+    border-radius:2rem; color:var(--color-teal); background:white; font-weight:600; text-decoration:none;
+}
+.baris-filter a:hover { box-shadow:inset 0 0 0 1px var(--color-teal) }
+.baris-filter a[aria-current] { background:var(--color-teal); color:white }
+.inventaris .kartu { height:auto; min-height:100%; padding:.8rem; background:var(--swatch) }
+.inventaris .kartu .carik,.inventaris .kartu .foto-kain { height:11.5rem }
+.inventaris .kartu .isi-kartu { padding:.9rem .55rem .4rem; gap:.75rem }
+.inventaris .kartu h2 { font-size:1.25rem; color:var(--ink) }
+.inventaris .bawah-kartu { border-color:color-mix(in srgb,var(--ink) 40%,transparent) }
+.inventaris :is(.bawah-kartu,.bawah-kartu strong,small,.meta-rak) { color:var(--ink) }
+.meta-rak { font-size:.88rem; font-weight:600; justify-content:space-between }
+.meta-rak span { font-size:.82rem; background:#ffffffe0; color:var(--ink); padding:.36rem .75rem }
+.inventaris li:only-child { grid-column:1/-1 }
+.inventaris li:only-child .kartu { display:grid; grid-template-columns:minmax(13rem,40%) 1fr; gap:.85rem; padding:1.15rem }
+.inventaris li:only-child .kartu h2 { font-size:clamp(1.3rem,2vw,1.85rem) }
+.inventaris li:only-child .isi-kartu { padding:1.25rem }
+.inventaris li:only-child .kartu :is(.carik,.foto-kain) { height:100%; min-height:14rem }
+.inventaris li:only-child .kartu img { position:absolute; inset:0 }
+.ruang .panel-isi dt { flex:0 1 auto }
+.ruang .db-detail .panel-aksi a:not(.bg-merah-tombol) { color:var(--color-teal) }
+.ruang .panel-aksi form { flex:auto }
+.ruang .panel-aksi form button,.aksi-jawaban button,.aksi-jawaban summary {
+    min-height:3.15rem; width:100%; padding:.7rem 1rem; line-height:1.3; font-size:.93rem;
+}
+.jawaban { padding:1rem 0; border-top:1px dashed #a5c5c8; font-size:.95rem }
+.jawaban p { margin:0 0 1rem }
+.aksi-jawaban > form { flex:2 1 auto }
+.aksi-jawaban details { flex:1 1 auto }
+.aksi-jawaban details[open] { flex-basis:100% }
+.aksi-jawaban summary { list-style:none; text-align:center; border-radius:2rem; color:var(--color-teal); border:1px solid #adc8cb; font-weight:700; cursor:pointer }
+.aksi-jawaban details form { margin-top:.8rem; padding:1rem; background:#eef5f6; border-radius:1.1rem }
+.aksi-jawaban input { width:100%; border:1px solid var(--color-garis); border-radius:.85rem; background:white; padding:.8rem; margin:.6rem 0 1rem; font-size:1rem }
+.ruang main .border-dashed.bg-white\/60 { border:none; background:white; border-radius:1.5rem }
+.ruang main .border-dashed.bg-white\/60::before {
+    content:""; display:block; margin:0 auto 1.25rem; width:12rem; height:9rem;
+    background:url('/images/dashboard/perca.webp') center / contain no-repeat;
+}
+/* Dua kolom di layar lebar, semua isian tetap dalam satu form. */
+.meja-form { display:grid; grid-template-columns:minmax(0,1.9fr) minmax(0,1fr); gap:1.5rem; align-items:start }
+.ruang .meja-form .lembar-form { border:0; background:transparent; padding:0; min-width:0 }
+.lembar-form fieldset { padding:1.65rem; margin-bottom:1rem; border:0; background:white; border-radius:1.5rem; min-width:0 }
+.lembar-form legend { font:700 1.32rem/1.3 var(--font-sans); color:#153b43; letter-spacing:-.025em }
+.lembar-form legend > span {
+    display:inline-grid; place-items:center; border-radius:50%; width:2.25rem; height:2.25rem;
+    color:#174951; font-size:1rem; background:#c6e9ec; outline:1px dashed currentColor; outline-offset:-4px;
+}
+.lembar-form fieldset:nth-of-type(2) legend span { background:#ffe6a5; color:#67400f }
+.lembar-form fieldset:nth-of-type(3) legend span { background:#e8dffd; color:#50347d }
+.lembar-form fieldset:nth-of-type(4) legend span { background:#ffd8cb; color:#852f21 }
+.lembar-form fieldset > .mb-5:last-child { margin-bottom:0 }
+.lembar-form fieldset p { font-size:.92rem; line-height:1.5 }
+.lembar-form [data-atribut] { display:grid; align-items:center; gap:1rem; grid-template-columns:minmax(0,1fr) 10.5rem; margin:0; padding:1rem 0; border:0; border-bottom:1px dashed #bad2d6; border-radius:0 }
+.lembar-form [data-atribut] .mb-5 { margin-bottom:0 }
+.lembar-form [data-atribut] > div:last-child { border:0 }
+.lembar-form [data-atribut] p[data-catatan-kosong] { font-size:.8rem }
+.ringkasan-form { display:none }
+.js .ringkasan-form {
+    display:block; position:sticky; top:6.5rem; padding:1.8rem; background:#cce9eb; border-radius:1.6rem;
+    outline:1px dashed #74acb3; outline-offset:-8px;
+}
+.ringkasan-form img { height:clamp(9rem,25vh,14rem); width:100%; object-fit:contain; margin:0 0 1.25rem }
+.ringkasan-form dl { margin-top:.85rem }
+.ringkasan-form dl div { display:flex; gap:1rem; justify-content:space-between; padding:.8rem 0; border-top:1px dashed #8abcc1 }
+.ringkasan-form dd { font-weight:700; text-align:right; color:#163d44 }
+.ringkasan-form dt { flex:none }
+.ruang [aria-labelledby="matching-judul"] { background:#d2ecee }
+.ruang [aria-labelledby="matching-judul"] button { line-height:1.4; padding-block:.65rem }
+.ruang [aria-labelledby="judul-kebutuhan"] li:nth-child(2) { background:#ffe6a5 }
+.ruang [aria-labelledby="judul-kebutuhan"] li:nth-child(3) { background:#e8dffd }
+.ruang [aria-labelledby="judul-progres"] { background:#d7eeee }
+.ruang [aria-labelledby="judul-penyedia"] .foto-kain { float:left; width:6.6rem; height:6.5rem; margin-right:1rem }
+.ruang article[id^="paket-"] .foto-kain { width:7rem; height:4.6rem; margin-bottom:.5rem; border-radius:.7rem }
+.ruang :is(article[id^="paket-"],[aria-labelledby="judul-penyedia"]) .db-example { font-size:.65rem; left:.3rem; bottom:.3rem }
+.ruang [aria-labelledby="judul-penyedia"] li { align-items:center }
+@media (max-width:62rem) {
+    .meja-form { grid-template-columns:minmax(0,1fr) }
+    .js .ringkasan-form { display:none }
+}
+@media (max-width:55rem) {
+    .inventaris { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media (max-width:42rem) {
+    .inventaris,.inventaris li:only-child .kartu,.lembar-form [data-atribut] { display:block }
+    .inventaris li + li { margin-top:1rem }
+    .inventaris li:only-child .kartu { padding:.8rem }
+    .inventaris li:only-child .isi-kartu { padding:.9rem .55rem .4rem }
+    .inventaris li:only-child .kartu :is(.carik,.foto-kain) { min-height:0; height:10rem }
+    .baris-filter a { padding:.55rem .85rem; font-size:.86rem }
+    .ruang .db-row { grid-template-columns:minmax(0,1fr) 5.8rem 1rem }
+    .lembar-form fieldset { padding:1.1rem }
+    .ruang .db-detail .panel-aksi a,.ruang .panel-aksi form button { padding:.5rem .7rem; font-size:.85rem }
+    .ruang .db-detail .panel-aksi form { flex:1 1 50% }
+    .ruang [aria-labelledby="judul-penyedia"] .foto-kain { width:100%; margin:0 0 .85rem; float:none }
+}

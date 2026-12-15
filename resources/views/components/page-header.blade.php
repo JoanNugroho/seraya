@@ -15,7 +15,7 @@
     @endif
     <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div class="min-w-0 max-w-3xl">
-            <h1 class="text-[clamp(30px,4vw,42px)]">{{ $judul }}</h1>
+            <h1 class="text-[clamp(30px,4vw,42px)]">{{ $judul }}@if (request()->routeIs('admin.*.index', 'buyer.*.index', 'provider.*.index'))<x-benang />@endif</h1>
             @if ($deskripsi)
                 <p class="mt-2 text-abu">{{ $deskripsi }}</p>
             @endif

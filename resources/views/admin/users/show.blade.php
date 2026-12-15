@@ -42,11 +42,11 @@
 
         <section aria-labelledby="judul-aktivitas" class="rounded-3xl bg-biru-tipis p-6 sm:p-8">
             <h2 id="judul-aktivitas" class="mb-4 text-2xl">Aktivitas</h2>
-            <dl class="divide-y divide-garis">
+            <dl class="panel-angka aktivitas-akun">
                 @foreach ($aktivitas as $label => $jumlah)
-                    <div class="flex items-center justify-between gap-4 py-2.5">
-                        <dt class="text-tinta">{{ $label }}</dt>
-                        <dd class="font-sans text-xl font-bold tabular-nums text-teal">{{ $jumlah }}</dd>
+                    <div>
+                        <dt>{{ $label }}</dt>
+                        <dd><b>{{ $jumlah }}</b></dd>
                     </div>
                 @endforeach
             </dl>

@@ -23,8 +23,18 @@ class MaterialOfferController extends Controller
 
     public function index(Request $request): View
     {
+        $filters = ['available' => 'Di katalog', 'empty' => 'Stok habis', 'inactive' => 'Nonaktif'];
+        $status = $request->query('status');
+        $status = is_string($status) && isset($filters[$status]) ? $status : null;
+
         return view('provider.offers.index', [
-            'offers' => $request->user()->offers()->with('category')->withCount('images')->latest()->paginate(15),
+            'filters' => $filters,
+            'status' => $status,
+            'offers' => $request->user()->offers()->with(['category', 'images', 'provider'])
+                ->when($status === 'available', fn ($q) => $q->available())
+                ->when($status === 'empty', fn ($q) => $q->where('quantity_available', '<=', 0))
+                ->when($status === 'inactive', fn ($q) => $q->where('status', OfferStatus::Inactive))
+                ->latest()->orderByDesc('id')->paginate(15)->withQueryString(),
         ]);
     }
 

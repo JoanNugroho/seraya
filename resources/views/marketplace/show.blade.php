@@ -13,103 +13,91 @@
 @endphp
 
 @section('content')
-    <x-page-header :judul="$offer->title" :deskripsi="$offer->category->name.' · '.$offer->thickness->label().' · '.$offer->condition->label()"
-        :kembali="route('marketplace.index')" kembali-label="Kembali ke katalog" />
-
-    <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-        {{-- Galeri --}}
-        <section aria-label="Foto material">
-            @if ($offer->images->isNotEmpty())
-                <ul class="grid grid-cols-2 gap-3">
-                    @foreach ($offer->images as $image)
-                        <li @class(['col-span-2' => $loop->first])>
-                            <img src="{{ $image->url() }}" alt="Foto {{ $loop->iteration }} {{ $offer->title }}"
-                                 @if (! $loop->first) loading="lazy" @endif
-                                 class="aspect-[4/3] w-full rounded-3xl border border-garis object-cover">
-                        </li>
-                    @endforeach
-                </ul>
-            @else
-                <div class="kain-kanvas flex aspect-[4/3] w-full items-center justify-center rounded-3xl">
-                    <span class="rounded-full bg-white/85 px-4 py-1.5 text-abu">Belum ada foto</span>
+    <article class="detail-bahan">
+        <a class="ke-katalog" href="{{ route('marketplace.index') }}"><x-ikon nama="panah" /> Kembali ke katalog</a>
+        <div class="lembar-bahan">
+            <div class="sampel-bahan">
+                <div class="alas-bahan">
+                    @if ($offer->images->isNotEmpty())
+                        <a class="carik" data-foto-utama href="{{ $offer->images->first()->url() }}">
+                            <img src="{{ $offer->images->first()->url() }}" alt="Foto 1 {{ $offer->title }}" fetchpriority="high">
+                        </a>
+                    @else
+                        <div class="carik">
+                            <x-contoh-kain :kategori="$offer->category?->name" :indeks="$offer->id" :utama="true" />
+                            <span class="db-example"><span class="sr-only">Belum ada foto. </span>Contoh</span>
+                        </div>
+                    @endif
                 </div>
-            @endif
-        </section>
-
-        {{-- Ringkasan --}}
-        <div class="grid gap-5 lg:sticky lg:top-24">
-            <x-card>
-                @if ($offer->status !== \App\Enums\OfferStatus::Active)
-                    <x-badge :status="$offer->status" class="mb-4" />
+                @if ($offer->images->count() > 1)
+                    <nav aria-label="Foto material" class="pilih-foto">
+                        @foreach ($offer->images as $image)
+                            <a href="{{ $image->url() }}" aria-current="{{ $loop->first ? 'true' : 'false' }}">
+                                <img src="{{ $image->url() }}" alt="Foto {{ $loop->iteration }} {{ $offer->title }}" loading="lazy">
+                            </a>
+                        @endforeach
+                    </nav>
                 @endif
-                <dl class="grid grid-cols-2 gap-5">
-                    <div>
-                        <dt class="text-base text-abu">Stok tersedia</dt>
-                        <dd class="mt-1 text-[32px] leading-none font-bold text-teal">{{ $angka($offer->quantity_available) }} <span class="text-xl">{{ $satuan }}</span></dd>
+                @if ($offer->description)
+                    <div class="cerita-bahan">
+                        <h2>Deskripsi</h2>
+                        <p class="whitespace-pre-line">{{ $offer->description }}</p>
                     </div>
+                @endif
+            </div>
+            <div class="data-bahan">
+                <div class="jenis-bahan">
+                    <x-ikon nama="tag" /> {{ $offer->category->name }}
+                    @if ($offer->status !== \App\Enums\OfferStatus::Active)
+                        <x-badge :status="$offer->status" />
+                    @endif
+                </div>
+                <h1>{{ $offer->title }}</h1>
+                <dl class="asal-bahan">
+                    <div><dt class="sr-only">Penyedia</dt><dd>{{ $offer->provider->name }}</dd></div>
+                    <div><dt class="sr-only">Lokasi</dt><dd>{{ $offer->location }}</dd></div>
+                </dl>
+                <dl class="nilai-bahan">
                     <div>
-                        <dt class="text-base text-abu">Harga</dt>
-                        <dd class="mt-1 font-semibold">
+                        <dt>Harga</dt>
+                        <dd>
                             @if ($offer->price !== null)
-                                <span class="text-2xl font-bold text-tinta">Rp{{ number_format((float) $offer->price, 0, ',', '.') }}</span>
-                                <span class="text-abu">per {{ $satuan }}</span>
+                                <strong>Rp{{ number_format((float) $offer->price, 0, ',', '.') }}</strong> per {{ $satuan }}
                             @else
-                                <span class="font-normal text-abu">Belum dicantumkan</span>
+                                Belum dicantumkan
                             @endif
                         </dd>
                     </div>
-                    <div class="col-span-2 border-t border-garis pt-4 sm:col-span-1">
-                        <dt class="text-base text-abu">Penyedia</dt>
-                        <dd class="font-semibold">{{ $offer->provider->name }}</dd>
-                    </div>
-                    <div class="col-span-2 sm:col-span-1 sm:border-t sm:border-garis sm:pt-4">
-                        <dt class="text-base text-abu">Lokasi</dt>
-                        <dd class="font-semibold">{{ $offer->location }}</dd>
+                    <div>
+                        <dt>Stok tersedia</dt>
+                        <dd><strong>{{ $angka($offer->quantity_available) }} {{ $satuan }}</strong></dd>
                     </div>
                 </dl>
-            </x-card>
-
-            @if ($milikSendiri)
-                <x-card nada="biru" class="flex flex-wrap items-center justify-between gap-4">
-                    <p><span class="font-semibold text-teal">Ini penawaranmu.</span> Perbarui stok kalau ada perubahan.</p>
-                    <x-button :href="route('provider.offers.edit', $offer)" variant="kedua">Ubah penawaran</x-button>
-                </x-card>
-            @elseif (auth()->user()->isRole(\App\Enums\UserRole::Buyer))
-                <x-card nada="biru">
-                    <p class="font-semibold text-teal">Butuh material seperti ini?</p>
-                    <p class="mt-1">Buat kebutuhan, lalu SERAYA mencocokkannya dengan stok dari satu atau beberapa penyedia sekaligus.</p>
-                    <x-button :href="route('buyer.needs.create')" class="mt-4">Buat kebutuhan</x-button>
-                </x-card>
-            @endif
-        </div>
-    </div>
-
-    <div class="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-        <section aria-labelledby="spek-judul">
-            <h2 id="spek-judul" class="text-3xl">Spesifikasi</h2>
-            <dl class="mt-4 border-t border-garis">
-                @foreach ([
-                    'Kategori' => $offer->category->name,
-                    'Ketebalan' => $offer->thickness->label(),
-                    'Kondisi' => $offer->condition->label(),
-                    'Ukuran (panjang × lebar)' => $ukuran->filter()->isEmpty() ? '-' : $ukuran->map(fn ($u) => $u ?? '-')->join(' × '),
-                    'Warna' => $offer->color ?? '-',
-                    'Pola' => $offer->pattern ?? '-',
-                    'Satuan' => $satuan,
-                ] as $label => $nilai)
-                    <div class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-6 border-b border-garis py-3">
-                        <dt class="text-abu">{{ $label }}</dt>
-                        <dd class="font-semibold">{{ $nilai }}</dd>
+                <h2>Spesifikasi</h2>
+                <dl class="sifat-bahan">
+                    @foreach ([
+                        'Ketebalan' => $offer->thickness->label(),
+                        'Kondisi' => $offer->condition->label(),
+                        'Satuan' => $satuan,
+                        'Warna' => $offer->color ?? '—',
+                        'Pola' => $offer->pattern ?? '—',
+                        'Ukuran' => $ukuran->filter()->isEmpty() ? '—' : $ukuran->map(fn ($u) => $u ?? '—')->join(' × '),
+                    ] as $label => $nilai)
+                        <div><dt>{{ $label }}</dt><dd>{{ $nilai }}</dd></div>
+                    @endforeach
+                </dl>
+                @if ($milikSendiri)
+                    <div class="aksi-bahan">
+                        <p>Ini penawaranmu.</p>
+                        <x-button :href="route('provider.offers.edit', $offer)" variant="kedua">Ubah penawaran</x-button>
                     </div>
-                @endforeach
-            </dl>
-
-            @if ($offer->description)
-                <h3 class="mt-8 text-2xl">Deskripsi</h3>
-                <p class="mt-2 max-w-[65ch] whitespace-pre-line">{{ $offer->description }}</p>
-            @endif
-        </section>
-
+                @elseif (auth()->user()->isRole(\App\Enums\UserRole::Buyer))
+                    <div class="aksi-bahan">
+                        <x-button :href="route('buyer.needs.create')">Buat kebutuhan <x-ikon nama="panah" /></x-button>
+                    </div>
+                @endif
+            </div>
+        </div>
         @can('report', $offer)
             <section aria-label="Laporkan penawaran">
                 <details data-panel-lapor{!! $errors->has('reason') || $errors->has('description') ? ' open' : '' !!}
@@ -128,5 +116,5 @@
                 </details>
             </section>
         @endcan
-    </div>
+    </article>
 @endsection

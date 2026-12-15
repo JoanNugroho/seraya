@@ -25,8 +25,16 @@ class MaterialNeedController extends Controller
     {
         Gate::authorize('viewAny', MaterialNeed::class);
 
+        $filters = NeedStatus::options();
+        $status = $request->query('status');
+        $status = is_string($status) && isset($filters[$status]) ? $status : null;
+
         return view('buyer.needs.index', [
-            'needs' => $request->user()->needs()->with('category')->latest()->paginate(15),
+            'filters' => $filters,
+            'status' => $status,
+            'needs' => $request->user()->needs()->with('category')
+                ->when($status, fn ($q) => $q->where('status', $status))
+                ->latest()->orderByDesc('id')->paginate(15)->withQueryString(),
         ]);
     }
 

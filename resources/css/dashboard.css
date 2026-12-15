@@ -1,0 +1,193 @@
+/* Tata letak khusus halaman dashboard. */
+.db-page > header { background:var(--color-krem); border:none; padding-top:.6rem }
+.db-page main { padding-top:1.5rem }
+@media(min-width:64rem) {
+    .db-page > header nav > ul { width:fit-content; margin:auto; background:white; padding:.3rem; border-radius:3rem }
+    .db-page > header nav .nav-app { font-size:.92rem; padding-inline:1rem; min-height:2.7rem }
+    .db-page > header nav .nav-app[aria-current] { background:var(--color-teal); color:white }
+    .db-page > header nav .nav-app[aria-current]::after { display:none }
+}
+/* Panel data SERAYA. Grafik dan ilustrasi tidak memerlukan JavaScript. */
+.db {
+    --subtle: color-mix(in srgb, var(--color-biru-tipis) 68%, white);
+    --edge: 1px solid var(--color-garis);
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+.db a { text-decoration: none; color: var(--color-teal); font-weight: 700 }
+.db a:hover { text-decoration: underline; text-underline-offset: 3px }
+.db svg { width: 1.1rem; height: 1.1rem }
+.db-heading, .db-notes, .db-category, .db-alert {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+
+.db { display:grid; grid-template-columns:minmax(0,1fr); gap:1.15rem; font-variant-numeric:tabular-nums }
+.db h2 { font:700 1.15rem/1.3 var(--font-sans); color:var(--color-tinta); letter-spacing:-.025em }
+.db-stats span,.db-heading a,.db-alert a,.db-notes a { display:inline-flex; align-items:center; gap:.5rem; font-size:.88rem }
+.db-panel > p,.db-row small { display:block; color:var(--color-abu); font-size:.87rem; margin-top:.35rem }
+.db-heading { gap:.65rem; flex-wrap:wrap; margin-bottom:1rem }
+.db-columns { color:var(--color-abu); font-weight:600 }
+.db-columns span:last-child { text-align:center }
+.db-links, .db-gallery nav { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap }
+.db-details { padding:0 }
+.db-details summary { cursor:pointer; color:var(--color-teal); font-weight:700; padding:1.1rem 1.5rem }
+.db-breakdown { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr)); padding:1.5rem; border-top:var(--edge); gap:2rem; font-size:.9rem }
+.db-breakdown .db-notes { grid-column:1/-1 }
+.db-breakdown .db-heading { margin:0 }
+.db-category { flex-wrap:wrap }
+.db-gallery nav a { border:var(--edge) }
+.db-gallery nav a,.db-person b {
+    display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background:white; flex:none
+}
+.db-item:hover .db-art { outline:2px solid var(--color-teal-logo) }
+.db-art { height:clamp(10rem,17vw,14rem); display:grid; place-items:center; position:relative; overflow:hidden; border-radius:.8rem }
+.db-art img { width:100%; height:100%; object-fit:cover; position:absolute }
+.db-example { position:absolute; bottom:.6rem; left:.6rem; color:white; background:#17363ed9; padding:.18rem .55rem; font-size:.7rem; border-radius:1rem }
+.db-caption { font-size:.92rem; line-height:1.4 }
+.db-caption strong { text-wrap:balance; color: var(--color-tinta); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp:2; overflow:hidden }
+.db-caption span { display:block; font-weight:500; font-size:.84rem; color:var(--color-abu); margin-top:.35rem }
+.db-plot svg,.db-plot ol { position:absolute; inset:0; width:100%; height:100% }
+.db-plot li { position:absolute; height:100%; border-left:1px dashed #2f5e6b1c }
+.db-plot time,.db-plot b { position:absolute; white-space:nowrap; width:max-content; transform:translateX(-50%); font-size:.8rem; color:var(--color-abu) }
+.db-plot time { top:calc(100% + .48rem) }
+.db-plot b { color:var(--color-teal); padding-bottom:.6rem }
+.db-plot b::after { content:""; position:absolute; bottom:-5px; left:50%; transform:translateX(-50%); width:10px; height:10px; border:2px solid white; border-radius:50%; background:currentColor }
+.db-plot li:last-child b::after { background:var(--color-merah-tombol) }
+.db-row { display:grid; grid-template-columns:minmax(0,1fr) 7rem 6rem 1rem; align-items:center; gap: .85rem; padding:.65rem 0; font-size:.9rem }
+.db-row.db-columns { font-size:.8rem }
+.db-row + .db-row, .db-category { border-top: var(--edge) }
+.db-row:last-child { padding-bottom:0 }
+.db-person { display:flex; align-items:center; gap:.75rem }
+.db-person b { background:var(--subtle); width:2.25rem; height:2.25rem }
+.db-row small, .db-row time { font-weight:500; font-size:.8rem; margin:0; color:var(--color-abu) }
+.db-pill { background:var(--color-biru-tipis); text-align:center; border-radius:2rem; font-size:.78rem; padding:.3rem .4rem }
+.db-muted { color:var(--color-merah-tua); background:var(--color-krem) }
+.db a.db-action { display:flex; justify-content:center; align-items:center; gap:.6rem; flex:none; padding:.85rem 1.5rem; background:var(--color-merah-tombol); color:white; border-radius:2rem }
+.db a.db-action:hover { background:var(--color-merah-tua) }
+.db-empty { padding:1.6rem 0; grid-column:1/-1 }
+.db-category { margin-top:1rem; padding-top:1rem }
+.db-progress { display:grid; grid-template-columns: minmax(8rem, 40%) 1fr auto; margin-top:1rem; align-items:center; gap:.7rem }
+.db-progress span:nth-child(2), .db-progress i { display:block; height:.6rem; border-radius:1rem; background:var(--color-biru-tipis) }
+.db-progress i { background:var(--color-teal) }
+.db-alert,.db-notes { padding:1rem 1.4rem; background:var(--color-biru-tipis); border-radius:1.3rem; flex-wrap:wrap }
+.db-alert { border-left:4px solid var(--color-merah) }
+.db-notes p { flex:1 1 26rem }
+body:has(.db-detail[open]) { overflow:hidden }
+
+.db-page { background:#f6f6f0 }
+.db-page > header { background:#f6f6f0 }
+.db-page > header .nav-app { gap:.42rem }
+.db-avatar { display:grid; place-items:center; border-radius:50%; width:2.7rem; height:2.7rem; font-weight:800; color:var(--color-teal); background:#c4e4e3 }
+.db-panel,.db-details,.db-metric { border-radius:1.5rem; background:white }
+.db-panel { padding:1.3rem }
+.db h1 { font:700 clamp(2rem,3vw,2.65rem)/1.16 var(--font-sans); letter-spacing:-.055em; color:#173d45 }
+.db-gallery .db-heading { margin-bottom:.7rem }
+.db-cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.65rem }
+.db-item { background:white; padding:.4rem; border-radius:1rem }
+.db-item .db-art { height:5rem; border-radius:.73rem }
+.db-item .db-example { bottom:.25rem; left:.25rem; font-size:.62rem }
+.db-caption { display:block; padding:.5rem .15rem .25rem; font-size:.8rem }
+.db-caption span { font-size:.79rem; margin-top:.2rem }
+.db-single .db-item { grid-column:1/-1; display:flex; align-items:center; gap:.65rem }
+.db-single .db-art { width:7rem }
+.db-single .db-caption { font-size:.95rem }
+.db-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem }
+.db-stats a.db-metric { position:relative; padding:1rem 1.15rem; min-height:11rem; overflow:hidden; text-decoration:none; color:#183e47; background:#c5e8eb; --slice-1:#1c717a; --slice-2:#ff735a; --slice-3:#ffbd38 }
+.db-stats a:nth-child(2) { background:#ffe5a1; color:#644216 }
+.db-stats a:nth-child(3) { background:#e5ddfc; color:#4b3976 }
+.db-stats a:nth-child(4) { background:#ffd7ca; color:#842f27 }
+.db-stats a:hover { outline:2px solid currentColor; outline-offset:2px }
+.db-label { display:flex; gap:.5rem; align-items:center; font-size:.87rem; letter-spacing:-.018em; font-weight:700 }
+.db-label i { width:2rem; height:2rem; flex:none; display:grid; place-items:center; background:#ffffffa8; border-radius:50% }
+.db-label > svg { margin-left:auto; flex:none }
+.db-metric > strong { display:block; font-size:2.6rem; line-height:1.15; margin:.7rem 0 .3rem; letter-spacing:-.04em; position:relative; z-index:1 }
+.db-distribution { display:flex; align-items:center; gap:1rem; margin-top:1rem }
+.db-distribution ul { flex:1; font-size:.75rem; font-weight:500 }
+.db-distribution li { display:flex; align-items:center; gap:.32rem; padding:.22rem 0 }
+.db-distribution li i { width:.52rem; height:.52rem; border-radius:50%; flex:none }
+.db-distribution li b { margin-left:auto }
+.db-ring { border-radius:50%; width:37%; max-width:6rem; aspect-ratio:1; display:grid; place-items:center; background:#ffffff70 }
+.db-ring strong { width:75%; height:75%; display:grid; place-items:center; border-radius:50%; color:#174049; background:#c5e8eb; font-size:1.6rem }
+.db-swatches { position:absolute; width:8rem; height:6.7rem; right:2%; bottom:0; transform:rotate(9deg) }
+.db-swatches i { position:absolute; width:3.9rem; height:6rem; border-radius:.4rem; bottom:-.1rem; left:1.6rem; transform-origin:50% 90%; transform:rotate(-44deg); background:repeating-linear-gradient(90deg,#f36850 0 6px,#ffd5ba 6px 9px); outline:1px dashed white; outline-offset:-5px; box-shadow:0 2px 6px #542f1c20 }
+.db-swatches i:nth-child(2) { background:radial-gradient(white 1px,transparent 2px) 0 0/9px 9px,#7356ab; transform:rotate(-17deg) }
+.db-swatches i:nth-child(3) { background:#5cabb0; transform:rotate(11deg) }
+.db-swatches i:last-child { transform:rotate(39deg); background:repeating-linear-gradient(0deg,#ffffff44 0 7px,transparent 7px 14px),repeating-linear-gradient(90deg,#ffffff44 0 7px,transparent 7px 14px),#165867 }
+.db-swatches i:last-child::after { content:""; position:absolute; width:.65rem; height:.65rem; bottom:.55rem; left:42%; border-radius:50%; background:#fff2c7; border:2px solid #c79137 }
+.db-state { display:block; width:56%; font-size:.82rem; font-weight:600 }
+.db-metric svg.db-seal { width:30%; height:auto; position:absolute; right:6%; bottom:10%; color:#db5344; transform:rotate(9deg) }
+.db-metric .db-week { margin-top:.55rem }
+.db-week small { font-size:.72rem; font-weight:500 }
+.db-week .db-plot { height:2.55rem; position:relative; margin:1.25rem .7rem 1.35rem }
+.db-week .db-plot time,.db-week .db-plot b { font-size:.66rem; color:#56467a }
+.db-week .db-plot b { padding-bottom:.3rem }
+.db-week .db-plot b::after { height:6px; width:6px; bottom:-3px; border-width:1px }
+.db-metric:nth-child(3) > strong { margin:.25rem 0 0; font-size:1.85rem; display:inline-block }
+.db-week small { position:absolute; top:3.64rem; right:1.2rem }
+.db-row { grid-template-columns:minmax(0,1fr) 6rem 5rem 1rem; gap:.5rem; font-size:.85rem; padding:.6rem 0 }
+.db-row:nth-of-type(2) .db-person b { background:#ffddd1; color:#a54031 }
+.db-row:nth-of-type(3) .db-person b { background:#eee1ff; color:#664691 }
+.db-row:nth-of-type(4) .db-person b { background:#ffedbc; color:#895418 }
+.db-pill { color:#17614e; background:#d4f4e5 }
+.db-pill.db-muted { background:#ffe1de; color:#943731 }
+.db-list .db-heading { margin-bottom:.3rem }
+.db-empty { font-size:.9rem }
+@media(min-width:64rem) {
+    .db-page > header nav .nav-app { padding-inline:.8rem; font-size:.9rem }
+    .db-page > header nav + div .nav-app { padding-inline:.1rem; border-radius:50% }
+}
+@media(max-width:72rem) {
+    .db-stats { gap:.75rem }
+    .db-stats a.db-metric { padding:.85rem }
+    .db-distribution { gap:.6rem }
+    .db-label { font-size:.82rem }
+    .db-caption { font-size:.76rem }
+}
+@media(max-width:62rem) {
+    .db-cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    .db-item .db-art { height:4rem }
+}
+@media(max-width:43rem) {
+    .db-page main { padding-top:.65rem }
+    .db h2 { font-size:1.05rem }
+    .db-stats { gap:.65rem }
+    .db-stats a.db-metric { min-height:9rem; padding:.8rem; border-radius:1.1rem }
+    .db-label { font-size:.78rem; gap:.4rem; line-height:1.25 }
+    .db-label i { width:1.65rem; height:1.65rem }
+    .db-label i svg { width:.95rem; height:.95rem }
+    .db-label > svg { display:none }
+    .db-distribution { margin-top:.65rem; flex-direction:column; align-items:flex-start }
+    .db-distribution ul { width:100%; font-size:.68rem }
+    .db-distribution li { padding:.08rem 0 }
+    .db-ring { width:3.5rem }
+    .db-ring strong { font-size:1.15rem }
+    .db-swatches { transform:scale(.84); transform-origin:bottom right }
+    .db-week small { position:static; display:block; font-size:.68rem }
+    .db-week .db-plot { margin:1.2rem .25rem 1.2rem }
+    .db-week .db-plot time { font-size:.6rem }
+    .db-state { width:100%; font-size:.77rem }
+    .db-metric svg.db-seal { bottom:.6rem; width:2.8rem }
+    .db-panel,.db-breakdown { padding:1rem }
+    .db-cards .db-item { display:flex; align-items:center; gap:.35rem }
+    .db-item .db-art { width:3.5rem; height:3.6rem; flex:none }
+    .db-item .db-example { font-size:.55rem; padding:.12rem .27rem }
+    .db-caption { padding:.1rem; font-size:.72rem }
+    .db-caption span { font-size:.7rem }
+    .db-row.db-columns { display:none }
+    .db-row { grid-template-columns:1fr auto .9rem; gap:.3rem .6rem }
+    .db-row > :nth-child(2) { grid-row:2; font-size:.8rem }
+    .db-row .db-pill { padding-inline:.65rem }
+    .db-person b { display:none }
+
+    .db-category, .db-progress { font-size:.875rem }
+    .db-notes,.db-alert { padding:1rem }
+}
+
+@media(max-width:22rem) {
+    .db-stats a.db-metric { padding:.6rem }
+    .db-metric .db-label i { display:none }
+    .db-cards .db-item { flex-direction:column; align-items:stretch }
+    .db-item .db-art { width:100% }
+    .db-week .db-plot time { font-size:.57rem }
+}

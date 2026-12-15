@@ -66,8 +66,9 @@
         </section>
 
         <x-card nada="biru" as="section" aria-labelledby="matching-judul">
+            <div class="carik mb-5"><x-contoh-kain :kategori="$need->category?->name" :indeks="$need->id" /><span class="db-example">Contoh</span></div>
             <h2 id="matching-judul" class="text-3xl">Collective Fabric Matching</h2>
-            <p class="mt-2">Sistem mencari stok yang cocok, lalu menggabungkan beberapa penyedia jika satu penyedia tidak cukup. Hasilnya disusun dengan algoritma berbasis aturan, bukan AI, dan setiap rekomendasi disertai alasannya.</p>
+            <p class="mt-2">Cari kain yang sesuai. Jika stok satu penyedia kurang, SERAYA bisa menggabungkan beberapa penawaran dalam satu paket.</p>
 
             @error('matching')
                 <x-alert jenis="error" class="mt-4">{{ $message }}</x-alert>

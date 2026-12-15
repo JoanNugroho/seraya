@@ -3,29 +3,60 @@
 @section('title', 'Permintaan saya')
 
 @section('content')
-    <x-page-header judul="Permintaan saya"
-        deskripsi="Permintaan yang kamu kirim ke penyedia dari hasil Collective Fabric Matching. Buka satu permintaan untuk melihat jawaban tiap penyedia." />
-
+    <x-page-header judul="Permintaan saya" deskripsi="Pantau jawaban penyedia untuk setiap paket kain.">
+        <x-slot:aksi><x-button variant="kedua" :href="route('buyer.needs.index')">Buka kebutuhan saya <x-ikon nama="panah" /></x-button></x-slot:aksi>
+    </x-page-header>
+    <x-filter-rak :filters="$filters" :status="$status" :total="$requests->total()" />
     @if ($requests->isEmpty())
         <x-empty-state :aksi-href="route('buyer.needs.index')" aksi-label="Buka kebutuhan saya">
-            Belum ada permintaan. Jalankan matching dari halaman kebutuhan, lalu ajukan permintaan untuk paket yang kamu pilih.
+            {{ $status ? 'Belum ada permintaan dengan status ini.' : 'Belum ada permintaan. Cari paket kain dari halaman kebutuhan untuk mengirim permintaan.' }}
         </x-empty-state>
     @else
-        <ul class="grid gap-3">
+        <ul class="rak inventaris">
             @foreach ($requests as $r)
-                <li class="relative flex flex-wrap items-center gap-x-6 gap-y-3 rounded-3xl border border-garis bg-white px-5 py-5 transition-colors hover:border-teal-logo sm:px-7">
-                    <div class="min-w-0 flex-1 basis-72">
-                        <h2 class="text-xl leading-snug sm:text-[22px]">
-                            <a href="{{ route('buyer.procurement.show', $r) }}" class="text-teal no-underline after:absolute after:inset-0 after:rounded-3xl hover:underline">{{ $r->need->title }}</a>
-                        </h2>
-                        <p class="mt-1 flex flex-wrap gap-x-4 text-base text-abu">
-                            <span>Permintaan <span class="font-sans">#{{ $r->id }}</span></span>
-                            <span><span class="font-sans">{{ $r->items_count }}</span> penyedia</span>
-                            <span>Dikirim <span class="font-sans">{{ $r->created_at->format('d/m/Y') }}</span></span>
-                        </p>
-                    </div>
-                    <x-badge :status="$r->status" />
-                    <svg aria-hidden="true" class="hidden flex-none text-teal sm:block" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 5 5-5 5"/></svg>
+                @php
+                    $tujuan = route('buyer.procurement.show', $r);
+                    $jumlah = $r->items->count();
+                    $diterima = $r->items->where('provider_status', App\Enums\ProviderItemStatus::Accepted)->count();
+                    $tanggal = $r->created_at->locale('id')->isoFormat('D MMM YYYY');
+                @endphp
+                <li>
+                    <a class="kartu" href="{{ $tujuan }}" data-panel-kartu="paket-{{ $r->id }}">
+                        <div class="carik"><x-contoh-kain :kategori="$r->need->category?->name" :indeks="$r->need_id" /><span class="db-example">Contoh</span></div>
+                        <div class="isi-kartu">
+                            <div class="meta-rak">Permintaan #{{ $r->id }} <x-badge :status="$r->status" /></div>
+                            <h2>{{ $r->need->title }} <x-ikon nama="panah" /></h2>
+                            <div class="bawah-kartu">
+                                <strong>{{ $diterima }}/{{ $jumlah }} penyedia menerima</strong>
+                                <time>{{ $tanggal }}</time>
+                            </div>
+                        </div>
+                    </a>
+                    <x-panel-kartu :id="'paket-'.$r->id" :judul="$r->need->title" :label="$r->status->label()">
+                        <x-slot:visual>
+                            <div class="foto-kain">
+                                <x-contoh-kain :kategori="$r->need->category?->name" :indeks="$r->need_id" />
+                                <span class="db-example">Contoh</span>
+                            </div>
+                        </x-slot:visual>
+                        <p>Permintaan #{{ $r->id }} · {{ $tanggal }}</p>
+                        <div class="panel-angka">
+                            <div>Penyedia<b>{{ $jumlah }}</b></div>
+                            <div>Menerima<b>{{ $diterima }}</b></div>
+                        </div>
+                        <dl>
+                            @foreach ($r->items as $item)
+                                <div>
+                                    <dt>{{ $item->provider->name }}</dt>
+                                    <dd>{{ $r->status === App\Enums\ProcurementStatus::Cancelled ? 'Dibatalkan' : $item->provider_status->label() }}</dd>
+                                </div>
+                            @endforeach
+                        </dl>
+                        <x-slot:aksi>
+                            <x-button :href="route('buyer.needs.show', $r->need)" variant="kedua">Kebutuhan</x-button>
+                            <x-button :href="$tujuan">Detail permintaan <x-ikon nama="panah" /></x-button>
+                        </x-slot:aksi>
+                    </x-panel-kartu>
                 </li>
             @endforeach
         </ul>

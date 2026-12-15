@@ -1,50 +1,26 @@
-{{--
-    Kartu penawaran di katalog. Seluruh kartu bisa diklik (tautan judul diregangkan),
-    tapi hanya judul yang dibacakan sebagai tautan.
---}}
 @props(['offer'])
-
 @php
-    $angka = fn ($v) => rtrim(rtrim(number_format((float) $v, 2, ',', '.'), '0'), ',');
-    $satuan = $offer->unit->label();
-    $foto = $offer->images->first();
+    $stok = rtrim(rtrim(number_format((float) $offer->quantity_available, 2, ',', '.'), '0'), ',').' '.$offer->unit->label();
 @endphp
-
-<article {{ $attributes->class(['group relative flex flex-col overflow-hidden rounded-3xl border border-garis bg-white transition-shadow hover:shadow-[0_18px_40px_-24px_rgb(34_49_47/.45)] focus-within:shadow-[0_18px_40px_-24px_rgb(34_49_47/.45)]']) }}>
-    @if ($foto)
-        <img src="{{ $foto->url() }}" alt="" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover">
-    @else
-        <div class="kain-kanvas flex aspect-[4/3] w-full items-center justify-center">
-            <span class="rounded-full bg-white/85 px-3 py-1 text-[15px] text-abu">Belum ada foto</span>
-        </div>
-    @endif
-
-    <div class="flex flex-1 flex-col p-5">
-        <p class="text-[15px] text-abu">{{ $offer->category->name }} · {{ $offer->thickness->label() }} · {{ $offer->condition->label() }}</p>
-        <h2 class="mt-1 font-sans text-xl leading-snug font-bold">
-            <a href="{{ route('marketplace.show', $offer) }}" class="text-teal no-underline after:absolute after:inset-0 after:content-[''] group-hover:underline">{{ $offer->title }}</a>
-        </h2>
-
-        <dl class="mt-4 grid grid-cols-2 gap-3 border-t border-garis pt-4">
-            <div>
-                <dt class="text-[15px] text-abu">Stok</dt>
-                <dd class="text-lg font-bold text-tinta">{{ $angka($offer->quantity_available) }} {{ $satuan }}</dd>
-            </div>
-            <div>
-                <dt class="text-[15px] text-abu">Harga</dt>
-                <dd class="font-semibold text-tinta">
-                    @if ($offer->price !== null)
-                        <span class="whitespace-nowrap">Rp{{ number_format((float) $offer->price, 0, ',', '.') }}</span> <span class="font-normal whitespace-nowrap text-abu">/ {{ $satuan }}</span>
-                    @else
-                        <span class="font-normal text-abu">Harga belum dicantumkan</span>
-                    @endif
-                </dd>
-            </div>
-        </dl>
-
-        <p class="mt-auto pt-4 text-[15px] text-tinta">
+<a {{ $attributes->class('kartu bahan') }} data-panel-kartu="kain-{{ $offer->id }}" href="{{ route('marketplace.show', $offer) }}">
+    <x-katalog.foto :offer="$offer">
+        <span class="stok-kain">{{ $stok }}</span>
+    </x-katalog.foto>
+    <div class="isi-kartu">
+        <small>{{ $offer->category->name }} · {{ $offer->thickness->label() }} · {{ $offer->condition->label() }}</small>
+        <h2>{{ $offer->title }}</h2>
+        <span class="lokasi-kain">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg>
             {{ $offer->location }}
-            <span class="block text-abu">{{ $offer->provider->name }}</span>
-        </p>
+        </span>
+        <div class="bawah-kartu">
+            @if ($offer->price !== null)
+                <span><strong>Rp{{ number_format((float) $offer->price, 0, ',', '.') }}</strong> / {{ $offer->unit->label() }}</span>
+            @else
+                <span>Harga belum dicantumkan</span>
+            @endif
+            <span class="buka-bahan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5H19V18"/></svg></span>
+        </div>
     </div>
-</article>
+</a>
+<x-katalog.panel :offer="$offer" />

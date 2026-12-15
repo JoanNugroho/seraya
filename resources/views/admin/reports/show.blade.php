@@ -35,6 +35,9 @@
 
             <section aria-labelledby="judul-penawaran" class="rounded-3xl border border-garis bg-white p-6 sm:p-8">
                 <h2 id="judul-penawaran" class="mb-4 text-xl">Penawaran yang dilaporkan</h2>
+                @if ($report->offer->images->isNotEmpty())
+                    <x-katalog.foto :offer="$report->offer" />
+                @endif
                 <dl class="divide-y divide-garis">
                     <div class="grid gap-x-6 gap-y-0.5 py-2.5 sm:grid-cols-[8rem_minmax(0,1fr)]">
                         <dt class="text-base font-semibold text-abu">Penawaran</dt>

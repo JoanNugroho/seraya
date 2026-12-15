@@ -1,75 +1,132 @@
-{{--
-    Field form kebutuhan; dipakai halaman tambah dan ubah.
-    Setiap atribut spesifikasi bisa ditandai "Wajib" (penawaran yang tidak memenuhi langsung dikeluarkan)
-    atau dibiarkan sebagai preferensi (hanya memengaruhi skor). Atribut yang dikosongkan tidak dipakai.
---}}
 @php
-    $satuanAwal = old('unit', $need->unit?->value);
-    $labelSatuan = $satuanAwal ? ($units[$satuanAwal] ?? 'satuan') : 'satuan';
-    $desimal = fn ($v) => $v === null || $v === '' ? null : (float) $v;
+    $edit = $need->exists;
+    $batal = $edit ? route('buyer.needs.show', $need) : route('buyer.needs.index');
+    $unit = old('unit', $edit ? $need->unit->value : request()->query('unit'));
+    $unit = is_string($unit) && isset($units[$unit]) ? $unit : '';
+    $jenis = old('category_id', $edit ? $criteria->categoryId : request()->integer('category_id'));
+    $jenis = is_numeric($jenis) && isset($categories[$jenis]) ? (int) $jenis : null;
+    $tahap = ['Bahan', 'Spesifikasi', 'Periksa'];
 @endphp
-
-<x-form.bagian nomor="1" judul="Apa yang kamu butuhkan?">
-    <x-form.field name="title" label="Nama kebutuhan" :value="$need->title" required placeholder="mis. Bahan tas jeans" />
-    <div class="grid gap-x-5 sm:grid-cols-2">
-        <x-form.select name="unit" label="Satuan" :options="$units" :value="$need->unit?->value" required data-satuan-sumber
-            hint="Selalu wajib sama: kebutuhan dalam kg hanya dicocokkan dengan penawaran dalam kg." />
-        <x-form.field name="required_quantity" label="Jumlah dibutuhkan" type="number" step="0.01" min="0" inputmode="decimal"
-            :value="$desimal($need->required_quantity)" required :akhiran="$labelSatuan" data-pola="{satuan}" />
-    </div>
-</x-form.bagian>
-
-<x-form.bagian nomor="2" judul="Spesifikasi">
-    <div class="mb-5 grid gap-2 rounded-2xl bg-biru-tipis p-4 text-base sm:grid-cols-3 sm:gap-4">
-        <p><span class="font-semibold text-teal">Wajib aktif:</span> penawaran yang tidak sesuai tidak ikut dihitung.</p>
-        <p><span class="font-semibold text-teal">Wajib mati:</span> boleh mendekati. Hanya memengaruhi urutan rekomendasi.</p>
-        <p><span class="font-semibold text-teal">Dikosongkan:</span> atribut itu tidak dipakai sama sekali.</p>
-    </div>
-
-    @foreach ([
-        'category' => 'Jenis (kategori)',
-        'thickness' => 'Ketebalan',
-        'dimension' => 'Ukuran minimal',
-        'condition' => 'Kondisi minimal',
-        'color' => 'Warna',
-        'pattern' => 'Pola/motif',
-    ] as $atribut => $judulAtribut)
-        <div data-atribut class="mb-4 rounded-2xl border border-garis p-4 sm:p-5">
-            @switch($atribut)
-                @case('category')
-                    <x-form.select name="category_id" label="Jenis (kategori)" :options="$categories" :value="$criteria->categoryId" placeholder="Bebas" />
-                    @break
-                @case('thickness')
-                    <x-form.select name="thickness" label="Ketebalan" :options="$thicknesses" :value="$criteria->thickness?->value" placeholder="Bebas" />
-                    @break
-                @case('dimension')
-                    <div class="grid gap-x-5 sm:grid-cols-2">
-                        <x-form.field name="length" label="Panjang minimal" type="number" step="0.01" min="0" inputmode="decimal" akhiran="cm" :value="$criteria->length" />
-                        <x-form.field name="width" label="Lebar minimal" type="number" step="0.01" min="0" inputmode="decimal" akhiran="cm" :value="$criteria->width" />
+<div class="pola" data-pola-form>
+    <header>
+        <div>
+            <a href="{{ $batal }}"><x-ikon nama="panah" class="rotate-180" /> Kebutuhan saya</a>
+            <h1>@yield('title')<x-benang /></h1>
+        </div>
+        <nav aria-label="Langkah kebutuhan" data-tahapan hidden>
+            @foreach ($tahap as $i => $nama)
+                <button type="button" data-tujuan="{{ $i }}" aria-controls="langkah-{{ $i }}"><b>{{ $i + 1 }}</b>{{ $nama }}</button>
+            @endforeach
+        </nav>
+    </header>
+    <form class="buku-pola" action="{{ $edit ? route('buyer.needs.update', $need) : route('buyer.needs.store') }}" method="POST" novalidate>
+        @csrf
+        @if ($edit) @method('PUT') @endif
+        <div class="halaman-pola">
+            <section id="langkah-0" data-langkah aria-labelledby="judul-bahan">
+                <h2 id="judul-bahan" tabindex="-1">Apa yang kamu butuhkan?</h2>
+                <x-form.field name="title" label="Nama kebutuhan" :value="$need->title" maxlength="150" required placeholder="Mis. Bahan tas selempang" />
+                <div class="ukur-kain">
+                    <x-form.field name="required_quantity" label="Jumlah" type="number" step="0.01" min="0.01" max="99999999" inputmode="decimal"
+                        :value="$edit ? (float) $need->required_quantity : null" placeholder="0" required />
+                    <fieldset>
+                        <legend>Satuan <span>(wajib)</span></legend>
+                        <div class="unit-kain">
+                            @foreach ($units as $key => $label)
+                                <label>
+                                    <input type="radio" name="unit" value="{{ $key }}" required @checked($unit === $key)
+                                        @error('unit') aria-invalid="true" aria-describedby="unit-error" @enderror>
+                                    <span>{{ $label }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                        @error('unit') <p class="galat-pola" id="unit-error">{{ $message }}</p> @enderror
+                    </fieldset>
+                </div>
+                <fieldset data-atribut class="pilih-jenis">
+                    <legend>Jenis kain</legend>
+                    <div class="contoh-jenis">
+                        <label>
+                            <input type="radio" name="category_id" value="" @checked(!$jenis)
+                                @error('category_id') aria-invalid="true" aria-describedby="jenis-error" @enderror>
+                            <span><x-ikon nama="grid" />Bebas</span>
+                        </label>
+                        @foreach ($categories as $id => $nama)
+                            <label>
+                                <input type="radio" name="category_id" value="{{ $id }}" @checked($jenis === $id)>
+                                <span><x-contoh-kain :kategori="$nama" :indeks="$id" />{{ $nama }}</span>
+                            </label>
+                        @endforeach
                     </div>
-                    @break
-                @case('condition')
-                    <x-form.select name="condition" label="Kondisi minimal" :options="$conditions" :value="$criteria->minCondition?->value" placeholder="Bebas"
-                        hint="Kondisi yang lebih baik ikut terhitung." />
-                    @break
-                @case('color')
-                    <x-form.field name="color" label="Warna" :value="$criteria->color" placeholder="mis. biru" />
-                    @break
-                @case('pattern')
-                    <x-form.field name="pattern" label="Pola/motif" :value="$criteria->pattern" placeholder="mis. polos" />
-                    @break
-            @endswitch
+                    @error('category_id') <p id="jenis-error" class="galat-pola">{{ $message }}</p> @enderror
+                    <x-form.sakelar name="category_required" label="Hanya jenis ini" :checked="$criteria->categoryRequired" konteks="Jenis kain" />
+                </fieldset>
+            </section>
 
-            <div class="-mt-1 border-t border-garis pt-2">
-                <x-form.sakelar :name="$atribut.'_required'" :label="'Wajib'.($atribut === 'dimension' ? ' (panjang dan lebar)' : '')"
-                    :checked="$criteria->{$atribut.'Required'}" :konteks="$judulAtribut" />
-                <p data-catatan-kosong class="text-base text-abu">Isi nilainya dulu kalau ingin dijadikan wajib.</p>
+            <section id="langkah-1" data-langkah aria-labelledby="judul-sifat">
+                <h2 id="judul-sifat" tabindex="-1">Spesifikasi kain</h2>
+                <p>Aktifkan <b>Wajib</b> untuk syarat yang harus dipenuhi. Isian lain menjadi preferensi.</p>
+                <div class="syarat-kain">
+                    @foreach (['thickness' => 'Ketebalan', 'condition' => 'Kondisi minimal', 'color' => 'Warna', 'pattern' => 'Motif', 'dimension' => 'Ukuran minimal'] as $key => $label)
+                        <div data-atribut>
+                            @switch($key)
+                                @case('thickness')
+                                    <x-form.select name="thickness" :label="$label" :options="$thicknesses" :value="$criteria->thickness?->value" placeholder="Bebas" />
+                                    @break
+                                @case('condition')
+                                    <x-form.select name="condition" :label="$label" :options="$conditions" :value="$criteria->minCondition?->value" placeholder="Bebas" />
+                                    @break
+                                @case('dimension')
+                                    <div class="ukuran">
+                                        <x-form.field name="length" label="Panjang min." type="number" step="any" min="0.01" max="100000" inputmode="decimal" akhiran="cm" :value="$criteria->length" />
+                                        <x-form.field name="width" label="Lebar min." type="number" step="any" min="0.01" max="100000" inputmode="decimal" akhiran="cm" :value="$criteria->width" />
+                                    </div>
+                                    @break
+                                @default
+                                    <x-form.field :name="$key" :label="$label" :value="$criteria->{$key}" maxlength="50" :placeholder="$key === 'color' ? 'Mis. biru' : 'Mis. garis'" />
+                            @endswitch
+                            <x-form.sakelar :name="$key.'_required'" :label="$key === 'dimension' ? 'Ukuran wajib' : 'Wajib'"
+                                :checked="$criteria->{$key.'Required'}" :konteks="$label" />
+                        </div>
+                    @endforeach
+                </div>
+            </section>
+
+            <section id="langkah-2" data-langkah aria-labelledby="judul-paket">
+                <h2 id="judul-paket" tabindex="-1">Periksa kebutuhan</h2>
+                <dl class="cek-pola" data-cek hidden></dl>
+                <fieldset class="paket-pola">
+                    <legend>Kalau digabung dari beberapa penyedia</legend>
+                    <x-form.checkbox name="uniform_color" label="Samakan warna kain" :checked="$criteria->uniformColor" />
+                    <x-form.checkbox name="uniform_pattern" label="Samakan motif kain" :checked="$criteria->uniformPattern" />
+                </fieldset>
+                @if ($edit)
+                    <x-form.select name="status" label="Status kebutuhan" :options="$statuses" :value="$need->status->value" required
+                        hint="Kebutuhan yang ditutup tidak bisa dicocokkan." />
+                @endif
+            </section>
+            <div class="aksi-pola">
+                <a href="{{ $batal }}" data-batal>Batal</a>
+                <button type="button" data-mundur hidden><x-ikon nama="panah" class="rotate-180" /> Kembali</button>
+                <button type="button" data-lanjut hidden>Lanjut <x-ikon nama="panah" /></button>
+                <button type="submit">{{ $edit ? 'Simpan perubahan' : 'Simpan kebutuhan' }} <x-ikon nama="check" /></button>
             </div>
         </div>
-    @endforeach
-</x-form.bagian>
 
-<x-form.bagian nomor="3" judul="Kalau digabung dari beberapa penyedia" deskripsi="Berlaku saat satu paket berisi kain dari lebih dari satu penyedia.">
-    <x-form.checkbox name="uniform_color" label="Semua kain dalam satu paket harus sama warnanya" :checked="$criteria->uniformColor" />
-    <x-form.checkbox name="uniform_pattern" label="Semua kain dalam satu paket harus sama polanya" :checked="$criteria->uniformPattern" />
-</x-form.bagian>
+        <aside class="label-proyek" data-tiket hidden>
+            <div class="alas-perca">
+                <img src="{{ asset('images/dashboard/perca.webp') }}" alt="" data-gambar>
+                <span>Contoh kain</span>
+            </div>
+            <div class="memo-kain">
+                <span>Catatan proyek</span>
+                <h2 data-nama></h2>
+                <dl>
+                    <div><dt>Jenis kain</dt><dd data-jenis></dd></div>
+                    <div><dt>Jumlah</dt><dd data-jumlah></dd></div>
+                    <div><dt>Syarat wajib</dt><dd data-wajib></dd></div>
+                </dl>
+            </div>
+        </aside>
+    </form>
+</div>
