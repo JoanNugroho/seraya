@@ -16,10 +16,10 @@ class LandingController extends Controller
     {
         return view('landing.index', [
             'fitur' => [
-                ['ikon' => 'cari', 'judul' => 'Material Marketplace', 'isi' => 'Cari dan saring penawaran kain berdasarkan jenis, ketebalan, ukuran, kondisi, dan lokasi.'],
-                ['ikon' => 'daftar', 'judul' => 'Kebutuhan material', 'isi' => 'Tulis kebutuhanmu dan tandai mana yang wajib sama, mana yang boleh mirip.'],
-                ['ikon' => 'gabung', 'judul' => 'Collective Fabric Matching', 'isi' => 'Gabungkan stok dari beberapa penyedia yang cocok menjadi satu paket yang memenuhi kebutuhan.', 'inti' => true],
-                ['ikon' => 'kirim', 'judul' => 'Permintaan pengadaan', 'isi' => 'Kirim permintaan ke semua penyedia dalam paket dan pantau siapa yang sudah menerima.'],
+                ['ikon' => 'cari', 'judul' => 'Material Marketplace', 'isi' => 'Cari kain berdasarkan jenis, ukuran, dan lokasi.', 'poin' => ['Saring jenis dan ketebalan', 'Lihat stok terkini', 'Saring berdasarkan lokasi']],
+                ['ikon' => 'daftar', 'judul' => 'Kebutuhan material', 'isi' => 'Tulis kebutuhanmu, tandai yang wajib sama.', 'poin' => ['Syarat wajib dan preferensi', 'Jumlah dan satuan', 'Pantau status kebutuhan']],
+                ['ikon' => 'gabung', 'judul' => 'Collective Fabric Matching', 'isi' => 'Gabungkan stok beberapa penyedia jadi satu paket.', 'poin' => ['Gabungkan beberapa penyedia', 'Bandingkan alternatif paket', 'Alasan rekomendasi jelas'], 'inti' => true],
+                ['ikon' => 'kirim', 'judul' => 'Permintaan pengadaan', 'isi' => 'Kirim permintaan dan pantau jawaban penyedia.', 'poin' => ['Satu permintaan, banyak penyedia', 'Status tiap penyedia', 'Stok dicek ulang']],
             ],
 
             'penyedia' => [
