@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+  <defs>
+    <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 1h5M1 0v5" stroke="#2f5e6b" opacity=".11"/>
+      <path d="M0 3h5M3 0v5" stroke="#fff" opacity=".18"/>
+    </pattern>
+    <pattern id="thread" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(6)">
+      <rect width="6" height="6" fill="#e53935"/>
+      <path d="M0 1h6" stroke="#c62828" stroke-width="2"/>
+      <path d="M0 3h6" stroke="#fff" opacity=".3"/>
+    </pattern>
+    <g id="button">
+      <circle cy="4" r="23" fill="#22312f" opacity=".24"/>
+      <circle r="23" fill="#faf7f2"/>
+      <circle r="18" fill="none" stroke="#86b3bf" stroke-width="2"/>
+      <circle r="4" cx="-6" fill="#2f5e6b"/><circle r="4" cx="6" fill="#2f5e6b"/>
+      <path d="M-6 0H6" stroke="#e53935" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="pin">
+      <path d="M0 0V75" stroke="#2f5e6b" stroke-width="3"/>
+      <circle r="8"/><circle cx="-2" cy="-3" r="2.5" fill="#fff" opacity=".75"/>
+    </g>
+  </defs>
+  <!-- Gulungan benang dan jarum -->
+  <ellipse cx="190" cy="209" rx="78" ry="12" fill="#2f5e6b" opacity=".2"/>
+  <g transform="translate(166 130) rotate(-17)">
+    <rect x="-60" y="48" width="120" height="27" rx="10" fill="#b7754e"/>
+    <rect x="-60" y="48" width="120" height="20" rx="9" fill="#edbc8c"/>
+    <rect x="-48" y="-56" width="96" height="110" rx="9" fill="url(#thread)"/>
+    <path d="M-47-29 47 9M-47-33 47 5M-47 27 47-22M-47 31 47-18" fill="none" stroke="#ff9a8f" stroke-width="2"/>
+    <rect x="27" y="-56" width="17" height="110" rx="6" fill="#a91f1f" opacity=".28"/>
+    <rect x="-60" y="-73" width="120" height="26" rx="10" fill="#b7754e"/>
+    <rect x="-60" y="-75" width="120" height="19" rx="9" fill="#edbc8c"/>
+    <ellipse cy="-73" rx="57" ry="10" fill="#ffdab2"/>
+    <ellipse cy="-73" rx="18" ry="5" fill="#945939"/>
+  </g>
+  <path d="M207 165C333 213 328 102 277 139S310 272 444 191" stroke="#c62828" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M374 266 441 186Q456 171 448 191Z" fill="#2f5e6b"/>
+  <path d="m441 194 5-6" stroke="#faf7f2" stroke-linecap="round" stroke-width="3"/>
+
+  <!-- Bantalan jarum berbentuk tomat -->
+  <g transform="translate(1248 157) rotate(10)">
+    <ellipse cy="55" rx="98" ry="15" fill="#22312f" opacity=".16"/>
+    <use href="#pin" transform="translate(-84 -79) rotate(-32)" fill="#e53935"/>
+    <use href="#pin" transform="translate(-38 -112) rotate(-10)" fill="#2f5e6b"/>
+    <use href="#pin" transform="translate(16 -97) rotate(8)" fill="#e53935"/>
+    <use href="#pin" transform="translate(77 -104) rotate(26)" fill="#86b3bf"/>
+    <use href="#pin" transform="translate(100 -62) rotate(40)" fill="#2f5e6b"/>
+    <path d="M0-44C-105-79-121 48-29 56Q0 66 31 55C125 43 100-77 0-44Z" fill="#c62828"/>
+    <ellipse cy="1" rx="84" ry="52" fill="#e53935"/>
+    <ellipse cy="1" rx="84" ry="52" fill="url(#weave)"/>
+    <path d="M0-42C-67-52-78 37-33 53M0-42C62-55 76 37 33 53M0-42Q-16 7 0 58" fill="none" stroke="#a91f1f" stroke-width="5"/>
+    <path d="M-40-39Q-16-53-1-47Q20-57 38-42L15-39 28-22 2-33-19-18-14-37Z" fill="#2f5e6b"/>
+  </g>
+  <use href="#button" transform="translate(91 233) rotate(30)"/>
+  <use href="#button" transform="translate(1046 240) rotate(-28) scale(.8)"/>
+  <use href="#button" transform="translate(1091 254) rotate(22) scale(.6)"/>
+</svg>

@@ -15,24 +15,8 @@
     width: 100%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     margin-bottom: 1rem;
 }
-
-.jeda-perca {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    background: white;
-    border: 1px solid var(--color-garis);
-    color: var(--color-teal);
-    cursor: pointer;
-}
-
-.jeda-perca:hover { background: var(--color-biru-tipis); }
-.jeda-perca:focus-within { outline: 3px solid var(--color-teal); }
 
 .kartu-akun {
     margin-block: auto;
@@ -44,8 +28,17 @@
     box-shadow: 0 16px 50px -18px rgb(47 94 107 / 18%), 0 3px 8px rgb(47 94 107 / 4%);
 }
 
-.kartu-daftar { width: min(100%, 42rem); }
-.kartu-daftar h1 { margin-bottom: 1.25rem; }
+.kartu-daftar {
+    width: min(100%, 39rem);
+    padding: 1.25rem clamp(1rem, 3vw, 2rem);
+}
+.kartu-daftar h1 { margin-block: .65rem 1rem; }
+.kartu-daftar > p:last-child { margin-top: .875rem; }
+.isian-daftar > div { margin-bottom: .75rem; }
+.isian-daftar label { margin-bottom: .25rem; }
+.kartu-daftar .isian-daftar input[name] { min-height: 3rem; }
+.isian-daftar #phone-hint { display: none; }
+.isian-daftar div:focus-within > #phone-hint { display: block; }
 .kartu-akun h1 { font-size: clamp(1.65rem, 4vw, 2rem); text-wrap: balance; }
 .kartu-akun p a {
     color: var(--color-teal);
@@ -87,15 +80,24 @@
     pointer-events: none;
     z-index: -1;
     inset: auto 0 0;
-    height: min(40vh, 23vw);
-    background: url('/images/jahitan.svg') center bottom / 100% 100% no-repeat;
+    height: 60vh;
+    background: url('/images/jahitan.svg?v=2') center bottom / 100% 100% no-repeat;
+}
+
+/* Lapisan terpisah menjaga proporsi alat jahit saat tinggi gelombang berubah. */
+.alas-kain::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 12%;
+    height: min(22.222vw, 75%);
+    background: url('/images/alat-jahit.svg') center / contain no-repeat;
 }
 
 .perca {
     position: absolute;
     inset-block: 0;
     width: min(32vw, max(12vw, (100vw - 32rem) / 2));
-    --jatuh: 100vh;
+    --jatuh: 68vh;
     --ayun: 1.5vw;
 }
 
@@ -134,22 +136,21 @@
 .perca i:nth-child(1) { left: 26%; top: 17%; --sudut: -24deg; animation-delay: -4s; }
 .perca i:nth-child(2) { left: 65%; top: 35%; --sudut: 32deg; width: clamp(1.6rem, 3.6vw, 4rem); animation-delay: -8s; }
 .perca i:nth-child(3) { left: 9%; top: 48%; --sudut: 22deg; width: clamp(1.6rem, 3.9vw, 4rem); animation-delay: -11s; }
-.perca i:nth-child(4) { left: 51%; top: 60%; --sudut: -31deg; width: clamp(1.5rem, 3vw, 3rem); animation-delay: -14s; }
+.perca i:nth-child(4) { left: 51%; top: 60%; --sudut: -31deg; width: clamp(1.5rem, 3vw, 3rem); animation-delay: -1s; }
 .kanan i:nth-child(1) { left: 42%; animation-delay: -5s; }
-.kanan i:nth-child(2) { left: 12%; animation-delay: -9s; }
-.kanan i:nth-child(3) { left: 61%; animation-delay: -13s; }
-.kanan i:nth-child(4) { left: 26%; animation-delay: -16s; }
+.kanan i:nth-child(2) { left: 12%; animation-delay: -8.5s; }
+.kanan i:nth-child(3) { left: 61%; animation-delay: -11.5s; }
+.kanan i:nth-child(4) { left: 26%; animation-delay: -1.5s; }
 
 @media (prefers-reduced-motion: no-preference) {
     .latar-perca .perca i {
         top: 0;
         animation-name: perca-jatuh;
-        animation-duration: 18s;
+        animation-duration: 15s;
         animation-timing-function: linear;
         animation-iteration-count: infinite;
     }
 
-    .halaman-akun:has(.jeda-perca input:checked) .perca i,
     .halaman-akun:has(input[type="password"]:focus) .perca i {
         animation-play-state: paused;
     }
@@ -163,9 +164,6 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .jeda-perca { display: none; }
-}
 
 @media (min-width: 71rem) {
     .menu-akun {
@@ -174,16 +172,12 @@
         width: calc(100% - 6vw);
     }
     .halaman-akun { padding-block: 1rem; }
-    .kartu-daftar { padding-block: 1.25rem; }
-    .kartu-daftar h1 { margin-block: .75rem 1rem; }
-    .kartu-daftar form > fieldset,
-    .kartu-daftar form > div > div { margin-bottom: 1rem; }
-    .kartu-daftar > p:last-child { margin-top: 1rem; }
 }
 
 @media (max-width: 52rem) {
     .halaman-akun { padding-top: .75rem; padding-bottom: 6.5rem; position: relative; }
-    .alas-kain { position: absolute; height: clamp(6rem, 23vw, 12rem); }
+    .alas-kain { position: absolute; height: 60%; }
+    .alas-kain::after { bottom: 0; }
     .menu-akun { margin-bottom: .75rem; }
     .kartu-akun { position: relative; padding-block: 1.5rem; border-radius: 1.5rem; }
 

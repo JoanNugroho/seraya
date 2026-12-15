@@ -17,15 +17,6 @@
             </svg>
             Kembali ke beranda
         </a>
-        <label class="jeda-perca" title="Jeda atau lanjutkan animasi kain">
-            <input class="peer sr-only" type="checkbox" aria-label="Jeda animasi kain">
-            <svg viewBox="0 0 24 24" class="size-5 peer-checked:hidden" fill="currentColor" aria-hidden="true">
-                <rect x="6" y="4" width="4" height="16" rx="2"/><rect x="14" y="4" width="4" height="16" rx="2"/>
-            </svg>
-            <svg viewBox="0 0 24 24" class="hidden size-5 peer-checked:block" fill="currentColor" aria-hidden="true">
-                <path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/>
-            </svg>
-        </label>
     </header>
 
     <div class="alas-kain" aria-hidden="true"></div>
