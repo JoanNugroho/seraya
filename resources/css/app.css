@@ -344,61 +344,6 @@
         background: var(--color-merah);
     }
 
-    /* ===== Skala besar untuk halaman aplikasi (pengguna lanjut usia) =====
-       Dipasang di <body class="skala-besar"> pada layouts/app. Utilitas text-sm/text-base/... memakai
-       var(--text-*), jadi seluruh halaman aplikasi ikut membesar tanpa mengubah tiap view.
-       Teks isi 20 px, teks terkecil 16 px, abu-abu digelapkan (kontras ~7:1 di atas krem). */
-    .skala-besar {
-        --text-xs: 1rem;      --text-xs--line-height: 1.5;
-        --text-sm: 1.125rem;  --text-sm--line-height: 1.55;
-        --text-base: 1.25rem; --text-base--line-height: 1.6;
-        --text-lg: 1.375rem;  --text-lg--line-height: 1.55;
-        --text-xl: 1.625rem;  --text-xl--line-height: 1.35;
-        --text-2xl: 2rem;     --text-2xl--line-height: 1.25;
-        --text-3xl: 2.375rem; --text-3xl--line-height: 1.2;
-        --text-4xl: 2.875rem; --text-4xl--line-height: 1.1;
-        --color-abu: #3E5054;
-        --tombol-tinggi: 60px;
-        --tombol-kecil: 52px;
-        --tombol-teks: 20px;
-        font-size: 1.25rem;
-        line-height: 1.65;
-    }
-
-    /* Menu utama desktop: pita teal di bawah header, menu aktif berupa pil putih */
-    .nav-utama {
-        color: #fff;
-        transition: background-color 140ms ease-out, color 140ms ease-out;
-    }
-    .nav-utama:hover { background-color: rgb(255 255 255 / .16); }
-    .nav-utama[aria-current="page"] {
-        background-color: #fff;
-        color: var(--color-teal);
-    }
-
-    /* Menu bawah ponsel: mudah dijangkau ibu jari; menu aktif bergaris merah di atas */
-    .nav-bawah {
-        color: var(--color-abu);
-        transition: background-color 140ms ease-out;
-    }
-    .nav-bawah:hover { background-color: var(--color-biru-tipis); }
-    .nav-bawah[aria-current="page"] {
-        background-color: var(--color-biru-tipis);
-        color: var(--color-teal);
-        box-shadow: inset 0 4px 0 var(--color-merah);
-    }
-
-    /* Ubin angka di dashboard: seluruh kotak bisa disentuh */
-    .ubin {
-        transition: border-color 140ms ease-out, background-color 140ms ease-out, transform 140ms ease-out;
-    }
-    a.ubin:hover { border-color: var(--color-teal); background-color: var(--color-biru-tipis); }
-    a.ubin:active { transform: scale(.985); }
-    @media (prefers-reduced-motion: reduce) {
-        .ubin, .nav-utama, .nav-bawah { transition: none; }
-        a.ubin:active { transform: none; }
-    }
-
     /* Dialog konfirmasi bersama (hapus, batal, nonaktifkan) */
     .dialog-konfirmasi {
         margin: auto;

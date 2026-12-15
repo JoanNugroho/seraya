@@ -7,9 +7,8 @@
 @php
     $base = 'inline-flex items-center justify-center gap-2.5 rounded-full font-semibold leading-none no-underline transition-colors';
     $sizes = [
-        // Tinggi dan ukuran huruf mengikuti --tombol-* (dibesarkan oleh .skala-besar di halaman aplikasi).
-        'md' => 'min-h-[var(--tombol-tinggi,52px)] px-6.5 text-[length:var(--tombol-teks,17px)]',
-        'sm' => 'min-h-[var(--tombol-kecil,44px)] px-5 text-base',
+        'md' => 'min-h-[52px] px-6.5 text-[17px]',
+        'sm' => 'min-h-11 px-5 text-base',
     ];
     $variants = [
         'utama' => 'bg-merah-tombol text-white hover:bg-merah-tua',

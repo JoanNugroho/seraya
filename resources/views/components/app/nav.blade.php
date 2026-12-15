@@ -1,48 +1,44 @@
 {{--
-    Menu aplikasi sesuai peran, dengan ikon + tulisan.
-    Dipakai dua kali di layouts/app: pita menu di desktop dan bar menu bawah di ponsel (bawah).
+    Menu aplikasi sesuai peran. Dipakai di header desktop dan panel menu ponsel.
     Menu aktif ditandai aria-current="page" (bukan hanya warna).
 --}}
-@props(['bawah' => false])
+@props(['ponsel' => false])
 
 @php
     use App\Enums\UserRole;
 
     $user = auth()->user();
 
-    // label => [nama route, pola route yang membuat menu ini aktif, ikon]
-    $menu = ['Dashboard' => ['dashboard', ['provider.dashboard', 'buyer.dashboard', 'admin.dashboard'], 'home']];
+    // label => [nama route, pola route yang membuat menu ini aktif]
+    $menu = ['Dashboard' => ['dashboard', ['provider.dashboard', 'buyer.dashboard', 'admin.dashboard']]];
 
     if ($user->isRole(UserRole::Provider)) {
-        $menu['Penawaran saya'] = ['provider.offers.index', ['provider.offers.*'], 'box'];
-        $menu['Permintaan masuk'] = ['provider.requests.index', ['provider.requests.*'], 'inbox'];
+        $menu['Penawaran saya'] = ['provider.offers.index', ['provider.offers.*']];
+        $menu['Permintaan masuk'] = ['provider.requests.index', ['provider.requests.*']];
     } elseif ($user->isRole(UserRole::Buyer)) {
-        $menu['Kebutuhan saya'] = ['buyer.needs.index', ['buyer.needs.*', 'buyer.matching.*'], 'clipboard'];
-        $menu['Permintaan saya'] = ['buyer.procurement.index', ['buyer.procurement.*'], 'inbox'];
+        $menu['Kebutuhan saya'] = ['buyer.needs.index', ['buyer.needs.*', 'buyer.matching.*']];
+        $menu['Permintaan saya'] = ['buyer.procurement.index', ['buyer.procurement.*']];
     }
 
-    $menu['Katalog'] = ['marketplace.index', ['marketplace.*'], 'grid'];
+    $menu['Katalog'] = ['marketplace.index', ['marketplace.*']];
 
     if ($user->isAdmin()) {
-        $menu['Kategori'] = ['admin.categories.index', ['admin.categories.*'], 'tag'];
-        $menu['Pengguna'] = ['admin.users.index', ['admin.users.*'], 'users'];
-        $menu['Laporan'] = ['admin.reports.index', ['admin.reports.*'], 'flag'];
+        $menu['Kategori'] = ['admin.categories.index', ['admin.categories.*']];
+        $menu['Pengguna'] = ['admin.users.index', ['admin.users.*']];
+        $menu['Laporan'] = ['admin.reports.index', ['admin.reports.*']];
     }
 @endphp
 
-<ul {{ $attributes->class([$bawah ? 'flex' : 'flex flex-wrap items-center gap-1.5']) }}>
-    @foreach ($menu as $label => [$route, $pola, $ikon])
+<ul {{ $attributes->class([$ponsel ? 'grid gap-1' : 'flex items-center gap-1']) }}>
+    @foreach ($menu as $label => [$route, $pola])
         @php($aktif = request()->routeIs(...$pola))
-        <li @class(['min-w-0 flex-1' => $bawah])>
+        <li>
             <a href="{{ route($route) }}"{!! $aktif ? ' aria-current="page"' : '' !!}
                @class([
-                   'flex items-center font-bold no-underline',
-                   'nav-bawah min-h-[68px] flex-col justify-center gap-1 px-0.5 text-[15px] leading-tight' => $bawah,
-                   'nav-utama min-h-14 gap-2.5 rounded-2xl px-5 text-base' => ! $bawah,
-               ])>
-                <x-ikon :nama="$ikon" :ukuran="$bawah ? 'size-7' : 'size-6'" />
-                <span @class(['text-center' => $bawah])>{{ $label }}</span>
-            </a>
+                   'nav-app flex min-h-12 items-center rounded-full px-4 font-bold tracking-[-0.01em] no-underline',
+                   'text-[17px]' => ! $ponsel,
+                   'text-lg' => $ponsel,
+               ])>{{ $label }}</a>
         </li>
     @endforeach
 </ul>
