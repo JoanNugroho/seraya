@@ -1,4 +1,4 @@
-﻿{{--
+{{--
     Cara kerjanya: seutas benang merah terjahit dari langkah ke langkah mengikuti scroll (resources/js/benang-langkah.js).
     Tanpa JS atau dengan prefers-reduced-motion, keempat langkah langsung tampil lengkap dengan garis jahitan biasa.
 --}}

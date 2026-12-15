@@ -1,7 +1,7 @@
 <section id="fitur" class="relative z-[2] py-20 sm:py-28">
     <div class="mx-auto w-[min(1160px,100%-48px)]">
         <div class="flex flex-wrap items-end justify-between gap-8">
-            <h2 class="max-w-[18ch] text-[clamp(32px,4vw,46px)]">Dari mencari kain sampai memesan, di satu tempat.</h2>
+            <h2 class="max-w-[18ch] text-[clamp(32px,4vw,46px)]">Dari mencari kain sampai memesan, <span class="block whitespace-nowrap">di <span class="text-merah-tombol">satu tempat.</span></span></h2>
             <p class="max-w-[58ch] text-abu">Bukan sekadar katalog. SERAYA membandingkan spesifikasi dan stok untukmu, lalu menjelaskan kenapa sebuah paket direkomendasikan.</p>
         </div>
 

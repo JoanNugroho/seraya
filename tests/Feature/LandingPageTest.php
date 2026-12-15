@@ -11,7 +11,7 @@ class LandingPageTest extends TestCase
         $response = $this->get(route('landing'));
 
         $response->assertOk()
-            ->assertSee('Setiap serat punya daya.')
+            ->assertSee('Satu serat mudah putus, banyak serat jadi kuat.')
             ->assertSee('Collective Fabric Matching')
             ->assertSee('Cari material');
     }

@@ -3,6 +3,7 @@
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { mulaiBenangLangkah } from './benang-langkah.js';
+import { mulaiStikerMencar } from './stiker-mencar.js';
 
 const wadahKain = document.querySelector('[data-kain]');
 const gerakDikurangi = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -78,3 +79,6 @@ if (header) {
 
 // Cara kerjanya: benang terjahit dari langkah ke langkah mengikuti scroll
 mulaiBenangLangkah();
+
+// Hero: stiker di sudut judul memencar ke kiri-kanan saat di-scroll
+mulaiStikerMencar();

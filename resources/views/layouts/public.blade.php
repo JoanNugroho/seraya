@@ -29,7 +29,7 @@
                     <ul class="nav-glide flex gap-1.5">
                         @foreach (['#fitur' => 'Fitur', '#cara-kerja' => 'Cara kerja', '#penyedia' => 'Untuk penyedia', '#dampak' => 'Dampak'] as $href => $label)
                             <li>
-                                <a href="{{ $href }}" class="block rounded-full px-4 py-2.5 text-[19px] xl:text-[22px] leading-normal font-bold tracking-[-0.01em] text-tinta no-underline hover:bg-biru-tipis">{{ $label }}</a>
+                                <a href="{{ $href }}" class="block rounded-full px-4 py-2.5 text-[19px] xl:text-[22px] leading-normal font-bold tracking-[-0.01em] text-tinta no-underline hover:bg-merah-tombol hover:text-white focus-visible:bg-merah-tombol focus-visible:text-white">{{ $label }}</a>
                             </li>
                         @endforeach
                     </ul>
