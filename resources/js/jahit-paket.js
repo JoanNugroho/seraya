@@ -1,15 +1,16 @@
 /**
- * Contoh kasus: benang merah "mengumpulkan stok".
- * Saat kartu masuk layar (sekali jalan), benang dijahit turun melewati lingkaran A → B → C,
- * membelok di sisi luar lingkaran D (jenisnya tidak sesuai), lalu masuk ke kotak Total paket.
- * Setiap kali benang sampai di satu penyedia, barisnya menyala dan total paket bertambah.
+ * Contoh kasus: benang merah "mengumpulkan stok", terjahit mengikuti scroll.
+ *
+ * Benang turun melewati kancing A → B → C, membelok di sisi luar kancing D (jenisnya tidak sesuai),
+ * lalu masuk ke kotak Total paket. Panjang benang mengikuti posisi scroll (seperti benang di
+ * "Cara kerjanya"): scroll turun menjahit, scroll naik membuka jahitan lagi. Setiap kali benang
+ * sampai di satu penyedia, kancingnya terjahit (lubang merah) dan total paket bertambah.
  *
  * Tanpa JS atau dengan prefers-reduced-motion, kartu langsung tampil dalam kondisi akhir.
  */
 
-const DURASI = 2800; // ms, seluruh jahitan
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const halus = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2); // ease-in-out
+const PENA = 0.75; // "jarum" berada di 75% tinggi layar, jadi jahitan selesai saat kartu masih di tengah layar
 
 function pasang(wadah) {
     const svg = wadah.querySelector('[data-jahit-svg]');
@@ -23,9 +24,11 @@ function pasang(wadah) {
     const ukur = document.createElementNS('http://www.w3.org/2000/svg', 'path');
 
     let total = 0;
-    let titik = []; // [{ baris, panjang, kg, ditolak }] posisi tiap penyedia di sepanjang benang
-    let progres = 0; // 0..1
-    let selesai = false;
+    let titik = []; // [{ li, panjang, kg, ditolak }] posisi tiap penyedia di sepanjang benang
+    let jangkar = []; // [{ y, panjang }] untuk memetakan posisi scroll ke panjang benang
+    let tampil = 0; // panjang benang yang sedang tergambar (diperhalus)
+    let target = 0;
+    let rafId = 0;
 
     function bangun() {
         const kotak = wadah.getBoundingClientRect();
@@ -36,11 +39,12 @@ function pasang(wadah) {
         });
         const k = akhir.getBoundingClientRect();
         const x0 = pusat[0].x;
+        const awalY = pusat[0].y - pusat[0].r - 14;
         const ujung = { x: x0, y: k.top - kotak.top + 10 };
 
-        // Jalur: lurus menembus lingkaran yang diambil, melengkung di sisi luar lingkaran yang ditolak
-        let d = `M${x0.toFixed(1)} ${(pusat[0].y - pusat[0].r - 14).toFixed(1)}`;
-        const potong = []; // panjang path sampai tiap penyedia
+        // Jalur: lurus menembus kancing yang diambil, melengkung di sisi luar kancing yang ditolak
+        let d = `M${x0.toFixed(1)} ${awalY.toFixed(1)}`;
+        const potong = []; // path sampai tiap penyedia
         baris.forEach((li, i) => {
             const p = pusat[i];
             if (li.dataset.kg === '0') {
@@ -65,65 +69,83 @@ function pasang(wadah) {
             return { li, panjang: ukur.getTotalLength(), kg: Number(li.dataset.kg), ditolak: li.dataset.kg === '0' };
         });
         ukur.remove();
+
+        jangkar = [
+            { y: awalY, panjang: 0 },
+            ...titik.map((t, i) => ({ y: pusat[i].y, panjang: t.panjang })),
+            { y: ujung.y, panjang: total },
+        ];
+
         isi.style.strokeDasharray = `${total} ${total}`;
-        gambar();
+        tampil = Math.min(tampil, total);
         return true;
     }
 
-    function gambar() {
-        const panjang = progres * total;
-        isi.style.strokeDashoffset = `${total - panjang}`;
+    /** Panjang benang yang seharusnya tergambar untuk posisi scroll sekarang. */
+    function hitungTarget() {
+        const pena = window.innerHeight * PENA - wadah.getBoundingClientRect().top;
+        if (pena <= jangkar[0].y) return 0;
+        for (let i = 1; i < jangkar.length; i++) {
+            const a = jangkar[i - 1];
+            const b = jangkar[i];
+            if (pena < b.y) return a.panjang + ((pena - a.y) / (b.y - a.y)) * (b.panjang - a.panjang);
+        }
+        return total;
+    }
 
-        const p = isi.getPointAtLength(clamp(panjang, 0, total));
-        const q = isi.getPointAtLength(clamp(panjang - 3, 0, total));
+    function gambar() {
+        isi.style.strokeDashoffset = `${total - tampil}`;
+
+        const p = isi.getPointAtLength(clamp(tampil, 0, total));
+        const q = isi.getPointAtLength(clamp(tampil - 3, 0, total));
         const sudut = (Math.atan2(p.y - q.y, p.x - q.x) * 180) / Math.PI;
         jarum.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${sudut.toFixed(1)})`);
-        jarum.toggleAttribute('data-sembunyi', progres <= 0 || progres >= 1);
+        jarum.toggleAttribute('data-sembunyi', tampil < 2 || tampil > total - 2);
 
         let kg = 0;
         let jumlah = 0;
         titik.forEach((t) => {
-            const lewat = panjang >= t.panjang - 1;
-            if (lewat && !t.li.hasAttribute('data-terjahit')) t.li.setAttribute('data-terjahit', '');
+            const lewat = tampil >= t.panjang - 1;
+            t.li.toggleAttribute('data-terjahit', lewat);
             if (lewat && !t.ditolak) {
                 kg += t.kg;
                 jumlah += 1;
             }
         });
-        angka.textContent = progres >= 1 ? teksAkhir : `${kg} kg dari ${jumlah} penyedia`;
-        if (progres >= 1 && !akhir.hasAttribute('data-terjahit')) akhir.setAttribute('data-terjahit', '');
+        const penuh = tampil >= total - 1;
+        angka.textContent = penuh ? teksAkhir : `${kg} kg dari ${jumlah} penyedia`;
+        akhir.toggleAttribute('data-terjahit', penuh);
     }
 
-    function jalan() {
-        const mulai = performance.now();
-        const langkah = (sekarang) => {
-            progres = halus(clamp((sekarang - mulai) / DURASI, 0, 1));
-            gambar();
-            if (progres < 1) requestAnimationFrame(langkah);
-            else selesai = true;
-        };
-        requestAnimationFrame(langkah);
+    function putar() {
+        rafId = 0;
+        const selisih = target - tampil;
+        tampil = Math.abs(selisih) < 0.5 ? target : tampil + selisih * 0.16;
+        gambar();
+        if (tampil !== target) rafId = requestAnimationFrame(putar);
+    }
+
+    function perbarui() {
+        if (!total && !bangun()) return;
+        target = hitungTarget();
+        if (!rafId) rafId = requestAnimationFrame(putar);
+    }
+
+    function bangunUlang() {
+        if (!bangun()) return;
+        target = tampil = hitungTarget();
+        gambar();
     }
 
     wadah.classList.add('jahit-siap');
-    bangun();
+    bangunUlang();
 
-    new ResizeObserver(() => bangun()).observe(wadah);
-    document.fonts?.ready.then(() => bangun());
-
-    const pengamat = new IntersectionObserver(
-        (masuk) => {
-            if (!masuk.some((e) => e.isIntersecting) || selesai) return;
-            pengamat.disconnect();
-            jalan();
-        },
-        { threshold: 0.5 },
-    );
-    pengamat.observe(wadah);
+    window.addEventListener('scroll', perbarui, { passive: true });
+    new ResizeObserver(bangunUlang).observe(wadah);
+    document.fonts?.ready.then(bangunUlang);
 }
 
 export function mulaiJahitPaket() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!('IntersectionObserver' in window)) return;
     document.querySelectorAll('[data-jahit-paket]').forEach(pasang);
 }

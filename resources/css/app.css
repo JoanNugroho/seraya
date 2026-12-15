@@ -656,12 +656,64 @@
 /* ===== Contoh kasus: benang mengumpulkan stok (lihat resources/js/jahit-paket.js) ===== */
 .jahit-paket-jalur { stroke: var(--color-merah); stroke-width: 2; stroke-dasharray: 5 7; stroke-linecap: round; opacity: .3; }
 .jahit-paket-isi { stroke: var(--color-merah); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-/* Lingkaran di atas benang: benang tampak masuk dan keluar dari balik lingkaran, hurufnya tetap bersih */
-.jahit-paket-simpul { position: relative; z-index: 20; }
+/* Kancing penyedia, sama dengan nomor langkah di "Cara kerjanya": empat lubang jahit di sekeliling huruf.
+   Di atas benang, jadi benang tampak masuk dan keluar dari balik kancing.
+   Kondisi akhir (juga tanpa JS): kancing yang diambil putih berpinggiran teal dengan lubang merah, kancing yang ditolak abu pucat. */
+.jahit-paket-simpul {
+    position: relative;
+    z-index: 20;
+    --lubang: var(--color-merah);
+    --tw-ring-color: var(--color-teal);
+    background-color: #fff;
+    color: var(--color-teal);
+    font-size: 15px;
+    line-height: 1;
+    background-image:
+        radial-gradient(circle at 28% 28%, var(--lubang) 0 2.2px, transparent 2.7px),
+        radial-gradient(circle at 72% 28%, var(--lubang) 0 2.2px, transparent 2.7px),
+        radial-gradient(circle at 28% 72%, var(--lubang) 0 2.2px, transparent 2.7px),
+        radial-gradient(circle at 72% 72%, var(--lubang) 0 2.2px, transparent 2.7px);
+    transition: background-color .35s ease, color .35s ease, transform .45s cubic-bezier(.3, 1.5, .5, 1);
+}
+[data-jahit-penyedia][data-kg="0"] .jahit-paket-simpul {
+    --lubang: color-mix(in srgb, var(--color-abu) 40%, #fff);
+    --tw-ring-color: color-mix(in srgb, var(--color-abu) 55%, #fff);
+    background-color: #fff;
+    color: var(--color-abu);
+}
+/* Belum dilewati benang: lubang biru pucat dan kancing sedikit mengecil */
+.jahit-siap [data-jahit-penyedia]:not([data-terjahit]) .jahit-paket-simpul { transform: scale(.88); }
+.jahit-siap [data-jahit-penyedia]:not([data-terjahit]):not([data-kg="0"]) .jahit-paket-simpul { --lubang: var(--color-teal-logo); }
 /* Sebelum benang sampai: baris pudar, alasan penolakan belum tampil */
-.jahit-siap [data-jahit-penyedia] { transition: opacity 400ms ease-out; }
-.jahit-siap [data-jahit-penyedia]:not([data-terjahit]) { opacity: .45; }
-.jahit-siap [data-jahit-penyedia][data-kg="0"][data-terjahit] { opacity: .7; }
+/* Kotak penyedia yang diambil berubah teal saat jarum sampai, teksnya putih supaya tetap terbaca.
+   Warnanya menyebar melingkar dari kancing seperti riak air: lingkaran teal (radial-gradient)
+   yang jari-jarinya (--sebar) membesar. Kondisi akhir (juga tanpa JS) teal; sebelum dijahit krem.
+   Browser tanpa @property tetap berganti warna, hanya tanpa efek menyebar. */
+@property --sebar {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 115%;
+}
+[data-jahit-penyedia]:not([data-kg="0"]) {
+    --sebar: 115%;
+    background: radial-gradient(circle farthest-corner at 40px 50%,
+        var(--color-teal) var(--sebar),
+        color-mix(in srgb, var(--color-teal) 40%, var(--color-krem)) calc(var(--sebar) + 4%),
+        var(--color-krem) calc(var(--sebar) + 12%));
+    color: #fff;
+    transition: --sebar 1100ms cubic-bezier(.45, .05, .25, 1), color 400ms ease-in-out 280ms;
+}
+[data-jahit-penyedia]:not([data-kg="0"]) .text-teal,
+[data-jahit-penyedia]:not([data-kg="0"]) .text-abu { color: inherit; transition: color 400ms ease-in-out 280ms; }
+[data-jahit-penyedia]:not([data-kg="0"]) .text-abu { opacity: .82; }
+.jahit-siap [data-jahit-penyedia]:not([data-kg="0"]):not([data-terjahit]) { --sebar: -14%; color: var(--color-tinta); }
+.jahit-siap [data-jahit-penyedia]:not([data-kg="0"]):not([data-terjahit]) .text-teal { color: var(--color-teal); }
+.jahit-siap [data-jahit-penyedia]:not([data-kg="0"]):not([data-terjahit]) .text-abu { color: var(--color-abu); opacity: 1; }
+/* Yang dipudarkan hanya teks baris, bukan barisnya: opacity di baris membuat stacking context baru,
+   sehingga benang (SVG) tergambar di atas kancing dan kancingnya ikut pucat. */
+.jahit-siap [data-jahit-penyedia] > :not([data-jahit-simpul]) { transition: opacity 700ms ease-in-out; }
+.jahit-siap [data-jahit-penyedia]:not([data-terjahit]) > :not([data-jahit-simpul]) { opacity: .45; }
+.jahit-siap [data-jahit-penyedia][data-kg="0"][data-terjahit] > :not([data-jahit-simpul]) { opacity: .7; }
 .jahit-siap [data-jahit-alasan] { transition: opacity 400ms ease-out; }
 .jahit-siap [data-jahit-penyedia]:not([data-terjahit]) [data-jahit-alasan] { opacity: 0; }
 /* Lingkaran yang dijahit sedikit meletup, kotak total berdenyut saat benang masuk */
@@ -669,3 +721,49 @@
 .jahit-siap [data-jahit-akhir][data-terjahit] { animation: total-denyut 500ms ease-out; }
 @keyframes simpul-letup { 50% { transform: scale(1.08); } }
 @keyframes total-denyut { 40% { transform: scale(1.025); } }
+
+/* ===== Tombol kain perca di hero (variasi dari tombol Beranda di halaman masuk) =====
+   Kainnya SVG berbentuk abstrak di belakang teks (lihat components/button.blade.php),
+   tepinya dijahit: garis putus-putus yang mengikuti bentuk kain. Garis fokus ada di tombolnya sendiri.
+   - perca-merah: kain kepar merah, jahitan krem
+   - perca-lurik: kain lurik biru muda bergaris, jahitan teal */
+.tombol-perca {
+    position: relative;
+    isolation: isolate;
+    border-radius: 10px;
+    padding-inline: 34px;
+    transition: transform .3s cubic-bezier(.3, 1.4, .5, 1), color .2s ease;
+}
+.kain-perca {
+    position: absolute;
+    inset: -5px -8px;
+    z-index: -1;
+    width: calc(100% + 16px);
+    height: calc(100% + 10px);
+    overflow: visible;
+    pointer-events: none;
+}
+.kain-perca .kain { transition: fill .2s ease; }
+.kain-perca .jahitan {
+    fill: none;
+    stroke-width: 1.6;
+    stroke-dasharray: 6 4.5;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+.tombol-perca:focus-visible { outline: 3px solid var(--color-teal); outline-offset: 8px; }
+
+.perca-merah { color: #fff; }
+.perca-merah .kain { fill: var(--color-merah-tombol); }
+.perca-merah:hover .kain { fill: var(--color-merah-tua); }
+.perca-merah .jahitan { stroke: rgb(250 247 242 / .8); }
+
+.perca-lurik { color: var(--color-teal); font-weight: 700; }
+.perca-lurik .kain { fill: color-mix(in srgb, var(--color-biru) 75%, #fff); }
+.perca-lurik:hover .kain { fill: var(--color-biru-tipis); }
+.perca-lurik .jahitan { stroke: var(--color-teal); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .perca-merah:hover { transform: translateY(-2px) rotate(-1.5deg); }
+    .perca-lurik:hover { transform: translateY(-2px) rotate(1.5deg); }
+}

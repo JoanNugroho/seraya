@@ -27,7 +27,8 @@
                             'bg-krem' => ! $ditolak,
                             'outline-[1.5px] -outline-offset-[1.5px] outline-dashed outline-[#C9D6D8]' => $ditolak,
                         ])>
-                            <span data-jahit-simpul @class(['jahit-paket-simpul grid size-11 place-items-center rounded-full font-bold text-white', 'bg-teal' => ! $ditolak, 'bg-abu' => $ditolak])>{{ $p['kode'] }}</span>
+                            {{-- Kancing sederhana seperti nomor di "Cara kerjanya": empat lubang jahit, terisi merah saat dijahit benang --}}
+                            <span data-jahit-simpul class="jahit-paket-simpul grid size-11 place-items-center rounded-full font-bold ring-2 ring-inset">{{ $p['kode'] }}</span>
                             <div>
                                 <div class="font-semibold">{{ $p['material'] }}</div>
                                 <div class="text-[15px] text-abu">Stok {{ $p['stok'] }} kg</div>

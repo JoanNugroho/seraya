@@ -49,9 +49,9 @@
             Satu serat mudah putus, banyak serat jadi kuat. SERAYA menyatukan stok kain dari banyak penyedia untuk usahamu.
         </p>
 
-        <div class="muncul-naik mt-8 flex flex-wrap justify-center gap-3 [animation-delay:.9s]">
+        <div class="muncul-naik mt-8 flex flex-wrap justify-center gap-x-6 gap-y-4 [animation-delay:.9s]">
             {{-- Katalog butuh login: tamu diarahkan ke Masuk, lalu kembali ke katalog. --}}
-            <x-button :href="route('marketplace.index')">Cari material</x-button>
+            <x-button :href="route('marketplace.index')" variant="perca-merah">Cari material</x-button>
             @php
                 $tawarkan = match (true) {
                     auth()->guest() => route('register', ['peran' => 'provider']),
@@ -59,7 +59,7 @@
                     default => route('dashboard'),
                 };
             @endphp
-            <x-button :href="$tawarkan" variant="kedua">Tawarkan material</x-button>
+            <x-button :href="$tawarkan" variant="perca-lurik">Tawarkan material</x-button>
         </div>
 
         {{-- Potongan contoh kain (tanpa bingkai) yang dikipas di atas gulungan --}}
