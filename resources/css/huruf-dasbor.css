@@ -149,6 +149,28 @@
     .dasbor .db .cari-proyek h1 { font-size:1.4rem }
 }
 
+/* Judul halaman setelah masuk. Pertahankan ukuran bawaan di halaman detail. */
+body:not(.dasbor) main h1.judul-perca {
+    line-height:1.19; overflow-wrap:anywhere; text-wrap:balance;
+}
+body[data-peran=admin]:not(.dasbor) main .judul-perca {
+    font-family:'Bricolage Grotesque', var(--font-sans);
+    font-weight:720; color:#245461; letter-spacing:-.032em;
+}
+body[data-peran=provider]:not(.dasbor) main .judul-perca {
+    font-family:'Lobster', Georgia, serif;
+    font-weight:400; color:#104e43; letter-spacing:normal;
+}
+body[data-peran=buyer]:not(.dasbor) main .judul-perca {
+    font-family:'Fraunces', Georgia, serif;
+    font-weight:580; color:#613925; letter-spacing:-.025em;
+}
+body:not(.db-page) main .judul-perca { font-size:clamp(1.9rem,4vw,2.625rem) }
+.judul-perca .teks-perca { min-width:0 }
+.judul-perca .benang-judul { flex:none; width:1.92em; margin-left:.32em }
+.judul-perca .nomor-perca { font-size:.8em; letter-spacing:normal; white-space:nowrap }
+.kepala-katalog > div:first-child, .pola > header > div:first-child { min-width:0; max-width:100% }
+
 /* Potongan tekstil di dalam inisial dan di atas batang i. */
 .judul-perca {
     --kain:#1a5465;
@@ -158,14 +180,14 @@
     --pusat-i:50%;
     --atas-i:.14em;
 }
-.nama-toko .judul-perca {
+[data-peran=provider] .judul-perca {
     --kain:#0b5343;
     --serat:#7eb797;
     --sambung:#bd452e;
     --pusat-i:83%;
     --atas-i:.222em;
 }
-.cari-proyek .judul-perca {
+[data-peran=buyer] .judul-perca {
     --kain:#8a3928;
     --serat:#ffb552;
     --sambung:#255f64;
@@ -184,7 +206,7 @@
     }
 }
 .judul-perca .titik-kain { position:relative }
-.nama-toko .ujung-kain { margin-inline-end:.15em }
+[data-peran=provider] .ujung-kain { margin-inline-end:.15em }
 .judul-perca .titik-kain::after {
     content:""; position:absolute; top:var(--atas-i); left:var(--pusat-i);
     width:.26em; height:.24em; pointer-events:none;
