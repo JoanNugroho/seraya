@@ -54,7 +54,7 @@ class LandingLinksTest extends TestCase
     {
         $html = $this->get(route('landing'))->getContent();
 
-        foreach (['Cari material', 'Tawarkan stok kain', 'Daftar sebagai pengrajin', 'Daftar sebagai penyedia'] as $label) {
+        foreach (['Cari material', 'Tawarkan material', 'Daftar sebagai pengrajin', 'Daftar sebagai penyedia'] as $label) {
             $this->assertDoesNotMatchRegularExpression('/href="#"[^>]*>\s*'.preg_quote($label, '/').'/', $html, $label);
         }
     }

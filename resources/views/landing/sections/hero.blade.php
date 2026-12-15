@@ -38,14 +38,15 @@
     </div>
 
     <div class="mx-auto w-[min(1160px,100%-48px)]">
-        <h1 class="mx-auto max-w-[18ch] text-[clamp(42px,6.6vw,84px)] lg:max-w-none">
-            <span class="stiker stiker-merah muncul-stiker [--putar:-3deg]">Gabungkan</span>
-            <span class="muncul-naik mt-2 block">Kain dari banyak penyedia</span>
-            <span class="stiker stiker-biru muncul-stiker mt-3 [--putar:2deg] [animation-delay:.55s]">jadi satu paket!</span>
+        <h1 data-stiker-mencar class="relative mx-auto w-fit max-w-full">
+            {{-- Kecil lawan besar: stiker kecil menempel di sudut judul besar (desktop); di layar kecil bertumpuk --}}
+            <span data-arah="-1" class="stiker stiker-merah muncul-stiker relative z-[1] text-[clamp(16px,2.5vw,28px)] [--putar:-5deg] lg:absolute lg:-top-[.75em] lg:-left-[.9em]">Serat kecil</span>
+            <span class="muncul-naik mt-2 block text-[clamp(42px,13vw,144px)] leading-[.95] whitespace-nowrap lg:mt-0">Daya besar</span>
+            <span data-arah="1" class="stiker stiker-biru muncul-stiker relative z-[1] mt-3 text-[clamp(16px,2.5vw,28px)] [--putar:3deg] [animation-delay:.55s] lg:absolute lg:-right-[.8em] lg:-bottom-[.5em] lg:mt-0">bersama!</span>
         </h1>
 
         <p class="muncul-naik mx-auto mt-6 max-w-[46ch] text-[19px] text-abu [animation-delay:.75s]">
-            Setiap serat punya daya. SERAYA mencocokkan stok kain dari beberapa penyedia sampai kebutuhan produksi UMKM kreatifmu terpenuhi.
+            Satu serat mudah putus, banyak serat jadi kuat. SERAYA menyatukan stok kain dari banyak penyedia untuk usahamu.
         </p>
 
         <div class="muncul-naik mt-8 flex flex-wrap justify-center gap-3 [animation-delay:.9s]">
@@ -58,7 +59,7 @@
                     default => route('dashboard'),
                 };
             @endphp
-            <x-button :href="$tawarkan" variant="kedua">Tawarkan stok kain</x-button>
+            <x-button :href="$tawarkan" variant="kedua">Tawarkan material</x-button>
         </div>
 
         {{-- Potongan contoh kain (tanpa bingkai) yang dikipas di atas gulungan --}}
