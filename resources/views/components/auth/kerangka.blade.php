@@ -12,47 +12,46 @@
 <body class="halaman-akun">
     <header class="menu-akun">
         <a href="{{ route('landing') }}" class="label-beranda">
-            <svg class="perca-beranda" viewBox="0 0 184 60" preserveAspectRatio="none" aria-hidden="true">
+            <svg class="perca-beranda" viewBox="19.35 13.75 161.3 62.5" preserveAspectRatio="none" aria-hidden="true">
                 <defs>
                     <pattern id="kotak-beranda" width="12" height="12" patternUnits="userSpaceOnUse">
                         <path d="M3 0V12M0 3H12" stroke="white" stroke-opacity=".27" stroke-width="6"/>
                         <path d="M9 0V12M0 9H12" stroke="var(--color-teal)" stroke-opacity=".08" stroke-width=".8"/>
                     </pattern>
-                    <path id="potongan-beranda" d="M1 4L18 6 28 3 41 5 55 3 67 5 84 2 96 4 112 2 124 4 140 1 155 3 168 1 183 3
-                        180 14 183 24 180 33 182 42 163 56 149 54 137 57 123 55 109 58 96 56 82 59 66 56 53 59 40 57 26 59 18 57 6 58
-                        7 47 3 37 5 26 2 17 4 11Z"/>
+                    <path id="potongan-beranda" d="M8 16L43 13 76 15 113 12 163 10 191 27 189 49 192 72 158 74 118 73 72 77 35 78 9 61 11 42Z"/>
                 </defs>
-                <use href="#potongan-beranda" fill="currentColor"/>
+                <use href="#potongan-beranda" fill="currentColor" pointer-events="fill"/>
                 <use href="#potongan-beranda" fill="url(#kotak-beranda)"/>
-                <path d="M163 56L166 41 182 42Z" fill="var(--color-teal-logo)"/>
-                <path d="M163 56L168 43 182 42Z" fill="var(--color-biru-tipis)"/>
-                <path d="M158 9Q92 10 12 12L15 50Q66 51 112 49" stroke="var(--color-teal)" stroke-opacity=".68"
-                      stroke-dasharray="4 4" stroke-linecap="round" stroke-width="1.2" fill="none"/>
+                {{-- Tusuk pendek tanpa garis keliling mengikuti tepi kain. --}}
+                <path fill="none" stroke="#91BCCA" stroke-width="1.2" stroke-linecap="round"
+                      vector-effect="non-scaling-stroke" shape-rendering="geometricPrecision" d="
+                    M14.17 19.69 Q12.77 14.99 14.93 14.40 M24.75 18.78 Q23.34 14.08 25.50 13.50
+                    M35.32 17.87 Q33.92 13.18 36.08 12.59 M45.34 17.35 Q44.56 12.49 46.80 12.23
+                    M55.88 17.99 Q55.18 13.14 57.40 12.87 M66.48 18.63 Q65.77 13.78 67.99 13.51
+                    M77.50 19.09 Q76.32 14.37 78.45 13.80 M88.24 18.22 Q86.86 13.52 89.02 12.94
+                    M98.82 17.36 Q97.44 12.66 99.60 12.08 M109.40 16.51 Q108.02 11.80 110.18 11.23
+                    M119.82 15.93 Q118.63 11.17 120.82 10.69 M130.43 15.51 Q129.24 10.75 131.42 10.26
+                    M141.03 15.08 Q139.84 10.33 142.03 9.84 M151.64 14.66 Q150.45 9.90 152.63 9.41
+                    M161.41 14.18 Q161.11 9.48 163.51 9.18 M169.10 18.62 Q170.74 14.00 172.83 14.80
+                    M178.17 24.13 Q179.81 19.50 181.90 20.30 M186.60 29.15 Q188.90 25.02 191.28 26.10
+                    M186.02 35.36 Q190.89 34.80 191.09 37.02 M185.06 45.97 Q189.93 45.37 190.14 47.54
+                    M185.86 57.39 Q190.49 55.77 191.17 57.90 M187.23 67.91 Q191.86 66.30 192.54 68.43
+                    M185.82 68.16 Q187.10 72.89 184.93 73.42 M175.23 68.78 Q176.51 73.51 174.33 74.04
+                    M164.63 69.40 Q165.91 74.14 163.74 74.66 M154.38 69.71 Q155.27 74.53 153.05 74.88
+                    M143.77 69.44 Q144.65 74.27 142.44 74.61 M133.16 69.18 Q134.04 74.00 131.83 74.35
+                    M122.55 68.91 Q123.43 73.74 121.22 74.08 M111.49 69.35 Q112.91 74.05 110.75 74.63
+                    M100.92 70.27 Q102.33 74.96 100.18 75.55 M90.35 71.19 Q91.76 75.88 89.60 76.47
+                    M79.77 72.11 Q81.19 76.80 79.03 77.39 M69.42 72.87 Q70.58 77.64 68.38 78.10
+                    M58.83 73.15 Q59.96 77.93 57.77 78.38 M48.22 73.44 Q49.35 78.21 47.16 78.67
+                    M37.72 73.73 Q38.74 78.50 36.41 78.95 M30.70 70.17 Q28.91 74.73 26.85 73.87
+                    M21.82 64.36 Q20.03 68.93 17.97 68.06 M13.49 58.99 Q11.14 63.12 8.80 61.97
+                    M14.08 52.83 Q9.21 53.32 9.04 51.09 M15.18 41.78 Q10.31 42.81 9.84 40.69
+                    M13.94 30.81 Q9.28 32.35 8.63 30.21 M12.72 20.26 Q8.07 21.81 7.42 19.67"/>
             </svg>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M20 12H4m7-7-7 7 7 7"/>
             </svg>
             Beranda
-            <svg class="jarum-beranda" viewBox="0 0 60 48" fill="none" stroke-linecap="round" aria-hidden="true">
-                <defs>
-                    <clipPath id="lipatan-kain">
-                        <path d="M0 0H60V30H0Z M0 36H60V48H0Z"/>
-                    </clipPath>
-                </defs>
-                <path d="M1 42h5m4 0h4m10 0h6" stroke="var(--color-merah-tombol)" stroke-width="2"/>
-                <path d="M18 31Q23 34 29 31M13 36Q18 33 22 36" stroke="white" stroke-opacity=".8" stroke-width="1.5"/>
-                <ellipse cx="24" cy="30" rx="4" ry="1.8" fill="currentColor" opacity=".65"/>
-                <ellipse cx="18.5" cy="36" rx="2.7" ry="1.2" fill="currentColor" opacity=".55"/>
-                <path d="M30 42C50 44 56 23 43 23C30 23 37 38 47 31Q55 25 43 10"
-                      stroke="var(--color-merah)" stroke-width="2.1" vector-effect="non-scaling-stroke"/>
-                {{-- Lipatan menutupi bagian jarum di antara kedua lubang. --}}
-                <g clip-path="url(#lipatan-kain)">
-                    <path d="M9 46L40 7Q43 3 46 6Q49 9 45 12Z" fill="var(--color-teal)"/>
-                    <path d="M25 28L39 11" stroke="var(--color-biru-tipis)" stroke-width=".95"/>
-                    <path d="M41 12L44.5 8" stroke="var(--color-krem)" stroke-width="2"/>
-                    <path d="M43 10Q38 4 33 8" stroke="var(--color-merah)" stroke-width="2"/>
-                </g>
-            </svg>
         </a>
     </header>
 

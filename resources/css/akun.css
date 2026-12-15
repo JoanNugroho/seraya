@@ -26,7 +26,7 @@
     align-items: center;
     gap: .4rem;
     min-height: 3.75rem;
-    padding: .7rem 4.25rem .7rem 1.35rem;
+    padding: .7rem 1.55rem .7rem 1.35rem;
     color: var(--color-teal);
     font-weight: 700;
     text-decoration: none;
@@ -39,14 +39,8 @@
     height: 100%;
     z-index: -1;
     color: var(--color-biru);
-    filter: drop-shadow(0 2px 1px rgb(47 94 107 / .18));
-}
-
-.jarum-beranda {
-    position: absolute;
-    width: 3.75rem;
-    right: .85rem;
-    bottom: .45rem;
+    overflow: visible;
+    pointer-events: none;
 }
 
 .label-beranda:is(:hover, :focus-visible) .perca-beranda {
