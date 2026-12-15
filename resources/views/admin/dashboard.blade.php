@@ -4,17 +4,8 @@
 
 @php
     $reportsOpen = $summary['laporan_terbuka'];
-    $action = $reportsOpen ? 'Tinjau laporan' : 'Kelola kategori';
-    $target = route($reportsOpen ? 'admin.reports.index' : 'admin.categories.index');
-    $stats = [
-        ['users', 'Pengguna', array_sum($summary['pengguna']), route('admin.users.index')],
-        ['box', 'Material tersedia', $summary['penawaran_aktif'], route('marketplace.index')],
-        ['clipboard', 'Kebutuhan terbuka', $summary['kebutuhan_terbuka'], '#kebutuhan'],
-        ['flag', 'Laporan terbuka', $reportsOpen, route('admin.reports.index')],
-    ];
-    $chart = 'Kebutuhan baru';
-    $distribution = 'Peran pengguna';
-    $actionIcon = $reportsOpen ? 'flag' : 'tag';
+    $target = route('admin.reports.index');
+    $stats = [['users', 'Pengguna', array_sum($summary['pengguna']), route('admin.users.index')]];
     $statuses = $summary['pengguna'];
     $links = [];
     foreach (App\Enums\UserRole::cases() as $role) {
@@ -61,8 +52,5 @@
             </div>
         @endforeach
     </section>
-    <div @class(['db-notes', 'border border-merah! bg-red-50!' => $summary['pengguna_nonaktif'] > 0])>
-        <a href="{{ route('admin.users.index', ['status' => 'inactive']) }}">Akun nonaktif ({{ $summary['pengguna_nonaktif'] }})</a>
-        <a href="{{ route('admin.reports.index', ['status' => 'resolved']) }}">Laporan yang sudah ditindaklanjuti <x-ikon nama="panah" /></a>
-    </div>
+    <a class="riwayat-admin" href="{{ route('admin.reports.index', ['status' => 'resolved']) }}">Laporan yang sudah ditindaklanjuti <x-ikon nama="panah" /></a>
 @endsection

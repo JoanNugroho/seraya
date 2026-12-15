@@ -1,52 +1,32 @@
 @php
-    $groups = $statuses;
-    $start = 0;
-    $arcs = [];
-    foreach (array_values($groups) as $index => $amount) {
-        $end = $start + 360 * $amount / max(1, array_sum($groups));
-        $arcs[] = 'var(--slice-'.($index + 1).') '.$start.'deg '.$end.'deg';
-        $start = $end;
-    }
-    $message = $reportsOpen ? 'Perlu ditinjau' : 'Semua beres';
+    $totalPekan = array_sum(array_column($weekly, 'count'));
 @endphp
-<div class="db-stats">
-    @foreach ($stats as [$icon, $label, $count, $href])
-        <a class="db-metric" href="{{ $href }}">
-            <div class="db-label">
-                <i><x-ikon :nama="$icon" /></i>{{ $label }}
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19 19 5M6 5H19V18"/></svg>
-            </div>
-            @switch($loop->index)
-                @case(0)
-                    <div class="db-distribution">
-                        <div class="db-ring" @if ($count) style="background:conic-gradient({{ implode(',', $arcs) }})" @endif>
-                            <strong class="font-sans font-extrabold">{{ $count }}</strong>
+<section class="arus-admin">
+    <div class="jumlah-admin">
+        <h2>Kebutuhan terbuka</h2>
+        <strong class="font-sans font-extrabold">{{ $summary['kebutuhan_terbuka'] }}</strong>
+        <svg class="sulaman" viewBox="0 0 190 116" fill="none" aria-hidden="true">
+            <path d="M184 6C172 68 97 88 95 60C92 24 164 84 8 111" stroke="#9cdad5" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 6"/>
+            <path d="M62 30Q63 43 75 44Q63 45 62 58Q60 45 49 44Q60 43 62 30M85 12Q86 20 94 21Q86 22 85 30Q84 22 76 21Q84 20 85 12" fill="#ffdb92"/>
+        </svg>
+        <a href="#kebutuhan">Per kategori <x-ikon nama="panah" /></a>
+    </div>
+    <div class="minggu-admin">
+        <div>Kebutuhan baru <span>7 hari terakhir</span></div>
+        @if ($totalPekan)
+            <ol aria-label="{{ $totalPekan }} kebutuhan baru dalam tujuh hari terakhir">
+                @foreach ($weekly as $day)
+                    <li>
+                        <div>
+                            <i aria-hidden="true" style="height:{{ 100 * $day['count'] / max(1, $maximum) }}%"></i>
+                            <b>{{ $day['count'] }}</b>
                         </div>
-                        <ul>
-                            @foreach ($groups as $group => $amount)
-                                <li><i style="background:var(--slice-{{ $loop->iteration }})"></i>{{ $group }} <b>{{ $amount }}</b></li>
-                            @endforeach
-                        </ul>
-                    </div>
-                    @break
-                @case(1)
-                    <strong>{{ $count }}</strong>
-                    <div class="db-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-                    @break
-                @case(2)
-                    <strong>{{ $count }}</strong>
-                    @include('dashboard.week')
-                    @break
-                @case(3)
-                    <strong>{{ $count }}</strong>
-                    <span class="db-state">{{ $message }}</span>
-                    <svg class="db-seal" aria-hidden="true" viewBox="0 0 100 100">
-                        <circle cx="50" cy="50" r="48" fill="currentColor"/>
-                        <circle cx="50" cy="50" r="41" stroke="white" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
-                        <path d="{{ $count ? 'M50 29V54M50 69V70' : 'M29 52L43 65L71 36' }}" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    </svg>
-                    @break
-            @endswitch
-        </a>
-    @endforeach
-</div>
+                        <time datetime="{{ $day['date']->toDateString() }}" title="{{ $day['date']->locale('id')->isoFormat('D MMMM') }}">{{ $day['date']->locale('id')->isoFormat('ddd') }}</time>
+                    </li>
+                @endforeach
+            </ol>
+        @else
+            <p>Belum ada kebutuhan baru dalam tujuh hari terakhir.</p>
+        @endif
+    </div>
+</section>
