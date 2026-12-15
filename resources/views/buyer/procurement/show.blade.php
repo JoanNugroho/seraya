@@ -97,6 +97,7 @@
                 @php $status = $item->provider_status; @endphp
                 <li class="grid gap-x-8 gap-y-3 px-5 py-5 sm:px-7 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1.5fr)]">
                     <div class="min-w-0">
+                        <x-katalog.foto :offer="$item->offer" />
                         <p class="font-semibold text-tinta">{{ $item->provider->name }}</p>
                         <p class="text-base text-abu">{{ $item->offer->title }}</p>
                         <p class="mt-2 flex flex-wrap items-center gap-3">

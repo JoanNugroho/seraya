@@ -1,0 +1,121 @@
+/* Potongan kain di rak dan sampel besar memakai pola tepi yang sama. */
+.db-page {
+    --potongan:linear-gradient(#000 0 0) top / 100% calc(100% - 7px) no-repeat,
+        conic-gradient(from -45deg at bottom,#000 90deg,transparent 0) bottom / 14px 8px repeat-x;
+}
+.db-page[data-peran=buyer] .db-gallery .db-item,
+.db-page .etalase .bahan {
+    border-radius:.65rem; background:#fffdf8;
+    border:1px solid #e3d9c6; padding:.8rem;
+    box-shadow:0 2px 0 #f0e9de,0 6px 12px #59482708;
+}
+.db-page[data-peran=buyer] .db-gallery .db-item .db-art,
+.db-page .etalase .bahan .foto-kain {
+    border-radius:.3rem .3rem 0 0; mask:var(--potongan);
+}
+.db-page[data-peran=buyer] .db-gallery .db-art::before,
+.etalase .bahan .foto-kain::before,.buku-sampel .foto-kain::before {
+    content:""; position:absolute; top:.9rem; left:.9rem; width:1rem; height:1rem;
+    z-index:1; border-radius:50%; background:#59432c;
+    border:4px solid #f2c783; box-shadow:0 0 0 1px #77542c,0 1px 3px #35281560,inset 0 2px 2px #291900;
+}
+.db-page[data-peran=buyer] .db-gallery .db-item .label-stok,.etalase .bahan .stok-kain {
+    transform:none; right:.65rem; top:1.55rem; border-radius:.25rem 0 0 .25rem;
+    background:#fff2d6; color:#69432a; font-weight:700; padding:.5rem .85rem;
+    outline:1px dashed #b59b6e; outline-offset:-4px; font-size:.9rem;
+}
+.etalase .bahan .stok-kain { right:0; top:1rem }
+.db-page[data-peran=buyer] .db-gallery .db-caption b {
+    display:flex; align-items:center; justify-content:space-between; gap:.25rem;
+    padding-top:.75rem; border-top:1px dashed #c4ac92;
+}
+.db-page[data-peran=buyer] .db-gallery .db-caption b::after {
+    content:""; flex:none; display:grid; place-items:center; width:2rem; height:2rem;
+    background:#e1efec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2320545d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 16 16 4M5 4h11v11'/%3E%3C/svg%3E") center/1.1rem no-repeat; border-radius:50%;
+}
+.db-page[data-peran=buyer] .db-gallery .db-item:hover b::after { background-color:#b9e2dd }
+.db-page [data-panel-kartu]:active { box-shadow:0 0 0 3px var(--aksen) }
+.db-page .db-detail.kartu-bergerak {
+    background:transparent; box-shadow:none; overflow:visible; pointer-events:none;
+}
+.db-page .db-detail.kartu-bergerak article {
+    background:var(--kertas); border-radius:inherit; overflow:hidden;
+    box-shadow:0 16px 60px #0d353644;
+}
+.sampel-terbang {
+    position:absolute; max-width:none; pointer-events:none; object-fit:cover;
+    border-radius:.55rem; box-shadow:0 16px 28px #12282b44; mask:var(--potongan)
+}
+.db-page .buku-sampel {
+    width:min(58rem,92vw); border-radius:1.2rem; --kertas:#fffdf7; color:#254952;
+}
+.db-page .buku-sampel article { grid-template-columns:44% minmax(0,1fr) }
+.buku-sampel .panel-visual {
+    margin:0; background:repeating-linear-gradient(90deg,#8ec0bc35 0 11px,transparent 11px 22px),
+        repeating-linear-gradient(0deg,#8ec0bc35 0 11px,transparent 11px 22px),#e4efeb;
+}
+.buku-sampel .panel-visual::after { border:1px dashed #579495; inset:.8rem; border-radius:.55rem }
+.buku-sampel .panel-visual .foto-kain {
+    inset:8% 9% 12%; width:82%; height:80%; border-radius:.3rem;
+    transform:rotate(-3deg); mask:var(--potongan);
+}
+.buku-sampel .panel-visual .foto-kain::after {
+    content:""; position:absolute; inset:auto 0 1.2rem; border-bottom:2px dashed #ffffff99;
+}
+.buku-sampel .tanda-stok {
+    position:absolute; bottom:7%; right:9%; transform:rotate(4deg);
+    background:#ffedbd; color:#523525; padding:.8rem 1.4rem; border-radius:.4rem;
+    outline:1px dashed #916e42; outline-offset:-5px; box-shadow:0 3px 8px #4b301621;
+}
+.buku-sampel .tanda-stok b { margin-left:.5rem }
+.buku-sampel .panel-atas button { background:#f5ecdf }
+.buku-sampel .panel-label {
+    position:relative; display:inline-flex; gap:.55rem; align-items:center; color:#8a3827;
+    background:none; outline:0; border:0; font-size:.78rem; font-weight:800; padding:0;
+    letter-spacing:.09em; text-transform:uppercase; margin-bottom:.65rem;
+}
+.buku-sampel .panel-label::before { content:""; width:1.75rem; height:0; border-top:2px dashed #c3563e }
+.buku-sampel .harga-sampel { color:#825343; margin: .7rem 0 1rem }
+.harga-sampel strong { font-size:1.35rem; color:#9a3926 }
+.asal-kain { display:flex; align-items:center; gap:.8rem; border-block:1px dashed #c8bca8; padding-block:.95rem }
+.db-page .asal-kain svg { color:#275a60; background:#dceeea; padding:.65rem; border-radius:50%; width:2.8rem; height:2.8rem }
+.asal-kain span { display:block; font-size:.92rem; margin-top:.2rem; color:#596861 }
+.buku-sampel .panel-isi .sifat-kain { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; margin:1.1rem 0 }
+.buku-sampel .sifat-kain div { display:block; padding:0; border:0 }
+.sifat-kain dt { font-size:.84rem }
+.sifat-kain dd { text-align:left; color:#244a50; margin-top:.1rem }
+.buku-sampel .sifat-kain div:last-child:nth-child(odd) { grid-column:1/-1 }
+.buku-sampel .panel-isi p { font-size:.9rem; line-height:1.55 }
+.buku-sampel .panel-aksi { border-color:#c8bca8 }
+@media(max-width:47rem) {
+    .db-page .buku-sampel { width:calc(100% - 1.6rem) }
+    .buku-sampel .panel-visual { margin:0 1rem .9rem; border-radius:.5rem; height:clamp(7.3rem,23dvh,13rem) }
+    .buku-sampel .panel-visual .foto-kain { inset:7% 5%; width:90%; height:86%; transform:rotate(-1.5deg) }
+    .buku-sampel .panel-visual::after { inset:.36rem }
+    .buku-sampel .tanda-stok { font-size:.85rem; padding:.55rem .8rem; right:4%; bottom:5%; transform:rotate(2deg) }
+    .buku-sampel .harga-sampel { margin:.4rem 0 .6rem }
+    .db-page[data-peran=buyer] .db-gallery .db-item,.db-page .etalase .bahan { padding:.45rem }
+    .db-page[data-peran=buyer] .db-gallery .db-art::before { top:.55rem; left:.45rem; width:.75rem; height:.75rem; border-width:3px }
+    .db-page[data-peran=buyer] .db-gallery .db-item .label-stok { top:1rem; right:.45rem; left:auto; font-size:.78rem; padding:.4rem .5rem }
+    .db-page[data-peran=buyer] .db-gallery .db-caption b::after { display:none }
+}
+@media(max-width:43rem) and (min-width:23.01rem) {
+    .db-page[data-peran=buyer] .db-gallery .db-cards:is([data-jumlah="1"],[data-jumlah="3"]) .db-item:last-of-type .label-stok {
+        left:.6rem; top:auto; bottom:1.1rem; right:auto; max-width:37%;
+    }
+    .db-page[data-peran=buyer] .db-gallery .db-cards:is([data-jumlah="1"],[data-jumlah="3"]) .db-item:last-of-type .db-example { top:2rem; bottom:auto }
+}
+@media(max-height:32rem) and (max-width:47rem) {
+    .buku-sampel .panel-visual { display:block; height:2.9rem; margin-bottom:.5rem }
+    .buku-sampel .panel-visual .foto-kain { display:none }
+    .buku-sampel .tanda-stok { transform:none; inset:0; display:grid; grid-auto-flow:column; place-content:center }
+}
+
+.buku-sampel .panel-isi h2 { text-wrap:balance }
+.db-page[data-peran=buyer] .db-gallery .db-item { display:flex; flex-direction:column }
+.db-page[data-peran=buyer] .db-gallery .db-caption { display:flex; flex-direction:column }
+.db-page[data-peran=buyer] .db-gallery .db-caption span { padding-bottom:.6rem }
+.db-page[data-peran=buyer] .db-gallery .db-caption b { margin-top:auto }
+@media(max-width:43rem) and (min-width:23.01rem) {
+    .db-page[data-peran=buyer] .db-gallery .db-cards:is([data-jumlah="1"],[data-jumlah="3"]) .db-item:last-of-type { flex-direction:row }
+}

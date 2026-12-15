@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use App\Enums\ProcurementStatus;
 use App\Enums\ProviderItemStatus;
 use App\Enums\Unit;
 use Database\Factories\ProcurementRequestItemFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -28,6 +30,12 @@ class ProcurementRequestItem extends Model
             'provider_status' => ProviderItemStatus::class,
             'responded_at' => 'datetime',
         ];
+    }
+
+    public function scopeAwaitingResponse(Builder $query): Builder
+    {
+        return $query->where('provider_status', ProviderItemStatus::Pending)
+            ->whereRelation('request', 'status', '!=', ProcurementStatus::Cancelled);
     }
 
     public function request(): BelongsTo

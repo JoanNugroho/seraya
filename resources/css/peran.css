@@ -1,0 +1,250 @@
+/* Identitas peran juga mengikuti pengguna saat membuka katalog. */
+.db-page[data-peran=admin] { --aksen:#214e59; --label:#cde7eb; --color-krem:#f4f7f6 }
+.db-page[data-peran=buyer] { --aksen:#9b382c; --label:#ffdfbb }
+.db-page[data-peran=provider] { --aksen:#166458; --label:#c9e9db; --color-krem:#f4f6ef }
+.db-page .db-avatar { background:var(--label); color:var(--aksen); outline-color:var(--aksen) }
+.db-page > header nav .nav-app[aria-current],.db-page .pita-kain a[aria-current] {
+    background:var(--aksen); color:white; border-color:var(--aksen);
+}
+.db-page > header nav .nav-app[aria-current]::after { display:none }
+.db-page[data-peran=admin] > header nav > ul { border-radius:1rem }
+.db-page[data-peran=admin] > header nav .nav-app { border-radius:.8rem }
+.db-page[data-peran=provider] > header nav > ul { background:transparent }
+.db-page[data-peran=provider] > header nav .nav-app[aria-current] { outline:1px dashed #ffffff90; outline-offset:-5px }
+.db-page[data-peran=buyer] > header::after { background:repeating-linear-gradient(90deg,#c79a80 0 7px,transparent 7px 13px) }
+.db-page .db { gap:1.45rem }
+.db .cap-peran {
+    display:flex; align-items:center; gap:.55rem; color:var(--aksen); font-size:.82rem;
+    text-transform:uppercase; font-weight:800; letter-spacing:.1em; margin-bottom:.65rem; flex-wrap:wrap;
+}
+.db .db-heading a,.db .db-row { font-size:.94rem }
+.db .db-heading a { min-height:2.6rem }
+.db .db-heading a svg,.db .db-action svg { flex:none }
+.db .db-action { min-height:3rem; width:fit-content; max-width:100%; text-align:center; line-height:1.3 }
+.db .db-action span { font-size:1.3rem; line-height:1 }
+.db .db-action:hover,.db .db-item:hover { text-decoration:none }
+.db .db-gallery { scroll-margin-top:7rem }
+.db .db-gallery nav a { min-width:3rem; min-height:3rem }
+.db .db-caption { flex:1; min-width:0 }
+.db .db-list,.db .db-details { border:var(--edge) }
+.db .db-list .db-row:not(.db-columns) { min-height:3.65rem }
+.db .db-list .db-row + .db-row { border-top:var(--edge) }
+.db .db-row > svg { width:100%; max-width:1rem }
+.db .db-list .db-row small { margin-top:.25rem }
+.db .db-panel { padding:1.4rem 1.6rem }
+.db .db-item { position:relative; min-width:0 }
+.db .db-caption span,.db .db-row small,.db .db-pill { font-size:.86rem }
+.db .label-stok {
+    background:#fffcf4; color:#244e53; padding:.45rem .7rem; border-radius:.4rem; font-size:.88rem;
+    outline:1px dashed #9fafa4; outline-offset:-4px; flex:none; max-width:42%; text-align:center;
+}
+.db .db-gallery .db-empty { background:white; padding:1.4rem; border-radius:1rem; color:var(--color-abu) }
+.db .db-item:hover .db-art { outline:0 }
+.db .db-row { color:var(--aksen) }
+.db .db-row.db-columns { color:#51686c; font-size:.85rem }
+
+/* Administrasi — empat indikator, daftar akun, lalu antrean penanganan. */
+.kepala-admin { display:flex; gap:1rem; align-items:center; justify-content:space-between; flex-wrap:wrap }
+.kepala-admin .cap-peran { font-size:.78rem; letter-spacing:.065em }
+.kepala-admin .db-action { border-radius:.9rem }
+[data-peran=admin] .db .db-stats { grid-template-columns:repeat(4,minmax(0,1fr)) }
+[data-peran=admin] .db-stats .db-metric { min-height:12.3rem; padding:1.25rem }
+[data-peran=admin] .db-stats .db-metric:first-child { background:#214e59; color:white; outline-color:#ffffff80; --slice-1:#89d6d5 }
+[data-peran=admin] .db-stats .db-metric:first-child i { color:#214e59 }
+[data-peran=admin] .db-stats .db-metric:first-child strong { background:#214e59; color:white }
+.db .db-metric .db-week small { position:static; display:block; font-size:.8rem }
+.db .db-metric .db-week { margin-top:.12rem }
+.db .db-metric .db-week .db-plot { height:2rem; margin:1.2rem .85rem 1.55rem }
+.db .db-metric .db-week .db-plot :is(time,b) { font-size:.75rem }
+.db .db-metric .db-state { font-size:.9rem }
+.meja-admin { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:1.35rem }
+.db .antrean { display:flex; flex-direction:column; border:var(--edge) }
+.antrean .db-heading { margin-bottom:.5rem }
+.antrean-kosong { display:grid; flex:1; align-content:center; justify-items:center; text-align:center; gap:.5rem }
+.antrean-kosong img { width:11rem; height:7.6rem; object-fit:contain }
+.antrean-kosong a { display:inline-flex; align-items:center; font-size:.9rem; gap:.3rem; min-height:2.8rem }
+.baris-laporan { display:flex; align-items:center; gap:.9rem; padding:1.1rem 0; border-top:var(--edge) }
+.baris-laporan small { display:block; color:#5a6463; margin-top:.25rem; font-weight:500 }
+.baris-laporan i { display:grid; place-items:center; background:#ffe2d6; color:#943b27; width:2.6rem; height:2.6rem; border-radius:.8rem; flex:none }
+.baris-laporan > svg { margin-left:auto; flex:none }
+[data-peran=admin] .db .db-cards .db-item,.gudang .db-cards .db-item {
+    display:flex; flex-direction:row; gap:.85rem; padding:.65rem; align-items:center; border:var(--edge)
+}
+[data-peran=admin] .db .db-cards .db-art,.gudang .db-cards .db-art { flex:none; width:5.2rem; height:4.75rem }
+[data-peran=admin] .db .db-caption,.gudang .db-caption { padding:.2rem 0; font-size:.94rem }
+[data-peran=admin] .db .db-gallery .db-single { grid-template-columns:minmax(0,22rem) }
+
+/* Pengrajin — pencarian di kain bermotif, galeri sampel, dan catatan proyek. */
+.studio-karya {
+    display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); align-items:center;
+    position:relative; isolation:isolate; border-radius:1.8rem; background:#ffedce;
+    outline:1.5px dashed #ab664a9c; outline-offset:-10px; overflow:hidden;
+}
+.studio-karya::before {
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:repeating-linear-gradient(0deg,#dc75471c 0 16px,transparent 16px 32px),
+               repeating-linear-gradient(90deg,#dc75471c 0 16px,transparent 16px 32px);
+    mask-image:linear-gradient(100deg,transparent 32%,#000 95%);
+}
+.cari-proyek { min-width:0; padding:1.95rem 0 1.75rem clamp(1.7rem,3.5vw,4.5rem) }
+.db-page .cari-proyek h1 { color:#613925; font-size:clamp(2.3rem,3.5vw,3.85rem) }
+.cari-proyek label { display:block; margin:.8rem 0 .95rem; font-size:1.12rem; color:#5a4435; font-weight:500 }
+.cari-proyek form > div { display:flex; align-items:center; background:white; border-radius:2rem; gap:.7rem; padding:.4rem .4rem .4rem 1.2rem; max-width:35rem; box-shadow:0 3px 9px #86472210 }
+.cari-proyek form svg { width:1.35rem; height:1.35rem; color:#42656a; flex:none }
+.cari-proyek input { min-width:0; flex:1; height:3rem; color:#233836 }
+.cari-proyek input::placeholder { color:#627277 }
+.cari-proyek button { cursor:pointer; border-radius:2rem; padding:.6rem 1.65rem; min-height:3rem; color:white; background:var(--color-merah-tombol); font-weight:700 }
+.cari-proyek button:hover { background:var(--color-merah-tua) }
+.pajangan { position:relative; align-self:stretch; margin-right:4% }
+.db .pajangan :is(svg,img) { position:absolute; width:100%; height:100%; top:0; object-fit:contain }
+.pajangan img { transform:rotate(5deg) scale(.89); filter:drop-shadow(0 10px 7px #764a2025) }
+[data-peran=buyer] .db .db-cards { gap:1.15rem }
+.db .cari-proyek a { display:inline-flex; align-items:center; gap:.55rem; color:#813124; font-size:.95rem; margin-top:.42rem; min-height:2.85rem }
+@media(min-width:62.01rem) {
+    [data-peran=buyer] .db .db-cards[data-jumlah="3"] { grid-template-columns:repeat(3,minmax(0,1fr)) }
+    [data-peran=buyer] .db .db-cards:is([data-jumlah="1"],[data-jumlah="2"]) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+[data-peran=buyer] .db .db-item { display:block; padding:.6rem; background:white; border-radius:1.2rem; border:1px solid #eae1d5 }
+[data-peran=buyer] .db .db-art {
+    height:clamp(9rem,11vw,14rem); width:100%; border-radius:.8rem .8rem 0 0;
+    mask:linear-gradient(black 0 0) top/100% calc(100% - 6px) no-repeat,conic-gradient(from -45deg at bottom,black 90deg,transparent 0) bottom/12px 7px repeat-x;
+}
+[data-peran=buyer] .db-example { left:.6rem; bottom:.85rem; font-size:.7rem }
+[data-peran=buyer] .db .label-stok { position:absolute; top:1.2rem; right:1.2rem; transform:rotate(3deg) }
+[data-peran=buyer] .db .db-caption { padding:.9rem .5rem .55rem }
+[data-peran=buyer] .db .db-caption strong { color:#27535e; font:400 1.2rem/1.25 var(--font-serif) }
+[data-peran=buyer] .db .db-caption b { display:block; color:#913421; font-size:1rem; margin-top:.65rem }
+[data-peran=buyer] .db .db-single .db-item { grid-column:auto }
+.proyek { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:1.4rem }
+.proyek .db-tindak { margin-top:1rem }
+.db .catatan { position:relative; padding:1.4rem 1.65rem; background:#e4eff1; border-radius:1.2rem; outline:1px dashed #62949b; outline-offset:-7px }
+.db .catatan .db-heading a { font-size:.9rem }
+.angka-proyek { display:grid; grid-template-columns:1fr 1fr; gap:.5rem .9rem }
+.angka-proyek a { display:flex; gap:.65rem; align-items:center; border-bottom:1px solid #c0d7da; min-height:3rem; font-size:.9rem; line-height:1.25 }
+.angka-proyek b { font:400 1.55rem var(--font-serif) }
+.catatan .db-week small { display:block; position:static; margin-top:1.15rem; font-size:.9rem; color:#244b55 }
+.catatan .db-week .db-plot { margin:1.75rem 1rem 1.8rem; height:3.15rem }
+.catatan .db-week .db-plot :is(time,b) { font-size:.78rem; color:#285962 }
+
+/* Penyedia — stok dan kotak masuk dalam dua kolom. */
+.gudang { display:grid; grid-template-columns:minmax(0, .94fr) minmax(0,1.06fr); gap:1.45rem }
+.kepala-gudang {
+    display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); grid-template-rows:1fr auto;
+    padding:2.15rem; gap:1.8rem 0; background:#174d49; color:white; border-radius:1.5rem;
+    outline:1px dashed #bad9bc99; outline-offset:-10px; align-items:center; overflow:hidden;
+}
+.kepala-gudang .cap-peran { color:#bde6d8 }
+.db-page .kepala-gudang h1 { color:#fffcec; font-size:clamp(2rem,2.7vw,3.3rem) }
+.kepala-gudang img { width:110%; max-width:none; margin-left:-6%; max-height:15rem; object-fit:contain; transform:rotate(-6deg); pointer-events:none }
+.kepala-gudang a.db-action { background:#ffda80; color:#3a321a; margin-top:1.5rem; padding:.7rem 1.15rem; position:relative; z-index:1 }
+.kepala-gudang a.db-action:hover { background:#ffe9b2 }
+.angka-stok { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; border-top:1px dashed #b7d8c28a; padding-top:1rem }
+.angka-stok a { color:white; font-size:.94rem; font-weight:500; padding-right:.8rem }
+.angka-stok a + a { border-left:1px solid #dbefe740; padding-left:1.5rem }
+.angka-stok b { display:block; color:#ffda80; font:400 2.25rem var(--font-serif) }
+.kotak-masuk { background:white; padding:1.4rem 1.6rem; border-radius:1.5rem; border:var(--edge) }
+.kotak-masuk > .db-heading span { color:#4a6360; font-size:.88rem }
+.gudang .kotak-masuk h2 { color:#164841; font-size:1.65rem }
+.gudang .kotak-masuk .db-list { padding:0; border:0; margin-top:1rem }
+.gudang .db-list h2 { font:700 1rem var(--font-sans); letter-spacing:0 }
+.gudang .tiket { display:flex; align-items:center; background:#ffebbf; padding:.85rem 1rem; gap:.8rem; color:#734319; border-radius:.85rem; outline:1px dashed #bd8849; outline-offset:-6px }
+.tiket i { padding:.6rem; background:#fff9ef; border-radius:50% }
+.tiket > svg { margin-left:auto; flex:none }
+.gudang .db-cards { display:grid; grid-template-columns:minmax(0,1fr); gap:.6rem }
+.gudang .db-cards .db-item { padding:.6rem .95rem .6rem .6rem }
+.gudang .db-cards .db-art { width:5.8rem; height:4.3rem }
+.gudang .db-caption strong { color:#214a44 }
+.gudang .label-stok { background:#e3f0e4; outline-color:#91b69a; font-size:1rem }
+.db .aktivitas { align-self:start; border:var(--edge) }
+.aktivitas ol { display:flex; justify-content:space-between; gap:.35rem; color:#215850; margin:1.2rem 0 .5rem; font-size:.88rem }
+.aktivitas li { display:grid; justify-items:center; gap:.5rem; flex:1 }
+.aktivitas li span { height:6.5rem; display:flex; align-items:end; width:min(72%,2.2rem); background:#e7f0ed; border-radius:.5rem; overflow:hidden }
+.aktivitas li i { width:100%; border-radius:.5rem; background:repeating-linear-gradient(-40deg,#ffffff24 0 3px,transparent 3px 7px),#227168 }
+.aktivitas li:last-child i { background-color:#dc593d }
+.aktivitas time { font-weight:600 }
+
+/* Baris dan kartu berpindah urutan sesuai prioritas pada layar sempit. */
+@media(max-width:77rem) {
+    [data-peran=admin] .db .db-stats { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    [data-peran=admin] .db .db-cards:not(.db-single) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    .db .db-metric .db-ring { width:5rem }
+    .db .db-panel,.kotak-masuk,.db .catatan { padding:1.25rem }
+    .kepala-gudang { padding:1.8rem }
+    .db .db-metric .db-week .db-plot { margin-inline:.6rem }
+}
+@media(max-width:62rem) {
+    .meja-admin,.proyek,.gudang { grid-template-columns:minmax(0,1fr) }
+    .kepala-gudang { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:1rem }
+    .kepala-gudang img { grid-row:1/3; grid-column:2; width:100%; margin:0 }
+    .angka-stok { grid-column:1 }
+    .cari-proyek { padding-block:1.75rem }
+    .studio-karya { grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) }
+    .proyek .catatan { grid-row:1 }
+    [data-peran=buyer] .db .db-cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:43rem) {
+    .db-page .db,.meja-admin,.proyek,.gudang { gap:1rem }
+    .db > nav[aria-label="Menu bawah"] { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.3rem; padding:.6rem; margin:0 }
+    .db > nav[aria-label="Menu bawah"] a { flex-direction:column; gap:.3rem; justify-content:center; font-size:.78rem }
+    .db .db-heading a { font-size:.85rem }
+    .db .db-panel,.kotak-masuk { padding:1rem }
+    .kepala-admin .cap-peran { font-size:.68rem; letter-spacing:.015em; gap:.4rem }
+    [data-peran=admin] .db .db-stats { gap:.65rem }
+    [data-peran=admin] .db .db-metric { padding:.9rem; min-height:10.8rem; border-radius:1rem }
+    [data-peran=admin] .db .db-label { font-size:.85rem }
+    [data-peran=admin] .db .db-distribution { gap:.35rem; margin-top:.3rem }
+    [data-peran=admin] .db .db-ring { width:3.5rem }
+    [data-peran=admin] .db .db-state { font-size:.78rem }
+    .db .db-metric .db-week .db-plot :is(time,b) { font-size:.61rem }
+    .db .db-metric .db-week small { font-size:.7rem }
+    [data-peran=admin] .db .db-cards:not(.db-single) { grid-template-columns:1fr }
+    .studio-karya { grid-template-columns:minmax(0,1fr); border-radius:1.3rem }
+    .cari-proyek { padding:1.45rem 1.25rem }
+    .db-page .cari-proyek h1 { max-width:68%; font-size:clamp(1.75rem,6vw,2.3rem) }
+    .pajangan { position:absolute; width:35%; right:.65rem; margin:0; top:.6rem; height:6.9rem; z-index:-1 }
+    .cari-proyek label { margin:1.55rem 0 .55rem; font-size:1rem }
+    .cari-proyek form > div { padding:.28rem .28rem .28rem .85rem; gap:.4rem }
+    .cari-proyek button { padding-inline:1rem }
+    .cari-proyek input { font-size:1rem }
+    [data-peran=buyer] .db .db-cards { gap:.65rem }
+    [data-peran=buyer] .db .db-item { padding:.35rem; border-radius:.9rem }
+    [data-peran=buyer] .db .db-art { height:8rem }
+    [data-peran=buyer] .db .db-caption { padding:.6rem .25rem }
+    [data-peran=buyer] .db .db-caption strong { font-size:1rem }
+    [data-peran=buyer] .db .db-caption b { font-size:.9rem }
+    [data-peran=buyer] .db .label-stok { font-size:.78rem; max-width:80%; top:.8rem; right:.8rem }
+    [data-peran=buyer] .db .db-cards:is([data-jumlah="1"],[data-jumlah="3"]) .db-item:last-of-type {
+        grid-column:1/-1; display:flex; flex-direction:row; align-items:center; gap:.5rem
+    }
+    [data-peran=buyer] .db .db-cards:is([data-jumlah="1"],[data-jumlah="3"]) .db-item:last-of-type .db-art { width:39%; height:8rem }
+    [data-peran=buyer] .db .db-cards:is([data-jumlah="1"],[data-jumlah="3"]) .db-item:last-of-type .label-stok { right:auto; left:.8rem; max-width:34% }
+    .angka-proyek a { font-size:.82rem }
+    .kepala-gudang { padding:1.4rem; gap:1.3rem 0 }
+    .kepala-gudang img { grid-row:auto; width:106%; margin-left:-2% }
+    .angka-stok { grid-column:1/-1 }
+    .angka-stok a { font-size:.85rem; padding-right:.5rem }
+    .angka-stok a + a { padding-left:.9rem }
+    .angka-stok b { font-size:1.75rem }
+    .kepala-gudang a.db-action { font-size:.86rem; padding:.65rem .75rem; margin-top:1rem; gap:.25rem }
+    .gudang .db-cards .db-art { width:4rem }
+    .gudang .label-stok { font-size:.88rem; padding:.5rem }
+    .gudang .db-cards .db-item { gap:.5rem }
+}
+@media(max-width:32rem) {
+    .db .db-metric .db-week .db-plot { margin-inline:.23rem }
+    .db .db-metric .db-week .db-plot time { font-size:.56rem }
+    .cari-proyek form > div svg { display:none }
+    .cari-proyek input::placeholder { font-size:.87rem }
+    .cari-proyek label { margin-top:2.35rem }
+    .db .db-stats .db-seal { width:2.7rem }
+}
+@media(max-width:23rem) {
+    [data-peran=admin] .db .db-stats,[data-peran=buyer] .db .db-cards { grid-template-columns:minmax(0,1fr) }
+    [data-peran=admin] .db .db-distribution { flex-direction:row; gap:.7rem }
+    [data-peran=admin] .db .db-metric { min-height:9rem }
+    [data-peran=buyer] .db .db-cards[data-jumlah] .db-item:last-of-type { display:block }
+    [data-peran=buyer] .db .db-cards[data-jumlah] .db-item:last-of-type .db-art { width:100% }
+    .angka-proyek { grid-template-columns:1fr }
+    .gudang .db-cards .db-art { width:3rem }
+    .gudang .db-cards .db-item { padding:.45rem }
+}

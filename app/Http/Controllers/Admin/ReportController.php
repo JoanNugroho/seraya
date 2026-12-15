@@ -22,14 +22,15 @@ class ReportController extends Controller
         $status = $request->validate(['status' => ['nullable', Rule::enum(ReportStatus::class)]])['status'] ?? ReportStatus::Open->value;
 
         return view('admin.reports.index', [
-            'reports' => Report::with(['offer', 'reporter'])->where('status', $status)->latest()->paginate(25)->withQueryString(),
+            'counts' => Report::select('status')->selectRaw('COUNT(*) as total')->groupBy('status')->pluck('total', 'status'),
+            'reports' => Report::with(['offer.images', 'offer.category', 'reporter'])->where('status', $status)->latest()->orderByDesc('id')->paginate(25)->withQueryString(),
             'status' => ReportStatus::from($status),
         ]);
     }
 
     public function show(Report $report): View
     {
-        return view('admin.reports.show', ['report' => $report->load(['offer.provider', 'reporter', 'reviewer'])]);
+        return view('admin.reports.show', ['report' => $report->load(['offer.provider', 'offer.images', 'reporter', 'reviewer'])]);
     }
 
     public function resolve(ReviewReportRequest $request, Report $report): RedirectResponse

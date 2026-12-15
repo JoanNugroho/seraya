@@ -19,7 +19,7 @@
         <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap"></noscript>
         @vite(['resources/css/app.css', 'resources/js/aplikasi.js'])
     </head>
-    <body class="flex min-h-dvh flex-col">
+    <body data-seraya="v12" data-peran="{{ auth()->user()?->role->value }}" @class(['flex min-h-dvh flex-col', 'db-page' => request()->routeIs('buyer.*', 'provider.*', 'admin.*', 'marketplace.*'), 'koleksi' => request()->routeIs('admin.categories.*', 'admin.users.*', 'admin.reports.*', 'marketplace.*', 'buyer.needs.*', 'buyer.procurement.*', 'buyer.matching.*', 'provider.offers.*', 'provider.requests.*'), 'ruang' => request()->routeIs('buyer.*', 'provider.*')])>
         <a href="#konten" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-semibold">Langsung ke konten</a>
 
         <header class="sticky top-0 z-30 border-b border-garis bg-white/95 backdrop-blur">
@@ -34,10 +34,14 @@
                     </nav>
 
                     <div class="ml-auto hidden items-center gap-2 lg:flex">
-                        <a href="{{ route('profile.edit') }}" @if (request()->routeIs('profile.*')) aria-current="page" @endif
-                           class="nav-app flex min-h-12 flex-col justify-center rounded-2xl px-4 text-right leading-tight no-underline">
-                            <span class="text-base font-bold text-tinta">{{ auth()->user()->name }}</span>
+                        <a href="{{ route('profile.edit') }}" aria-label="Profil {{ auth()->user()->name }}, {{ auth()->user()->role->label() }}" @if (request()->routeIs('profile.*')) aria-current="page" @endif
+                           class="nav-app flex min-h-12 flex-col justify-center rounded-2xl px-2 xl:px-4 text-right leading-tight no-underline">
+                            @if (request()->routeIs('buyer.*', 'provider.*', 'admin.*', 'marketplace.*'))
+                                <span class="db-avatar" title="{{ auth()->user()->name }}">{{ mb_strtoupper(mb_substr(preg_replace('/^Data contoh – /u', '', auth()->user()->name),0,1)) }}</span>
+                            @else
+                            <span class="max-w-32 xl:max-w-64 truncate text-base font-bold text-tinta">{{ auth()->user()->name }}</span>
                             <span class="font-sans text-sm text-abu">{{ auth()->user()->role->label() }} · Profil</span>
+                            @endif
                         </a>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
@@ -64,7 +68,7 @@
                     <nav aria-label="Menu aplikasi" class="mx-auto w-[min(1180px,100%-32px)] py-3 font-nav">
                         <x-app.nav ponsel />
                         <div class="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-garis pt-3">
-                            <a href="{{ route('profile.edit') }}" class="flex min-h-12 flex-col justify-center no-underline">
+                            <a href="{{ route('profile.edit') }}" aria-label="Profil {{ auth()->user()->name }}, {{ auth()->user()->role->label() }}" class="flex min-h-12 flex-col justify-center no-underline">
                                 <span class="font-bold text-tinta">{{ auth()->user()->name }}</span>
                                 <span class="font-sans text-sm text-abu">{{ auth()->user()->role->label() }} · Profil</span>
                             </a>

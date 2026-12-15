@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Buyer;
 
+use App\Enums\ProcurementStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Procurement\StoreProcurementRequest;
 use App\Models\MatchBundle;
@@ -19,8 +20,16 @@ class ProcurementController extends Controller
 
     public function index(Request $request): View
     {
+        $filters = ProcurementStatus::options();
+        $status = $request->query('status');
+        $status = is_string($status) && isset($filters[$status]) ? $status : null;
+
         return view('buyer.procurement.index', [
-            'requests' => $request->user()->procurementRequests()->with('need')->withCount('items')->latest()->paginate(15),
+            'filters' => $filters,
+            'status' => $status,
+            'requests' => $request->user()->procurementRequests()->with(['need.category', 'items.provider'])
+                ->when($status, fn ($q) => $q->where('status', $status))
+                ->latest()->orderByDesc('id')->paginate(15)->withQueryString(),
         ]);
     }
 
@@ -28,7 +37,7 @@ class ProcurementController extends Controller
     {
         Gate::authorize('view', $procurement);
 
-        $procurement->load(['need', 'items.offer', 'items.provider']);
+        $procurement->load(['need', 'items.offer.images', 'items.offer.category', 'items.provider']);
 
         return view('buyer.procurement.show', [
             'procurement' => $procurement,

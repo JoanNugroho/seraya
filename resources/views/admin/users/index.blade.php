@@ -7,10 +7,10 @@
 @endphp
 
 @section('content')
-    <x-page-header judul="Pengguna" deskripsi="Cari akun, lalu buka detailnya untuk melihat aktivitas atau mengubah status akun." />
+    <x-page-header judul="Pengguna" deskripsi="Cari akun dan lihat aktivitasnya di SERAYA." />
 
     <form method="GET" action="{{ route('admin.users.index') }}" role="search" aria-label="Cari pengguna"
-        class="mb-6 grid gap-x-4 rounded-3xl bg-biru px-5 pt-5 pb-1 sm:px-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end">
+        class="saringan mb-6 grid gap-x-4 rounded-3xl px-5 pt-5 pb-1 sm:px-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end">
         <x-form.field name="q" type="search" label="Cari nama atau email" :value="$filters['q'] ?? null" autocomplete="off" />
         <x-form.select name="role" label="Peran" :options="$roles" :value="$filters['role'] ?? null" placeholder="Semua peran" />
         <x-form.select name="status" label="Status" :options="$statuses" :value="$filters['status'] ?? null" placeholder="Semua status" />
@@ -31,35 +31,51 @@
             Tidak ada pengguna yang cocok. Coba kata kunci lain atau hapus filter.
         </x-empty-state>
     @else
-        <x-card class="p-0! sm:p-0!">
-            <table class="tabel-responsif">
-                <caption class="sr-only">Daftar pengguna</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Nama</th>
-                        <th scope="col">Email</th>
-                        <th scope="col">Peran</th>
-                        <th scope="col">Status</th>
-                        <th scope="col">Lokasi</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($users as $user)
-                        <tr>
-                            <th scope="row" data-label="Nama">
-                                <a href="{{ route('admin.users.show', $user) }}" class="font-semibold text-teal">{{ $user->name }}</a>
-                            </th>
-                            <td data-label="Email" class="break-words">{{ Str::before($user->email, '@') }}@<wbr>{{ Str::after($user->email, '@') }}</td>
-                            <td data-label="Peran">{{ $user->role->label() }}</td>
-                            <td data-label="Status">
-                                <x-badge :status="$user->status" />
-                            </td>
-                            <td data-label="Lokasi">{{ $user->location ?? '-' }}</td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </x-card>
+        <ul class="rak anggota">
+            @foreach ($users as $user)
+                @php
+                    $profil = route('admin.users.show', $user);
+                    $inisial = Str::upper(Str::substr(preg_replace('/^Data contoh – /u', '', $user->name), 0, 1));
+                    $rincian = [
+                        'Email' => $user->email,
+                        'Lokasi' => $user->location,
+                        'Terdaftar' => $user->created_at?->format('d/m/Y'),
+                        'Status' => $user->status->label(),
+                    ];
+                @endphp
+                <li>
+                    <a class="kartu" href="{{ $profil }}" data-panel-kartu="akun-{{ $user->id }}">
+                        <div class="baris-anggota">
+                            <span class="inisial" aria-hidden="true">{{ $inisial }}</span>
+                            <span>{{ $user->role->label() }}</span>
+                            <x-badge :status="$user->status" />
+                        </div>
+                        <div class="isi-kartu">
+                            <h2>{{ $user->name }}</h2>
+                            <small>{{ $user->email }}</small>
+                            <div class="bawah-kartu">
+                                <span>{{ $user->location ?: 'Lokasi belum diisi' }}</span>
+                                <x-ikon nama="panah" />
+                            </div>
+                        </div>
+                    </a>
+                    <x-panel-kartu :id="'akun-'.$user->id" :judul="$user->name" :label="$user->role->label()" :rincian="$rincian">
+                        <x-slot:visual>
+                            <div class="panel-akun" aria-hidden="true"><span class="inisial">{{ $inisial }}</span></div>
+                        </x-slot:visual>
+                        <div class="panel-angka">
+                            <div>Penawaran<b>{{ $user->offers_count }}</b></div>
+                            <div>Kebutuhan<b>{{ $user->needs_count }}</b></div>
+                            <div>Permintaan masuk<b>{{ $user->incoming_request_items_count }}</b></div>
+                            <div>Permintaan diajukan<b>{{ $user->procurement_requests_count }}</b></div>
+                        </div>
+                        <x-slot:aksi>
+                            <x-button :href="$profil">Lihat detail akun <x-ikon nama="panah" /></x-button>
+                        </x-slot:aksi>
+                    </x-panel-kartu>
+                </li>
+            @endforeach
+        </ul>
         <div class="mt-8">{{ $users->links() }}</div>
     @endif
 @endsection

@@ -208,6 +208,7 @@
                                         <th scope="row" data-label="Penyedia" class="font-semibold">{{ $item->offer->provider->name }}</th>
                                         <td data-label="Material">
                                             <span>
+                                                <x-katalog.foto :offer="$item->offer" />
                                                 <a href="{{ route('marketplace.show', $item->offer) }}" class="font-semibold text-teal">{{ $item->offer->title }}</a>
                                                 @if (! empty($item->score_breakdown['catatan']))
                                                     <span class="mt-0.5 block text-[15px] text-abu">{{ implode(', ', $item->score_breakdown['catatan']) }}</span>

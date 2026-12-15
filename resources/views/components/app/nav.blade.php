@@ -8,6 +8,9 @@
     use App\Enums\UserRole;
 
     $user = auth()->user();
+    $icons = ['dashboard' => 'grid', 'provider.offers.index' => 'box', 'provider.requests.index' => 'inbox',
+        'buyer.needs.index' => 'clipboard', 'buyer.procurement.index' => 'inbox', 'marketplace.index' => 'box',
+        'admin.categories.index' => 'tag', 'admin.users.index' => 'users', 'admin.reports.index' => 'flag'];
 
     // label => [nama route, pola route yang membuat menu ini aktif]
     $menu = ['Dashboard' => ['dashboard', ['provider.dashboard', 'buyer.dashboard', 'admin.dashboard']]];
@@ -38,7 +41,12 @@
                    'nav-app flex min-h-12 items-center rounded-full px-4 font-bold tracking-[-0.01em] no-underline',
                    'text-[17px]' => ! $ponsel,
                    'text-lg' => $ponsel,
-               ])>{{ $label }}</a>
+               ])>
+                @if (request()->routeIs('buyer.*', 'provider.*', 'admin.*', 'marketplace.*'))
+                    <x-ikon :nama="$icons[$route]" ukuran="size-4" />
+                @endif
+                {{ $label }}
+            </a>
         </li>
     @endforeach
 </ul>

@@ -36,7 +36,7 @@ class MatchingController extends Controller
     {
         Gate::authorize('view', $run->need);
 
-        $run->load(['need.category', 'bundles.items.offer.provider']);
+        $run->load(['need.category', 'bundles.items.offer.provider', 'bundles.items.offer.category', 'bundles.items.offer.images']);
         $rematchFor = $run->matching_parameters['pencocokan_ulang']['permintaan_id'] ?? null;
 
         return view('matching.show', [

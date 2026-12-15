@@ -1,5 +1,13 @@
 @import 'tailwindcss';
 @import './akun.css';
+@import "./dashboard.css";
+@import "./koleksi.css";
+@import "./ruang.css";
+@import "./studio.css";
+@import "./peran.css";
+@import "./sampel.css";
+@import "./pola.css";
+@import "./koleksi-bahan.css";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

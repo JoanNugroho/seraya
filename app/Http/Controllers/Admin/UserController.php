@@ -28,6 +28,7 @@ class UserController extends Controller
         $like = fn (string $term) => '%'.addcslashes($term, '%_\\').'%';
 
         $users = User::query()
+            ->withCount(['offers', 'needs', 'procurementRequests', 'incomingRequestItems'])
             ->when($filters['q'] ?? null, fn (Builder $q, string $term) => $q->where(fn (Builder $w) => $w
                 ->where('name', 'like', $like($term))
                 ->orWhere('email', 'like', $like($term))))

@@ -1,44 +1,40 @@
-@extends('layouts.app')
+@extends('dashboard.index')
 
 @section('title', 'Dashboard pengrajin')
 
-@section('content')
-    <x-page-header judul="Dashboard pengrajin" deskripsi="Catat kebutuhan material, temukan paket pasokan, dan pantau permintaanmu.">
-        <x-slot:aksi>
-            <x-button :href="route('buyer.needs.create')">Buat kebutuhan</x-button>
-        </x-slot:aksi>
-    </x-page-header>
+@php
+    $action = 'Buat kebutuhan';
+    $target = route('buyer.needs.create');
+    $listTitle = 'Kebutuhan terbaru';
+    $listUrl = route('buyer.needs.index');
+    $stats = [
+        ['clipboard', 'Kebutuhan material', $jumlahKebutuhan, $listUrl],
+    ];
+    $chart = 'Permintaan terkirim';
+@endphp
 
-    <section aria-labelledby="ringkasan-judul" class="mb-8">
-        <h2 id="ringkasan-judul" class="sr-only">Ringkasan</h2>
-        <div class="grid gap-3 sm:grid-cols-2">
-            <x-stat label="Kebutuhan material" :nilai="$jumlahKebutuhan" :href="route('buyer.needs.index')" />
-            <x-stat label="Permintaan pengadaan" :nilai="$jumlahPermintaan" :href="route('buyer.procurement.index')" />
-        </div>
-    </section>
+@section('rows')
+    @forelse ($recent as $need)
+        <a class="baris-proyek" data-panel-kartu="butuh-{{ $need->id }}" href="{{ route('buyer.needs.show', $need) }}">
+            <x-contoh-kain :kategori="$need->category?->name" :indeks="$need->id" />
+            <span>{{ $need->title }}<small>{{ (float) $need->required_quantity }} {{ $need->unit->label() }} · {{ $need->created_at?->locale('id')->isoFormat('D MMM YYYY') }}</small></span>
+            <span class="db-pill" data-status="{{ $need->status->value }}">{{ $need->status->label() }}</span>
+            <x-ikon nama="panah" />
+        </a>
+        <x-kebutuhan-panel :need="$need" />
+    @empty
+        <p class="db-empty"><a href="{{ $target }}">Tulis kebutuhan material pertamamu</a> untuk menemukan kain yang sesuai.</p>
+    @endforelse
+@endsection
 
-    @if ($jumlahKebutuhan === 0)
-        <x-empty-state :aksi-href="route('buyer.needs.create')" aksi-label="Buat kebutuhan" class="mb-8">
-            Tulis kebutuhan material pertamamu. Kalau tidak ada satu penyedia yang punya cukup stok, SERAYA mencoba menggabungkan stok dari beberapa penyedia.
-        </x-empty-state>
+@section('tindak')
+    @if ($latestRequest)
+        <a class="db-tindak" href="{{ route('buyer.procurement.show', $latestRequest) }}">
+            <span>
+                <strong>Permintaan #{{ $latestRequest->id }} · {{ $latestRequest->status->label() }}</strong>
+                <small>{{ $latestRequest->accepted_count }} dari {{ $latestRequest->items_count }} penyedia sudah menerima</small>
+            </span>
+            <x-ikon nama="panah" />
+        </a>
     @endif
-
-    <x-card as="section" aria-labelledby="cara-judul">
-        <h2 id="cara-judul" class="text-2xl">Cara kerjanya</h2>
-        <ol class="mt-5 grid gap-5 sm:grid-cols-3">
-            @foreach ([
-                ['Tulis kebutuhan', 'Jumlah, satuan, dan spesifikasi. Tandai mana yang wajib dan mana yang boleh mendekati.'],
-                ['Jalankan Collective Fabric Matching', 'Sistem mencari kombinasi stok dari satu atau beberapa penyedia dengan algoritma berbasis aturan, bukan AI.'],
-                ['Ajukan permintaan', 'Pilih satu paket, kirim permintaan, lalu pantau jawaban tiap penyedia.'],
-            ] as [$judulLangkah, $isiLangkah])
-                <li class="flex gap-4">
-                    <span aria-hidden="true" class="flex size-10 flex-none items-center justify-center rounded-full bg-biru font-bold text-teal">{{ $loop->iteration }}</span>
-                    <div>
-                        <p class="font-semibold text-tinta">{{ $judulLangkah }}</p>
-                        <p class="mt-1 text-base text-abu">{{ $isiLangkah }}</p>
-                    </div>
-                </li>
-            @endforeach
-        </ol>
-    </x-card>
 @endsection
