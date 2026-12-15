@@ -18,6 +18,41 @@
     margin-bottom: 1rem;
 }
 
+/* Perca statis. Tepi kain tidak memotong area klik atau fokus. */
+.label-beranda {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: 3.75rem;
+    padding: .7rem 4.25rem .7rem 1.35rem;
+    color: var(--color-teal);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.perca-beranda {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    color: var(--color-biru);
+    filter: drop-shadow(0 2px 1px rgb(47 94 107 / .18));
+}
+
+.jarum-beranda {
+    position: absolute;
+    width: 3.75rem;
+    right: .85rem;
+    bottom: .45rem;
+}
+
+.label-beranda:is(:hover, :focus-visible) .perca-beranda {
+    color: var(--color-biru-tipis);
+}
+
 .kartu-akun {
     margin-block: auto;
     width: min(100%, 31rem);
@@ -81,7 +116,35 @@
     z-index: -1;
     inset: auto 0 0;
     height: 60vh;
-    background: url('/images/jahitan.svg?v=2') center bottom / 100% 100% no-repeat;
+    overflow: hidden;
+    --ayunan: 3vw;
+    --angkat: 12px;
+}
+
+/* Lebihkan tepi kain agar gerakan tidak membuka celah di sisi layar. */
+.alas-kain > div {
+    position: absolute;
+    inset: 0 -4vw -1rem;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.ombak-kotak {
+    background-image: url('/images/jahitan.svg?v=3');
+    --geser: var(--ayunan);
+    --periode: 16s;
+}
+
+.ombak-tenun {
+    background-image: url('/images/tenun.svg');
+    --geser: calc(-.75 * var(--ayunan));
+    --periode: 13s;
+}
+
+.ombak-denim {
+    background-image: url('/images/denim.svg');
+    --geser: calc(.4 * var(--ayunan));
+    --periode: 10s;
 }
 
 /* Lapisan terpisah menjaga proporsi alat jahit saat tinggi gelombang berubah. */
@@ -89,6 +152,8 @@
     content: "";
     position: absolute;
     inset: auto 0 12%;
+    --geser: calc(-.25 * var(--ayunan));
+    --periode: 13s;
     height: min(22.222vw, 75%);
     background: url('/images/alat-jahit.svg') center / contain no-repeat;
 }
@@ -143,6 +208,19 @@
 .kanan i:nth-child(4) { left: 26%; animation-delay: -1.5s; }
 
 @media (prefers-reduced-motion: no-preference) {
+    .alas-kain > div,
+    .alas-kain::after {
+        animation: ombak-kain var(--periode) ease-in-out infinite;
+    }
+
+    /* Titik tertinggi dan terendah bergantian di kiri dan kanan. */
+    @keyframes ombak-kain {
+        0%, 100% { transform: translateX(calc(-1 * var(--geser))); }
+        25% { transform: translateY(calc(-.5 * var(--angkat))) skewY(.28deg); }
+        50% { transform: translateX(var(--geser)); }
+        75% { transform: translateY(calc(.5 * var(--angkat))) skewY(-.28deg); }
+    }
+
     .latar-perca .perca i {
         top: 0;
         animation-name: perca-jatuh;
@@ -176,7 +254,12 @@
 
 @media (max-width: 52rem) {
     .halaman-akun { padding-top: .75rem; padding-bottom: 6.5rem; position: relative; }
-    .alas-kain { position: absolute; height: 60%; }
+    .alas-kain {
+        position: absolute;
+        height: 60%;
+        --ayunan: 1.5vw;
+        --angkat: 6px;
+    }
     .alas-kain::after { bottom: 0; }
     .menu-akun { margin-bottom: .75rem; }
     .kartu-akun { position: relative; padding-block: 1.5rem; border-radius: 1.5rem; }
