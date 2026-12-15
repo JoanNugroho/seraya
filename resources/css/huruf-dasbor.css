@@ -1,0 +1,202 @@
+/* Huruf lokal untuk tiga halaman utama. Berkas judul dimuat sesuai peran. */
+@font-face {
+    font-family: 'Source Sans 3';
+    src: url('../fonts/dashboard/source-sans-3.woff2') format('woff2');
+    font-weight: 200 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Bricolage Grotesque';
+    src: url('../fonts/dashboard/bricolage-grotesque.woff2') format('woff2');
+    font-weight: 200 800;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Zilla Slab';
+    src: url('../fonts/dashboard/zilla-slab.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Fraunces';
+    src: url('../fonts/dashboard/fraunces.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Lobster';
+    src: url('../fonts/dashboard/lobster.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+/* Hanya untuk sapaan dan tanggal dalam bahasa Indonesia. */
+@font-face {
+    font-family: 'Caveat';
+    src: url('../fonts/dashboard/caveat-600.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+}
+
+.dasbor {
+    --font-sans: 'Source Sans 3', 'Segoe UI', sans-serif;
+    --font-nav: var(--font-sans);
+    --catatan: 'Caveat', cursive;
+    font-family:var(--font-sans);
+    font-kerning:normal;
+    font-variant-numeric:lining-nums tabular-nums;
+}
+.dasbor[data-peran=admin] {
+    --font-serif:'Bricolage Grotesque', var(--font-sans);
+    --bobot-judul:685;
+    --jarak-judul:-.018em;
+}
+.dasbor[data-peran=provider] {
+    --font-serif:'Zilla Slab', Georgia, serif;
+    --bobot-judul:700;
+    --jarak-judul:-.018em;
+}
+.dasbor[data-peran=buyer] {
+    --font-serif:'Fraunces', Georgia, serif;
+    --bobot-judul:580;
+    --jarak-judul:-.023em;
+}
+.dasbor .db :is(h1,h2), .dasbor .db-detail .panel-isi h2 {
+    font-family:var(--font-serif);
+    font-weight:var(--bobot-judul);
+    letter-spacing:var(--jarak-judul);
+    font-variant-numeric:lining-nums proportional-nums;
+    text-wrap:balance;
+}
+.dasbor .db h1 { font-size:clamp(2.5rem,3.65vw,3.85rem); line-height:1.08 }
+.dasbor .db h2 { font-size:clamp(1.36rem,1.65vw,1.62rem); line-height:1.2 }
+.dasbor .db .cap-peran { font-size:.92rem; font-weight:690; line-height:1.3; letter-spacing:.09em }
+.dasbor .db .cap-peran time { font-size:1rem; text-transform:none; letter-spacing:0; font-weight:500 }
+.dasbor .db .db-heading a,.dasbor .db .db-action,.dasbor .nav-app { font-size:1.065rem; font-weight:650; line-height:1.3 }
+.dasbor .db :is(.db-row,.baris-toko,.baris-proyek,.lapor-admin,.hitung-proyek a,.peran-admin a,.tanda-toko a) { font-size:1.03rem; line-height:1.32 }
+.dasbor .db :is(.db-row,.baris-toko,.baris-proyek,.lapor-admin) { font-weight:640 }
+.dasbor .db :is(.db-row small,.db-row time,.baris-toko small,.baris-proyek small,.lapor-admin small,.lapor-admin time,.db-caption span,.db-pill,.rekap-toko dt) { font-size:.96rem; line-height:1.33 }
+.dasbor .db .db-pill { font-weight:640 }
+.dasbor .db .db-caption strong { font:650 1.05rem/1.28 var(--font-sans); letter-spacing:-.008em }
+.dasbor .db .db-caption b,.dasbor .db .label-stok { font:680 1rem/1.25 var(--font-sans) }
+
+/* Admin. Titik berat pada judul dan angka rekap. */
+.dasbor .kepala-admin h1 { position:relative; width:fit-content; font-weight:720; letter-spacing:-.032em }
+/* Sapuan benang di ujung judul mengikuti ukuran huruf. */
+.dasbor .kepala-admin h1::after {
+    content:""; position:absolute; right:0; bottom:-.2em; width:3.62em; height:.32em;
+    background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 181 16'%3E%3Cpath d='M2 13Q83 -2 163 8Q80 4 2 13Z' fill='%23c24e3d'/%3E%3Cpath d='M171 0Q171 7 180 8Q172 8 171 16Q170 8 162 8Q170 7 171 0' fill='%23c24e3d'/%3E%3C/svg%3E");
+}
+.dasbor .arus-admin h2 { font-size:1.33rem }
+.dasbor .jumlah-admin strong { font-family:var(--font-serif); font-weight:700; line-height:1.05 }
+.dasbor .minggu-admin > div,.dasbor .pekan-toko p,.dasbor .db .jawab-toko { font-size:1.04rem }
+.dasbor :is(.minggu-admin span,.minggu-admin ol,.pekan-toko ol) { font-size:.93rem }
+.dasbor .db :is(.kaki-admin a,.lapor-tenang a,.jumlah-admin a,.rak-admin > p,.riwayat-admin) { font-size:1rem }
+.dasbor .db .db-heading h2 b { font-size:.94rem; line-height:1 }
+
+/* Penyedia. Huruf papan toko dan tanggal di label persediaan. */
+/* Ikuti lebar kolom nama agar ilustrasi gulungan tetap punya ruang. */
+.dasbor .nama-toko { container-type:inline-size }
+.dasbor .db .nama-toko h1 {
+    width:fit-content; max-width:100%; position:relative;
+    font-family:'Lobster', Georgia, serif; font-weight:400;
+    font-size:clamp(1.7rem,20.5cqi,3.35rem); line-height:1.18;
+    color:#104e43; letter-spacing:normal; overflow-wrap:anywhere;
+}
+.dasbor .nama-toko h1::after {
+    content:""; position:absolute; right:0; bottom:-.25em;
+    width:min(55%,2.4em); height:.42em; pointer-events:none;
+    background:right center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 22%22%3E%3Cpath fill=%22none%22 stroke=%22%23bd4638%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 d=%22M2 16C32 4 70 8 90 14C114 21 112 2 102 4C90 6 98 24 124 8%22/%3E%3C/svg%3E");
+}
+.dasbor .tanda-toko time { font:600 1.52rem/1.13 var(--catatan); color:#624427 }
+.dasbor .db .tanda-toko b { font-weight:710; line-height:1.12 }
+.dasbor .db .etalase-toko .db-caption strong { font:700 1.27rem/1.16 var(--font-serif); letter-spacing:-.012em }
+.dasbor .rekap-toko .db-heading h3 { font:700 1.25rem/1.2 var(--font-serif) }
+.dasbor .pekan-toko h2 { font-size:1.32rem }
+
+/* Pengrajin. Aksen tulisan tangan hanya pada salam. */
+.dasbor .cari-proyek h1 { font-size:clamp(2.45rem,3.48vw,3.95rem); line-height:1.15; letter-spacing:-.03em }
+.dasbor .sapaan { font:600 1.23em/1 var(--catatan); color:#ab3e2e; letter-spacing:0 }
+.dasbor .db .db-gallery .db-item .db-caption strong { text-wrap:pretty }
+.dasbor[data-peran=buyer] .db .db-caption strong { font:590 1.16rem/1.23 var(--font-serif); letter-spacing:-.013em }
+.dasbor .db .hitung-proyek b { font:700 1.46rem/1.1 var(--font-sans) }
+.dasbor .cari-proyek label { font-size:1.22rem }
+.dasbor .db .buku-proyek .cara-cocok,.dasbor .tanpa-kiriman { font-size:1rem }
+
+@media(max-width:64rem) {
+    .dasbor .db h2 { font-size:1.34rem }
+    .dasbor .db .db-heading a,.dasbor .db .db-action { font-size:1rem }
+    .dasbor .db .tanda-toko a { font-size:.95rem }
+    .dasbor .tanda-toko time { font-size:1.3rem }
+}
+@media(max-width:47rem) {
+    .dasbor .db h1 { font-size:clamp(1.95rem,7.6vw,2.55rem) }
+    .dasbor .db .cap-peran { font-size:.78rem }
+    .dasbor .db .cap-peran time { font-size:.87rem }
+    .dasbor .db .cari-proyek h1 { font-size:clamp(1.5rem,6.6vw,2.45rem) }
+    .dasbor .sapaan { display:block; margin-bottom:.1em }
+    .dasbor .db .tanda-toko a { text-wrap:balance }
+    .dasbor .db .kepala-admin h1 { font-size:clamp(1.76rem,7.6vw,2.55rem) }
+    .dasbor .db .db-heading a,.dasbor .db .db-action,.dasbor .db .jawab-toko { font-size:.94rem }
+    .dasbor .db h2 { font-size:1.22rem }
+    .dasbor .db :is(.hitung-proyek a,.peran-admin a,.db-pill,.rekap-toko dt,.baris-toko small) { font-size:.87rem }
+    .dasbor .db .db-gallery .db-item .db-caption strong { font-size:1rem }
+    .dasbor .db .db-caption span,.dasbor .db .db-caption b,.dasbor .db .label-stok { font-size:.9rem }
+}
+
+@media(max-width:23rem) {
+    .dasbor .db .nama-toko .db-action { padding-inline:.6rem; font-size:.9rem }
+    .dasbor .nama-toko .db-action span { display:none }
+    .dasbor .db .cari-proyek h1 { font-size:1.4rem }
+}
+
+/* Potongan tekstil di dalam inisial dan di atas batang i. */
+.judul-perca {
+    --kain:#1a5465;
+    --serat:#70bdc8;
+    --sambung:#c44a32;
+    --dasar-perca:#be392a;
+    --pusat-i:50%;
+    --atas-i:.14em;
+}
+.nama-toko .judul-perca {
+    --kain:#0b5343;
+    --serat:#7eb797;
+    --sambung:#bd452e;
+    --pusat-i:83%;
+    --atas-i:.222em;
+}
+.cari-proyek .judul-perca {
+    --kain:#8a3928;
+    --serat:#ffb552;
+    --sambung:#255f64;
+    --dasar-perca:#095457;
+    --atas-i:.183em;
+}
+@supports (background-clip:text) {
+    .judul-perca .inisial-kain {
+        background:
+            repeating-linear-gradient(90deg,transparent 0 .07em,#fff4 .07em .105em),
+            repeating-linear-gradient(0deg,transparent 0 .07em,#fff4 .07em .105em),
+            linear-gradient(155deg,var(--kain) 52%,var(--serat) 52% 54%,var(--sambung) 54% 73%,var(--kain) 73%);
+        background-clip:text;
+        color:transparent;
+        -webkit-text-stroke:.009em var(--kain);
+    }
+}
+.judul-perca .titik-kain { position:relative }
+.nama-toko .ujung-kain { margin-inline-end:.15em }
+.judul-perca .titik-kain::after {
+    content:""; position:absolute; top:var(--atas-i); left:var(--pusat-i);
+    width:.26em; height:.24em; pointer-events:none;
+    transform:translateX(-50%) rotate(-14deg);
+    background:
+        repeating-linear-gradient(90deg,transparent 0 20%,#fff8 20% 40%),
+        repeating-linear-gradient(0deg,transparent 0 20%,#fff8 20% 40%),
+        var(--dasar-perca);
+    clip-path:polygon(0 5%,28% 8%,55% 0,74% 7%,100% 3%,95% 34%,100% 65%,90% 99%,59% 94%,28% 100%,2% 92%,6% 62%,0 43%);
+    box-shadow:inset 0 0 0 .018em var(--dasar-perca);
+}
+@media (forced-colors:active) {
+    .judul-perca .inisial-kain { color:CanvasText; -webkit-text-stroke:0 }
+    .judul-perca .titik-kain::after { display:none }
+}

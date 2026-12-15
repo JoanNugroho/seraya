@@ -1,11 +1,11 @@
 <header class="kepala-admin">
     <div>
-        <p class="cap-peran">Administrator <span>·</span> {{ $tanggal }}</p>
-        <h1>Ringkasan platform</h1>
+        <p class="cap-peran">Administrator <span>·</span> <time datetime="{{ today()->toDateString() }}">{{ $tanggal }}</time></p>
+        @include('dashboard.judul', ['judul' => 'Ringkasan platform'])
     </div>
     <a class="db-action" href="{{ route('admin.categories.index') }}"><x-ikon nama="tag" /> Kelola kategori</a>
 </header>
-<div class="buku-admin">
+<div class="buku-admin buku-ringkas">
     @include('dashboard.metrics')
     <section @class(['antri-admin', 'ada-aduan' => $reportsOpen])>
         <div class="db-heading">
