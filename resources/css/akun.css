@@ -1,0 +1,211 @@
+/* Halaman masuk dan daftar */
+.halaman-akun {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 1.25rem clamp(1rem, 3vw, 3.5rem) 5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.menu-akun {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.jeda-perca {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: white;
+    border: 1px solid var(--color-garis);
+    color: var(--color-teal);
+    cursor: pointer;
+}
+
+.jeda-perca:hover { background: var(--color-biru-tipis); }
+.jeda-perca:focus-within { outline: 3px solid var(--color-teal); }
+
+.kartu-akun {
+    margin-block: auto;
+    width: min(100%, 31rem);
+    background: white;
+    padding: 2rem clamp(1.25rem, 4vw, 2.75rem);
+    border: 1px solid color-mix(in srgb, var(--color-teal) 12%, transparent);
+    border-radius: 2rem;
+    box-shadow: 0 16px 50px -18px rgb(47 94 107 / 18%), 0 3px 8px rgb(47 94 107 / 4%);
+}
+
+.kartu-daftar { width: min(100%, 42rem); }
+.kartu-daftar h1 { margin-bottom: 1.25rem; }
+.kartu-akun h1 { font-size: clamp(1.65rem, 4vw, 2rem); text-wrap: balance; }
+.kartu-akun p a {
+    color: var(--color-teal);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.kartu-akun label > .font-normal { display: none; }
+.kartu-akun input:not([type="checkbox"], [type="radio"]) {
+    min-height: 3.25rem;
+    font-size: 1rem;
+    border-width: 1.5px;
+}
+
+.kartu-akun input:not([type="checkbox"], [type="radio"]):focus {
+    outline: 3px solid var(--color-biru-tipis);
+    outline-offset: 0;
+    border-color: var(--color-teal);
+}
+
+.kartu-akun input::placeholder { color: var(--color-abu); }
+.kartu-akun input[type="checkbox"] { width: 1.2rem; height: 1.2rem; }
+.kartu-akun button[type="submit"] { cursor: pointer; font-weight: 700; }
+.kartu-akun [id$="-hint"] { font-size: .875rem; line-height: 1.4; }
+
+/* Seluruh ilustrasi berada di belakang formulir. */
+.latar-perca {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+    top: 4.75rem;
+}
+
+.alas-kain {
+    position: fixed;
+    pointer-events: none;
+    z-index: -1;
+    inset: auto 0 0;
+    height: min(40vh, 23vw);
+    background: url('/images/jahitan.svg') center bottom / 100% 100% no-repeat;
+}
+
+.perca {
+    position: absolute;
+    inset-block: 0;
+    width: min(32vw, max(12vw, (100vw - 32rem) / 2));
+    --jatuh: 100vh;
+    --ayun: 1.5vw;
+}
+
+.kiri { left: 0; }
+.kanan { right: 0; transform: scaleX(-1); }
+
+/* Gerigi potongan, lipatan dan motif dicat sekali. Hanya transform yang bergerak. */
+.perca i {
+    position: absolute;
+    width: clamp(2rem, 4.8vw, 5rem);
+    aspect-ratio: 1.18;
+    clip-path: polygon(0 4%, 14% 8%, 23% 4%, 32% 9%, 44% 5%, 55% 8%, 67% 4%, 77% 7%, 89% 3%, 100% 5%, 96% 31%, 99% 58%, 95% 80%, 79% 98%, 66% 94%, 53% 99%, 40% 94%, 30% 99%, 19% 95%, 5% 98%, 7% 70%, 3% 42%);
+    transform: rotate(var(--sudut));
+}
+
+.perca i::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(137deg, transparent 79%, rgb(34 49 47 / .22) 80%, rgb(255 255 255 / .8) 82%),
+        linear-gradient(105deg, transparent 24%, rgb(255 255 255 / .28) 40%, rgb(34 49 47 / .08) 65%, transparent);
+}
+
+.perca .kotak-merah {
+    background-color: var(--color-krem);
+    background-image: linear-gradient(90deg, color-mix(in srgb, var(--color-merah) 55%, transparent) 50%, transparent 50%),
+                      linear-gradient(color-mix(in srgb, var(--color-merah) 55%, transparent) 50%, transparent 50%);
+    background-size: 14px 14px;
+}
+
+.perca .polkadot {
+    background: radial-gradient(circle, var(--color-krem) 1.8px, transparent 2px) 0 0 / 11px 11px var(--color-merah);
+}
+
+.perca i:nth-child(1) { left: 26%; top: 17%; --sudut: -24deg; animation-delay: -4s; }
+.perca i:nth-child(2) { left: 65%; top: 35%; --sudut: 32deg; width: clamp(1.6rem, 3.6vw, 4rem); animation-delay: -8s; }
+.perca i:nth-child(3) { left: 9%; top: 48%; --sudut: 22deg; width: clamp(1.6rem, 3.9vw, 4rem); animation-delay: -11s; }
+.perca i:nth-child(4) { left: 51%; top: 60%; --sudut: -31deg; width: clamp(1.5rem, 3vw, 3rem); animation-delay: -14s; }
+.kanan i:nth-child(1) { left: 42%; animation-delay: -5s; }
+.kanan i:nth-child(2) { left: 12%; animation-delay: -9s; }
+.kanan i:nth-child(3) { left: 61%; animation-delay: -13s; }
+.kanan i:nth-child(4) { left: 26%; animation-delay: -16s; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .latar-perca .perca i {
+        top: 0;
+        animation-name: perca-jatuh;
+        animation-duration: 18s;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+    }
+
+    .halaman-akun:has(.jeda-perca input:checked) .perca i,
+    .halaman-akun:has(input[type="password"]:focus) .perca i {
+        animation-play-state: paused;
+    }
+
+    @keyframes perca-jatuh {
+        0%   { transform: translate(0, -120%) rotate(var(--sudut)); }
+        25%  { transform: translate(var(--ayun), calc(var(--jatuh) * .2)) rotate(calc(var(--sudut) + 48deg)) rotateX(40deg); }
+        50%  { transform: translate(calc(-1 * var(--ayun)), calc(var(--jatuh) * .49)) rotate(calc(var(--sudut) - 12deg)) rotateY(44deg); }
+        75%  { transform: translate(var(--ayun), calc(var(--jatuh) * .78)) rotate(calc(var(--sudut) + 60deg)) rotateX(32deg); }
+        100% { transform: translate(0, var(--jatuh)) rotate(calc(var(--sudut) + 130deg)); }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jeda-perca { display: none; }
+}
+
+@media (min-width: 71rem) {
+    .menu-akun {
+        position: absolute;
+        top: 1.25rem;
+        width: calc(100% - 6vw);
+    }
+    .halaman-akun { padding-block: 1rem; }
+    .kartu-daftar { padding-block: 1.25rem; }
+    .kartu-daftar h1 { margin-block: .75rem 1rem; }
+    .kartu-daftar form > fieldset,
+    .kartu-daftar form > div > div { margin-bottom: 1rem; }
+    .kartu-daftar > p:last-child { margin-top: 1rem; }
+}
+
+@media (max-width: 52rem) {
+    .halaman-akun { padding-top: .75rem; padding-bottom: 6.5rem; position: relative; }
+    .alas-kain { position: absolute; height: clamp(6rem, 23vw, 12rem); }
+    .menu-akun { margin-bottom: .75rem; }
+    .kartu-akun { position: relative; padding-block: 1.5rem; border-radius: 1.5rem; }
+
+    /* Pada layar sempit, perca hanya melintas di kedua sisi logo. */
+    .latar-perca {
+        position: absolute;
+        inset: 0 0 auto;
+        z-index: 0;
+        height: 5.25rem;
+        border-radius: inherit;
+        mask-image: linear-gradient(transparent, black 20% 74%, transparent);
+    }
+
+    .perca {
+        --jatuh: 5.5rem;
+        --ayun: .4rem;
+        width: calc(50% - 4.5rem);
+    }
+    .latar-perca .perca i { width: min(32%, 2rem); }
+    .perca i:nth-child(even) { display: none; }
+    .latar-perca i:nth-child(1) { left: 45%; animation-duration: 8s; animation-delay: -2s; }
+    .latar-perca i:nth-child(3) { left: 12%; animation-duration: 8s; animation-delay: -6s; }
+    .kanan i:nth-child(1) { animation-delay: -4s; }
+    .kanan i:nth-child(3) { animation-delay: -.65s; }
+}

@@ -1,25 +1,24 @@
-@extends('layouts.app')
+<x-auth.kerangka halaman="Masuk" judul="Selamat datang kembali!" deskripsi="Masuk ke akun SERAYA kamu.">
+    @if ($errors->any())
+        <p role="alert" class="sr-only">{{ $errors->first() }}</p>
+    @endif
 
-@section('title', 'Masuk')
+    <form method="POST" action="{{ route('login') }}" novalidate>
+        @csrf
+        <x-form.field name="email" label="Email" type="email" autocomplete="email" placeholder="nama@email.com" required>
+            <x-slot:awalan>
+                <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="4"/><path d="m3 6 8 6a2 2 0 0 0 2 0l8-6"/>
+                </svg>
+            </x-slot:awalan>
+        </x-form.field>
+        <x-form.password name="password" label="Password" required autocomplete="current-password" placeholder="Password kamu" />
+        <x-form.checkbox name="remember" label="Ingat saya di perangkat ini" class="-mt-3" />
 
-@section('content')
-    <x-auth.kerangka judul="Masuk" deskripsi="Masuk untuk mengelola material, kebutuhan, atau permintaan pengadaanmu.">
-        @if ($errors->any())
-            <x-alert jenis="error" class="mb-6">{{ $errors->first() }}</x-alert>
-        @endif
+        <x-button type="submit" class="w-full">Masuk <x-ikon nama="panah" ukuran="size-4" /></x-button>
+    </form>
 
-        <form method="POST" action="{{ route('login') }}" novalidate>
-            @csrf
-            <x-form.field name="email" label="Email" type="email" required autocomplete="email" autofocus />
-            <x-form.password name="password" label="Password" required autocomplete="current-password" />
-
-            <x-form.checkbox name="remember" label="Ingat saya di perangkat ini" class="mb-6" />
-
-            <x-button type="submit" class="w-full sm:w-auto">Masuk</x-button>
-        </form>
-
-        <x-slot:bawah>
-            Belum punya akun? <a href="{{ route('register') }}" class="font-semibold text-teal">Daftar sebagai penyedia atau pengrajin</a>
-        </x-slot:bawah>
-    </x-auth.kerangka>
-@endsection
+    <x-slot:bawah>
+        Belum punya akun? <a href="{{ route('register') }}">Daftar sekarang</a>
+    </x-slot:bawah>
+</x-auth.kerangka>

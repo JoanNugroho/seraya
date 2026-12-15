@@ -57,11 +57,11 @@ document.querySelectorAll('[data-tampilkan-password]').forEach((tombol) => {
     const input = document.getElementById(tombol.getAttribute('aria-controls'));
     if (!input) return;
 
+    tombol.classList.replace('hidden', 'grid');
     tombol.addEventListener('click', () => {
         const tampil = input.type === 'password';
         input.type = tampil ? 'text' : 'password';
         tombol.setAttribute('aria-pressed', String(tampil));
-        tombol.firstChild.textContent = tampil ? 'Sembunyikan' : 'Tampilkan';
     });
 });
 
