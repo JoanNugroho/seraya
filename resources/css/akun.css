@@ -15,24 +15,8 @@
     width: 100%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     margin-bottom: 1rem;
 }
-
-.jeda-perca {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    background: white;
-    border: 1px solid var(--color-garis);
-    color: var(--color-teal);
-    cursor: pointer;
-}
-
-.jeda-perca:hover { background: var(--color-biru-tipis); }
-.jeda-perca:focus-within { outline: 3px solid var(--color-teal); }
 
 .kartu-akun {
     margin-block: auto;
@@ -44,8 +28,17 @@
     box-shadow: 0 16px 50px -18px rgb(47 94 107 / 18%), 0 3px 8px rgb(47 94 107 / 4%);
 }
 
-.kartu-daftar { width: min(100%, 42rem); }
-.kartu-daftar h1 { margin-bottom: 1.25rem; }
+.kartu-daftar {
+    width: min(100%, 39rem);
+    padding: 1.25rem clamp(1rem, 3vw, 2rem);
+}
+.kartu-daftar h1 { margin-block: .65rem 1rem; }
+.kartu-daftar > p:last-child { margin-top: .875rem; }
+.isian-daftar > div { margin-bottom: .75rem; }
+.isian-daftar label { margin-bottom: .25rem; }
+.kartu-daftar .isian-daftar input[name] { min-height: 3rem; }
+.isian-daftar #phone-hint { display: none; }
+.isian-daftar div:focus-within > #phone-hint { display: block; }
 .kartu-akun h1 { font-size: clamp(1.65rem, 4vw, 2rem); text-wrap: balance; }
 .kartu-akun p a {
     color: var(--color-teal);
@@ -149,7 +142,6 @@
         animation-iteration-count: infinite;
     }
 
-    .halaman-akun:has(.jeda-perca input:checked) .perca i,
     .halaman-akun:has(input[type="password"]:focus) .perca i {
         animation-play-state: paused;
     }
@@ -163,9 +155,6 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .jeda-perca { display: none; }
-}
 
 @media (min-width: 71rem) {
     .menu-akun {
@@ -174,11 +163,6 @@
         width: calc(100% - 6vw);
     }
     .halaman-akun { padding-block: 1rem; }
-    .kartu-daftar { padding-block: 1.25rem; }
-    .kartu-daftar h1 { margin-block: .75rem 1rem; }
-    .kartu-daftar form > fieldset,
-    .kartu-daftar form > div > div { margin-bottom: 1rem; }
-    .kartu-daftar > p:last-child { margin-top: 1rem; }
 }
 
 @media (max-width: 52rem) {
