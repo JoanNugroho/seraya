@@ -1,0 +1,100 @@
+/* Satu ukuran label untuk semua menu penyedia. */
+body.db-page[data-peran=provider] {
+    --lebar-studio:min(81rem,100% - clamp(2rem,7vw,8rem));
+    --color-krem:#faf7ef;
+    --gerak:cubic-bezier(.2,.78,.22,1);
+}
+body[data-peran=provider].db-page > header {background:#faf7ef}
+body.db-page[data-peran=provider] > header nav[aria-label] a.nav-app {
+    font:620 1rem/1.25 'Bricolage Grotesque',sans-serif;
+    border-radius:.55rem; min-height:3rem; padding:.6rem 1rem;
+    transform:none; outline:1px dashed transparent; outline-offset:-5px;
+    gap:.5rem; letter-spacing:-.01em; color:#183f37; background:transparent;
+}
+body.db-page[data-peran=provider] > header .nav-app::after {display:none}
+body.db-page[data-peran=provider] > header nav[aria-label] a.nav-app:is(:hover,:focus-visible) {
+    background:#deece2; outline-color:#699687;
+}
+body.db-page[data-peran=provider] > header nav[aria-label] a.nav-app:is([aria-current],:active,[data-sentuhan]) {
+    background:#174f42; color:white; outline-color:#ffffffa6;
+}
+body.db-page[data-peran=provider] > header nav[aria-label] a.nav-app:focus-visible {box-shadow:0 0 0 3px #c47642}
+body.db-page[data-peran=provider] > header nav[aria-label] a.nav-app svg {height:1.1rem;width:1.1rem}
+body.db-page[data-peran=provider] > header > div:first-child {font-family:'Bricolage Grotesque',sans-serif}
+body.db-page[data-peran=provider] > header button {font:620 1rem 'Bricolage Grotesque',sans-serif}
+@media(min-width:64rem) and (max-width:74rem) {
+    body.db-page[data-peran=provider] > header nav[aria-label] a.nav-app {padding-inline:.65rem;font-size:.94rem}
+}
+/* Satu contoh kain tetap selebar satu kolom. */
+body[data-peran=provider] .rak.inventaris {
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));
+    gap:1.65rem;align-items:stretch;
+}
+body[data-peran=provider] .rak.inventaris > li {
+    grid-column:auto;min-width:0;width:100%;max-width:23rem;justify-self:start;
+}
+body[data-peran=provider] .rak.inventaris .kartu {
+    display:flex;flex-direction:column;align-items:stretch;gap:0;
+    background:#fffef9;padding:.7rem;border-radius:1.15rem;
+    border:1px solid #d7e1d6;min-height:100%;height:auto;
+    box-shadow:0 4px 12px #26443708;
+}
+body[data-peran=provider] .rak.inventaris .foto-kain {
+    width:100%;height:auto;aspect-ratio:1.63;align-self:start;overflow:hidden;
+    border-radius:.75rem .75rem 0 0;mask:var(--potongan,none);
+}
+.rak.inventaris .foto-kain::after {content:'';position:absolute;inset:.5rem .5rem .9rem;border:1px dashed #ffffffd9;border-radius:.45rem .45rem 0 0;pointer-events:none}
+body[data-peran=provider] .inventaris .kartu .isi-kartu {padding:.9rem .5rem .4rem;flex:1;gap:.65rem;min-width:0}
+body[data-peran=provider] .inventaris .kartu h2 {font:590 1.31rem/1.22 Fraunces,Georgia,serif;letter-spacing:-.025em;color:#174f42;overflow-wrap:anywhere}
+body[data-peran=provider] .inventaris .kartu :is(.meta-rak,.bawah-kartu,small) {color:#36584b;font-family:'Bricolage Grotesque',sans-serif}
+body[data-peran=provider] .inventaris .bawah-kartu {margin-top:auto;border-color:#aac5b5}
+body[data-peran=provider] .inventaris .bawah-kartu strong {color:#9b4026}
+@media(max-width:42rem){body[data-peran=provider] .rak.inventaris > li {justify-self:center}}
+/* Gerak singkat untuk kartu dan tombol. */
+.db-page[data-peran=provider] :is(.kartu,.baris-toko,.nav-app,.baris-filter a,.pita-kain a,.angka-kain a,.perca-status div,.pekan-jahit li,.lembar-stok,.tambah-kain,.db-avatar,button,main a.rounded-full,main summary) {
+    transition:transform .27s var(--gerak),box-shadow .25s,background-color .2s,color .2s,outline-color .2s;
+}
+.db-page .kartu :is(.foto-kain img,h2 svg),.db-page .nav-app svg,.db-page .perca-status div::after,.db-page .lembar-stok .rol-kain img {
+    transition:transform .42s var(--gerak);
+}
+.db-page .kartu .bawah-kartu {position:relative}
+.db-page .kartu .bawah-kartu::before {
+    content:'';position:absolute;inset:-2px 0 auto;height:2px;
+    background:repeating-linear-gradient(90deg,#b5442b 0 6px,transparent 6px 10px);
+    transform:scaleX(0);transform-origin:left;transition:transform .42s var(--gerak);
+}
+.db-page .kartu:is(:focus-visible,[data-sentuhan],:active) .bawah-kartu::before {transform:scaleX(1)}
+@media(hover:hover) and (pointer:fine) {
+    .db-page .kartu:hover .bawah-kartu::before {transform:scaleX(1)}
+}
+@media(prefers-reduced-motion:no-preference) {
+    @media(hover:hover) and (pointer:fine) {
+        body.db-page[data-peran=provider] main .kartu:hover:not(:active):not([data-sentuhan]) {
+            transform:translateY(-6px);box-shadow:0 12px 22px #123d3126,0 0 0 1px #8ab29f;
+        }
+        .db-page .kartu:hover .foto-kain img {transform:scale(1.09)}
+        .db-page .kartu:hover h2 svg {transform:rotate(-45deg) scale(1.13)}
+        .db-page .nav-app:hover svg {transform:translateY(-2px) rotate(-10deg)}
+        .db-page .lembar-stok:hover .rol-kain img {transform:translateY(-3px) rotate(2deg)}
+        .db-page .perca-status div:hover::after {transform:rotate(115deg)}
+        body.db-page main :is(.baris-filter a,.pita-kain a,.perca-status div,.pekan-jahit li,.angka-kain a,.tambah-kain,a.rounded-full):hover {transform:translateY(-3px)}
+    }
+    body.db-page[data-peran=provider] :is(.kartu,.baris-toko,.baris-filter a,.pita-kain a,.angka-kain a,.perca-status div,.pekan-jahit li,.lembar-stok,.tambah-kain,.db-avatar,button,main a.rounded-full,main summary):is(:active,[data-sentuhan]),
+    body.db-page[data-peran=provider] > header nav[aria-label] a.nav-app:is(:active,[data-sentuhan]) {
+        transform:scale(.965);transition-duration:80ms;
+    }
+    .db-page .kartu:is(:active,[data-sentuhan]) .foto-kain img {transform:scale(1.13);transition-duration:120ms}
+}
+@media(prefers-reduced-motion:reduce) {
+    body.db-page[data-peran=provider] :is(.kartu,.kartu *,.nav-app,.nav-app svg,.baris-toko,.baris-filter a,.pita-kain a,.angka-kain a,.perca-status div,.pekan-jahit li,.lembar-stok,.tambah-kain,.db-avatar,button,main a.rounded-full,main summary),.db-page .kartu .bawah-kartu::before {transition:none}
+}
+body.db-page[data-peran=provider] > header nav[aria-label] a.nav-app[aria-current] {
+    border-radius:.55rem; rotate:0deg;
+}
+@media(prefers-reduced-motion:no-preference) {
+    .meja-jahit :is(.buku-pesan,.lembar-stok,.saringan) {transition:box-shadow .28s ease}
+    .meja-jahit .buku-pesan:is(:hover,:focus-within),.meja-jahit .lembar-stok:is(:hover,:focus-within),.rak-katalog .saringan:is(:hover,:focus-within) {
+        box-shadow:0 5px 0 -2px #dedbca,0 14px 28px #154a3921;
+    }
+    .meja-jahit .pekan-jahit li:is(:hover,[data-sentuhan]) span {box-shadow:0 3px 9px #154a3938}
+}
