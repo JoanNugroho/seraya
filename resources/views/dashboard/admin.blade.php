@@ -6,12 +6,12 @@
         @include('dashboard.judul', ['judul' => 'Ringkasan platform'])
     </div>
     <div class="aksi-admin">
-        <a class="buka-rincian" href="#rincian"><x-ikon nama="clipboard" /> Lihat rincian
-            <svg class="kelim-aksi" aria-hidden="true" focusable="false"><rect width="100%" height="100%" rx="3"/></svg>
-        </a>
-        <a class="db-action" href="{{ route('admin.categories.index') }}"><x-ikon nama="tag" /> Kelola kategori
-            <svg class="kelim-aksi" aria-hidden="true" focusable="false"><rect width="100%" height="100%" rx="3"/></svg>
-        </a>
+        <x-aksi-kain class="buka-rincian" href="#rincian">
+            <x-ikon nama="clipboard" /> Lihat rincian
+        </x-aksi-kain>
+        <x-aksi-kain class="db-action" :href="route('admin.categories.index')">
+            <x-ikon nama="tag" /> Kelola kategori
+        </x-aksi-kain>
     </div>
 </header>
 <div class="buku-admin buku-ringkas">

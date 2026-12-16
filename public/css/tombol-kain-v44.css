@@ -1,0 +1,254 @@
+/* Hanya dimuat oleh layout aplikasi untuk pengguna yang sudah masuk.
+   Tombol judul V41 dan V43 memakai kelim SVG sendiri. */
+body[data-peran=admin] {
+    --kain-pekat:#184b56; --kain-muda:#e6f3f3; --kain-tinta:#123e48;
+    --kain-corak:#28798613; --kain-benang:#c0e4db;
+}
+body[data-peran=buyer] {
+    --kain-pekat:#973522; --kain-muda:#fff2e6; --kain-tinta:#802e1e;
+    --kain-corak:#b74e2813; --kain-benang:#ffe0ae;
+}
+body[data-peran=provider] {
+    --kain-pekat:#105748; --kain-muda:#e5f5eb; --kain-tinta:#104a3e;
+    --kain-corak:#16714b14; --kain-benang:#bcead2;
+}
+
+/* Satu lapisan menggantikan bentuk pil dari tema lama, tanpa mengubah
+   display atau visibility kontrol yang dikelola oleh formulir dan dialog. */
+@layer tombol-seraya {
+    body[data-peran] :where(
+        [data-kain], button, nav .nav-app, .baris-filter a, .pita-kain a,
+        .hitung-proyek a, .unit-kain input + span, .contoh-jenis input + span,
+        .buat-kebutuhan, [data-batal], .aksi-jawaban summary, .ke-katalog,
+        .pola > header a, main a.inline-flex.min-h-12, [aria-label="Filter aktif"] a,
+        nav[aria-label="Navigasi halaman"] :is(a,span[aria-current],span[aria-disabled]),
+        .db-gallery nav a, .peran-admin a, nav[aria-label="Menu bawah"] a
+    ):not(.aksi-kain) {
+        --tk-dasar:var(--kain-muda);
+        --tk-corak:var(--kain-corak);
+        --tk-teks:var(--kain-tinta);
+        --tk-jahit:color-mix(in srgb,var(--kain-pekat) 70%,transparent);
+        --tk-tepi:7px;
+        --tk-jarak:5px;
+        position:relative !important;
+        isolation:isolate;
+        background:transparent !important;
+        border-color:transparent !important;
+        border-radius:.28rem !important;
+        box-shadow:none !important;
+        outline:none !important;
+        color:var(--tk-teks) !important;
+        text-decoration:none !important;
+        max-width:100%;
+        touch-action:manipulation;
+        transform:none !important;
+
+        /* Lapisan bawah dipotong, sedangkan bidang klik tetap utuh. */
+        &::before, &::after {
+            content:"" !important; display:block !important; position:absolute !important;
+            pointer-events:none; margin:0 !important; border:0 !important;
+            width:auto !important; height:auto !important; transform:none !important;
+            opacity:1 !important; transition:none !important;
+        }
+        &::before {
+            z-index:-2; inset:0 !important; border-radius:inherit !important;
+            background:
+                repeating-linear-gradient(125deg,#ffffff0d 0 1px,transparent 1px 3px),
+                repeating-linear-gradient(0deg,var(--tk-corak) 0 7px,transparent 7px 14px),
+                repeating-linear-gradient(90deg,var(--tk-corak) 0 7px,transparent 7px 14px),
+                var(--tk-dasar) !important;
+            box-shadow:inset 0 1px 1px #ffffff38,inset 0 -1px 1px #143a4025;
+            mask:linear-gradient(black 0 0) center / calc(100% - 8px) 100% no-repeat,
+                 conic-gradient(from 45deg at left center,black 90deg,transparent 0) left / 5px 8px repeat-y,
+                 conic-gradient(from 225deg at right center,black 90deg,transparent 0) right / 5px 8px repeat-y;
+        }
+        &::after {
+            z-index:-1;inset:var(--tk-jarak) var(--tk-tepi) !important;
+            border-radius:2px !important;
+            --tk-lintang:linear-gradient(90deg,var(--tk-jahit) 55%,transparent 55%);
+            --tk-bujur:linear-gradient(var(--tk-jahit) 55%,transparent 55%);
+            background-color:transparent !important;
+            background-image:var(--tk-lintang),var(--tk-bujur),var(--tk-lintang),var(--tk-bujur) !important;
+            background-size:8px 1px,1px 8px,8px 1px,1px 8px !important;
+            background-repeat:repeat-x,repeat-y,repeat-x,repeat-y !important;
+            background-position:0 0,100% 0,100% 100%,0 100%;
+        }
+        &:where(input:checked + span,[data-kain=utama],[aria-current],[aria-expanded=true],[data-lanjut],
+             .aksi-pola button[type=submit],.buat-kebutuhan,.studio-karya form button) {
+            --tk-dasar:var(--kain-pekat); --tk-teks:#fff; --tk-corak:#ffffff0e; --tk-jahit:var(--kain-benang);
+        }
+        &:is([data-peringatan],[form^="hapus-"],.text-merah-tombol,.aksi-jawaban summary) {
+            --tk-dasar:#ffebe6; --tk-corak:#b0241912; --tk-teks:#92281c; --tk-jahit:#b44539;
+        }
+        &:is(:disabled,[aria-disabled=true]) {opacity:.52;cursor:not-allowed}
+        &:is(:focus-visible,input:focus-visible + span) {outline:3px solid var(--kain-pekat) !important;outline-offset:3px !important}
+        &:is(a,button,summary):not(:disabled) {
+            &:active {filter:brightness(.91)}
+            @media (prefers-reduced-motion:no-preference) {
+                transition:translate .17s,scale .14s !important;
+                @media (hover:hover) and (pointer:fine) {
+                    /* Menu atas tetap memakai jahitan berjalan. */
+                    &:not([data-coret]):hover {translate:0 -2px}
+                    &:not([data-coret]):hover::after {animation:putar-kelim 1s linear infinite}
+                }
+                &:active {translate:0 1px;scale:.97}
+            }
+        }
+    }
+    /* Beri ruang pada label ringkas tanpa membuat kontrol ikon melebar. */
+    body[data-peran] :is([data-kain],.baris-filter a,.pita-kain a,.buat-kebutuhan,.ke-katalog,
+        main a.inline-flex.min-h-12,.pola > header a,.aksi-pola > *,[data-tujuan],
+        [aria-label="Filter aktif"] a,button.text-merah-tombol,.peran-admin a,
+        nav[aria-label="Menu bawah"] a,.studio-karya form button) {
+        padding-inline:1.08rem !important;
+        padding-block:.72rem !important;
+        line-height:1.3 !important;
+        text-align:center;
+        justify-content:center;
+        overflow-wrap:anywhere;
+    }
+    body[data-peran] :is(nav .nav-app,.baris-filter a,.pita-kain a,button[data-tujuan],
+        .peran-admin a,nav[aria-label="Menu bawah"] a,.panel-aksi > a,.panel-aksi button) {
+        --tk-tepi:6px; --tk-jarak:4px;
+        padding-inline:.86rem !important;
+    }
+    body[data-peran] > header form button[data-kain] {white-space:nowrap;min-width:max-content}
+    @media(min-width:64rem) and (max-width:74rem) {
+        body[data-peran] > header nav .nav-app {padding-inline:.68rem !important}
+        body[data-peran] > header form button[data-kain] {padding-inline:.9rem !important}
+    }
+    body[data-peran] :is(.db-gallery nav a,.panel-atas button) {--tk-tepi:6px;--tk-jarak:4px}
+    /* Jangan tampilkan dua jahitan pada pintasan peran yang sudah memiliki SVG. */
+    body[data-peran] .peran-admin .jahitan-admin {display:none !important}
+    body[data-peran] .pola nav button b {outline:none !important;background:#fff !important;color:var(--kain-tinta) !important;border:none}
+    body[data-peran] :is(.unit-kain,.contoh-jenis) input + span {
+        padding:.72rem .6rem; --tk-tepi:6px; --tk-jarak:4px;
+    }
+    body[data-peran] .contoh-jenis input:checked + span svg {color:white !important}
+    body[data-peran] .hitung-proyek a {--tk-tepi:5px;--tk-jarak:4px;padding-block:.7rem}
+    body[data-peran] .hitung-proyek a b {color:inherit}
+    body[data-peran] .pola > header a {margin-bottom:.85rem}
+    body[data-peran] .ke-katalog {min-height:2.85rem}
+    body[data-peran] .pola nav button {width:100%;justify-content:center}
+    body[data-peran] .pola nav {display:grid;max-width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+    body[data-peran] .pola nav[hidden] {display:none !important}
+    body[data-peran] .pola nav button.selesai:not([aria-current]) b {background:var(--kain-pekat) !important;color:white !important}
+    body[data-peran] .pola nav {gap:.45rem}
+    body[data-peran] .panel-aksi {flex-wrap:wrap;gap:.55rem;align-items:stretch}
+    body[data-peran] .panel-aksi form button {min-height:100%}
+    body[data-peran] .panel-aksi > :is(a,button,form) {min-width:0;max-width:100%}
+    body[data-peran] .panel-aksi > form button {width:100%}
+    body[data-peran] main .aksi-pola {flex-wrap:wrap}
+    body[data-peran] main a.inline-flex.min-h-12 {margin-left:0}
+    body[data-peran] nav[aria-label="Navigasi halaman"] {flex-wrap:wrap}
+    @media(max-width:40rem) {
+        body[data-peran] .pola nav {width:100%}
+        body[data-peran] .pola nav button {flex-direction:column;padding-inline:.34rem !important}
+        body[data-peran] .panel-aksi > :is(a,button,form) {flex:1 1 8rem}
+    }
+    body[data-peran] input[type=file]::file-selector-button {
+        width:var(--lebar-pilih); padding-inline:.5rem;
+        color:var(--kain-tinta); background:repeating-linear-gradient(90deg,var(--kain-corak) 0 7px,transparent 7px 14px),var(--kain-muda);
+        mask:linear-gradient(black 0 0) center / calc(100% - 8px) 100% no-repeat,
+             conic-gradient(from 45deg at left center,black 90deg,transparent 0) left / 5px 8px repeat-y,
+             conic-gradient(from 225deg at right center,black 90deg,transparent 0) right / 5px 8px repeat-y;
+        outline:1px dashed var(--kain-pekat); outline-offset:-5px; border-radius:.28rem;
+    }
+}
+
+@keyframes putar-kelim {
+    from {background-position:0 0,100% 0,100% 100%,0 100%}
+    to {background-position:16px 0,100% 16px,calc(100% - 16px) 100%,0 calc(100% - 16px)}
+}
+
+/* Satu coretan untuk semua kontrol kain. SVG terpisah dari ikon dan tidak menangkap klik. */
+body[data-peran] {
+    --lebar-pilih: min(9rem, 43vw);
+}
+body[data-peran] :is(.aksi-admin a, a.aksi-kain)[data-coret] {
+    --luar-x: 14px;
+    --luar-y: 16px;
+    &:hover:not(:active) {translate:none}
+    &:hover :is(.kelim-kain,.kelim-aksi) {animation:none}
+    @media (max-width:40rem) {
+        --luar-x:9px;
+        --luar-y:10px;
+    }
+}
+body[data-peran] main :is(nav, .baris-filter, .hitung-proyek, .peran-admin, .unit-kain, .contoh-jenis) {
+    --luar-x: 7px;
+    --luar-y: 8px;
+}
+body[data-peran] main .contoh-jenis {--luar-x:9px;--luar-y:10px}
+body[data-peran] .panel-atas {
+    --luar-x:6px; --luar-y:6px;
+}
+body[data-peran] .pita-kain {padding-left:.45rem;padding-top:.5rem}
+body[data-peran] [data-coret]:is(:hover,:focus-visible,:active):not(:disabled,[aria-disabled=true]) {z-index:2}
+body[data-peran] :is(.unit-kain,.contoh-jenis) label:has(input:is(:hover,:focus-visible,:active)) {z-index:2}
+
+@layer tombol-seraya {
+    body[data-peran] svg.coretan-aksi {
+        --x:var(--luar-x,8px);
+        --y:var(--luar-y,9px);
+        position:absolute !important;
+        inset:calc(-1 * var(--y)) calc(-1 * var(--x)) !important;
+        width:calc(100% + 2 * var(--x)) !important;
+        height:calc(100% + 2 * var(--y)) !important;
+        max-width:none !important;
+        padding:0 !important;
+        margin:0 !important;
+        display:block !important;
+        overflow:visible;
+        pointer-events:none;
+        transform:none !important;
+        z-index:1;
+        fill:none;
+        stroke:#d72f2b;
+        stroke-width:1.4;
+        stroke-dasharray:1 1;
+        stroke-dashoffset:1;
+        opacity:0;
+        @media (prefers-reduced-motion:no-preference) {
+            transition:stroke-dashoffset .24s ease-in,opacity .06s .18s !important;
+        }
+    }
+    /* Bingkai tombol pilih berkas tanpa menutupi nama berkas. */
+    body[data-peran] input[type=file] + svg.coretan-aksi {
+        top:calc(.625rem + 1px - var(--y)) !important;
+        left:calc(1rem + 1px - var(--x)) !important;
+        width:calc(var(--lebar-pilih) + 2 * var(--x)) !important;
+        height:calc(2.75rem + 2 * var(--y)) !important;
+    }
+    body[data-peran] [data-coret]:not(:disabled,[aria-disabled=true]) {
+        & > .coretan-aksi, & + span > .coretan-aksi, & + .coretan-aksi {
+            /* Gerakan di jalur SVG supaya aturan ikon navigasi tidak menggeser coretan. */
+            path { transform-origin:center; transform-box:view-box }
+        }
+        &:is(:active,:focus-visible) > .coretan-aksi,
+        &:is(:active,:focus-visible) + span > .coretan-aksi,
+        &:is(:active,:focus-visible) + .coretan-aksi {
+            opacity:1; stroke-dashoffset:0; transition:none !important;
+        }
+        @media (hover:hover) and (pointer:fine) {
+            &:hover > .coretan-aksi, &:hover + span > .coretan-aksi, &:hover + .coretan-aksi {
+                opacity:1; stroke-dashoffset:0;
+                @media (prefers-reduced-motion:no-preference) {
+                    transition:stroke-dashoffset .38s ease-out,opacity .06s !important;
+                    path {animation:coret-tangan .6s steps(1,end) .38s infinite}
+                }
+            }
+        }
+    }
+    body[data-peran] svg.coretan-aksi[data-sentuh] {
+        opacity:1;stroke-dashoffset:0;
+        @media (prefers-reduced-motion:no-preference) {
+            transition:stroke-dashoffset .14s ease-out !important;
+        }
+    }
+}
+@keyframes coret-tangan {
+    0%, 100% {transform:none}
+    33% {transform:rotate(-.55deg) skewX(1.6deg) scale(.994,1.035)}
+    66% {transform:rotate(.45deg) skewX(-1.4deg) scale(1.005,.98)}
+}

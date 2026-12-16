@@ -1,0 +1,59 @@
+/* Hanya untuk aksi kebutuhan pengrajin. Bidang klik tetap diam. */
+body[data-peran=buyer] main a.aksi-kain[data-kebutuhan] {
+    --jarak-coret: 17px;
+    overflow: visible;
+    translate: none;
+}
+body[data-peran=buyer] main a[data-kebutuhan] .kelim-kain {
+    animation: none;
+}
+body[data-peran=buyer] main a[data-kebutuhan] > svg.lingkar-kebutuhan {
+    position: absolute;
+    inset: calc(-1 * var(--jarak-coret));
+    width: calc(100% + 2 * var(--jarak-coret));
+    height: calc(100% + 2 * var(--jarak-coret));
+    max-width: none;
+    display: block;
+    overflow: visible;
+    pointer-events: none;
+    stroke: #dc302d;
+    stroke-width: 1.4;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+}
+body[data-peran=buyer] main a[data-kebutuhan]:is(:focus-visible,:active,[data-sentuh]) > .lingkar-kebutuhan {
+    opacity: 1;
+    stroke-dashoffset: 0;
+}
+@media (hover:hover) and (pointer:fine) {
+    body[data-peran=buyer] main a[data-kebutuhan]:hover > .lingkar-kebutuhan {
+        opacity: 1;
+        stroke-dashoffset: 0;
+    }
+}
+@media (prefers-reduced-motion:no-preference) {
+    body[data-peran=buyer] main a[data-kebutuhan] > .lingkar-kebutuhan {
+        transition: stroke-dashoffset .24s ease-in, opacity .06s .18s;
+    }
+    body[data-peran=buyer] main a[data-kebutuhan]:is(:active,[data-sentuh]) > .lingkar-kebutuhan {
+        transition: stroke-dashoffset .13s ease-out;
+    }
+    @media (hover:hover) and (pointer:fine) {
+        body[data-peran=buyer] main a[data-kebutuhan]:hover > .lingkar-kebutuhan {
+            transition: stroke-dashoffset .36s ease-out, opacity .05s;
+        }
+        a[data-kebutuhan]:hover > .lingkar-kebutuhan path {
+            transform-origin: center;
+            animation: gores-kebutuhan .48s steps(1,end) .36s infinite;
+        }
+    }
+}
+@keyframes gores-kebutuhan {
+    0%,100% {transform:none}
+    33% {transform:rotate(-.8deg) skewX(2deg) scale(.99,1.04)}
+    66% {transform:rotate(.65deg) skewX(-1.6deg) scale(1.005,.97)}
+}
+@media (max-width:40rem) {
+    body[data-peran=buyer] main a.aksi-kain[data-kebutuhan] {--jarak-coret:13px}
+}

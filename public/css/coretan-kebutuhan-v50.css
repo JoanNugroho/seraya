@@ -1,0 +1,84 @@
+/* Bidang klik diam, hanya kain, jahitan, dan tulisan yang terangkat. */
+body.db-page[data-peran=buyer] main a.aksi-kain[data-kebutuhan] {
+    /* Sisakan ruang di atas dan di bawah untuk lintasan pena. */
+    &:is(.studio-karya *) {margin-block: .95rem .75rem}
+    &.mt-5 {margin-top: 2.25rem}
+    @media (max-width: 76rem) {
+        --awal:-27px;
+        --lebar:calc(100% + 54px);
+        &:is(.studio-karya *) {margin-left:.6rem; --awal:-23px; --lebar:calc(100% + 54px)}
+        &:is(.flex > *) {margin:.9rem 1rem .25rem}
+    }
+    @media (max-width: 25rem) {
+        &:is(.studio-karya *) > .isi-kebutuhan {gap:.2rem}
+    }
+    --angkat: 0px;
+    --miring: 0deg;
+    overflow: visible;
+    translate: none;
+    filter: none;
+    &::before {filter: drop-shadow(0 2px 1px #143a4030)}
+    & > .isi-kebutuhan {display:inline-flex; align-items:center; justify-content:center; gap:inherit}
+    & > .kelim-kain {animation:none}
+    &::before, & > .isi-kebutuhan, & > .kelim-kain {
+        translate:0 var(--angkat);
+        rotate:var(--miring);
+    }
+    & > svg.lingkar-kebutuhan {
+        position:absolute;
+        left:var(--awal,-13.3%);
+        top:50%;
+        translate:0 calc(-50% + var(--angkat));
+        width:var(--lebar,132%);
+        max-width:none;
+        height:calc(100% + 74px);
+        display:block;
+        overflow:visible;
+        pointer-events:none;
+        stroke:#dc302d;
+        stroke-width:1.45;
+        stroke-dasharray:1 1;
+        stroke-dashoffset:1;
+        opacity:0;
+    }
+    & > .lingkar-kebutuhan path:not(:first-child) {opacity:0}
+    &:is(:focus-visible, :active, [data-sentuh]) > .lingkar-kebutuhan {
+        opacity:1;
+        stroke-dashoffset:0;
+    }
+    @media (hover:hover) and (pointer:fine) {
+        &:hover > .lingkar-kebutuhan {opacity:1;stroke-dashoffset:0}
+    }
+    @media (prefers-reduced-motion:no-preference) {
+        &::before, & > .kelim-kain, & > .isi-kebutuhan {
+            transition:translate .16s, rotate .16s, filter .16s;
+        }
+        & > .lingkar-kebutuhan {
+            transition:stroke-dashoffset .38s ease-in-out, translate .16s, opacity .035s .345s;
+        }
+        &:is(:active,[data-sentuh]) > .lingkar-kebutuhan {
+            transition:stroke-dashoffset .13s ease-out;
+        }
+        @media (hover:hover) and (pointer:fine) {
+            &:hover {
+                --angkat:-2px;
+                --miring:-1deg;
+                &::before {filter:brightness(.86)}
+                & > .lingkar-kebutuhan {
+                    transition:stroke-dashoffset .4s cubic-bezier(.37,0,.52,1), translate .16s, opacity .025s;
+                }
+            }
+        }
+        &:is(:focus-visible,[data-sentuh]) > .lingkar-kebutuhan {transition:stroke-dashoffset .17s ease-out}
+    }
+}
+/* Setiap goresan tampil 120 ms. Saat keluar, jalur pertama ditarik mundur. */
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+    a[data-kebutuhan]:hover > .lingkar-kebutuhan path {animation:gores-kebutuhan .36s steps(1,end) infinite}
+    a[data-kebutuhan]:hover > .lingkar-kebutuhan path:nth-child(2) {animation-delay:-.24s}
+    a[data-kebutuhan]:hover > .lingkar-kebutuhan path:nth-child(3) {animation-delay:-.12s}
+}
+@keyframes gores-kebutuhan {
+    0%,100% {opacity:1}
+    33.33333% {opacity:0}
+}
