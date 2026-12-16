@@ -5,7 +5,7 @@
             <p class="tanggal-toko"><time datetime="{{ today()->toDateString() }}">{{ $tanggal }}</time></p>
             @include('dashboard.judul', ['judul' => $name, 'denganBenang' => true])
         </div>
-        <a class="tambah-kain" href="{{ $target }}"><span aria-hidden="true">＋</span> {{ $action }}</a>
+        <x-aksi-kain :href="$target"><span aria-hidden="true">＋</span> {{ $action }}</x-aksi-kain>
     </header>
     <div class="rak-toko">
         <section class="lembar-stok">

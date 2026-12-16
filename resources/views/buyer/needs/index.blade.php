@@ -5,12 +5,12 @@
 @section('content')
     <x-page-header judul="Kebutuhan saya" deskripsi="Pilih kebutuhan untuk mencari paket kain yang sesuai.">
         <x-slot:aksi>
-            <x-button :href="route('buyer.needs.create')"><span aria-hidden="true">＋</span> Buat kebutuhan</x-button>
+            <x-aksi-kain :href="route('buyer.needs.create')"><span aria-hidden="true">＋</span> Buat kebutuhan</x-aksi-kain>
         </x-slot:aksi>
     </x-page-header>
     <x-filter-rak :filters="$filters" :status="$status" :total="$needs->total()" />
     @if ($needs->isEmpty())
-        <x-empty-state :aksi-href="route('buyer.needs.create')" aksi-label="Buat kebutuhan">
+        <x-empty-state kain :aksi-href="route('buyer.needs.create')" aksi-label="Buat kebutuhan">
             {{ $status ? 'Belum ada kebutuhan dengan status ini.' : 'Belum ada kebutuhan. Tulis kebutuhan material pertamamu.' }}
         </x-empty-state>
     @else

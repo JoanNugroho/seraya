@@ -4,7 +4,7 @@
 
 @section('content')
     <x-page-header judul="Kategori material" deskripsi="Lihat pemakaian setiap jenis kain di penawaran dan kebutuhan.">
-        <x-slot:aksi><x-button :href="route('admin.categories.create')"><span aria-hidden="true">＋</span> Tambah kategori</x-button></x-slot:aksi>
+        <x-slot:aksi><x-aksi-kain :href="route('admin.categories.create')"><span aria-hidden="true">＋</span> Tambah kategori</x-aksi-kain></x-slot:aksi>
     </x-page-header>
 
     @error('category')
@@ -12,7 +12,7 @@
     @enderror
 
     @if ($categories->isEmpty())
-        <x-empty-state :aksi-href="route('admin.categories.create')" aksi-label="Tambah kategori">
+        <x-empty-state kain :aksi-href="route('admin.categories.create')" aksi-label="Tambah kategori">
             Belum ada kategori. Tambahkan kategori pertama supaya penyedia bisa menulis penawaran.
         </x-empty-state>
     @else

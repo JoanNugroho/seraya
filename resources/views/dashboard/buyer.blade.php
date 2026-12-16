@@ -4,7 +4,7 @@
         <div class="cari-proyek">
             <p class="cap-peran">Studio pengrajin</p>
             @include('dashboard.judul', ['judul' => $name.'!', 'salam' => 'Halo,'])
-            <a href="{{ $target }}"><x-ikon nama="clipboard" /> {{ $action }} <x-ikon nama="panah" /></a>
+            <x-aksi-kain :href="$target"><x-ikon nama="clipboard" /> {{ $action }} <x-ikon nama="panah" /></x-aksi-kain>
         </div>
         <div class="pajangan" aria-hidden="true">
             <svg viewBox="0 0 450 240" fill="none">

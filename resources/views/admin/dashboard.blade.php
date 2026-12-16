@@ -53,5 +53,4 @@
             </div>
         @endforeach
     </section>
-    <a class="riwayat-admin" href="{{ route('admin.reports.index', ['status' => 'resolved']) }}">Laporan yang sudah ditindaklanjuti <x-ikon nama="panah" /></a>
 @endsection
