@@ -60,3 +60,52 @@
     </section>
 </div>
 @include('dashboard.material')
+
+<style>
+    .db .studio-ringkas header .pajangan {
+        z-index:0;
+        pointer-events:none;
+    }
+    /* Bidang sentuh tetap diam saat tas berayun. */
+    .studio-karya .pajangan::after {
+        content:"";position:absolute;inset:0;margin:auto;
+        width:min(46%,11rem);height:min(100%,16rem);
+        pointer-events:auto;touch-action:manipulation;
+    }
+    .studio-karya .pajangan img {transform-origin:50% 16%}
+    .studio-karya .pajangan path:not(:first-child) {transform-box:fill-box;transform-origin:center}
+    @media (prefers-reduced-motion:no-preference) {
+        .studio-karya .tas-berayun img {animation:ayun-tas .8s ease-in-out}
+        .studio-karya .tas-berayun path:first-child {animation:jahitan-tas .8s ease-out}
+        .studio-karya .tas-berayun path:not(:first-child) {animation:kilau-tas .55s ease-in-out}
+        .studio-karya .tas-berayun path:nth-child(3) {animation-delay:.09s}
+        .studio-karya .tas-berayun path:last-child {animation-delay:.18s}
+    }
+    @keyframes ayun-tas {
+        0%,100% {rotate:0deg;translate:0 -50%}
+        25% {rotate:-5deg;translate:0 calc(-50% - 6px)}
+        55% {rotate:3deg;translate:0 calc(-50% - 3px)}
+        80% {rotate:-1deg;translate:0 -50%}
+    }
+    @keyframes jahitan-tas {to {stroke-dashoffset:-33}}
+    @keyframes kilau-tas {45% {scale:1.22;rotate:16deg;fill:#f7b84f}}
+</style>
+<script>
+    (() => {
+        const area = document.querySelector('.studio-ringkas .studio-karya .pajangan');
+        const tas = area.querySelector('img');
+        const diam = matchMedia('(prefers-reduced-motion: reduce)');
+        function ayun() {
+            if (!diam.matches) area.classList.add('tas-berayun');
+        }
+        area.addEventListener('pointerenter', e => {
+            if (e.pointerType === 'mouse') ayun();
+        });
+        area.addEventListener('pointerdown', ayun, {passive:true});
+        for (const event of ['animationend', 'animationcancel']) {
+            tas.addEventListener(event, e => {
+                if (e.animationName === 'ayun-tas') area.classList.remove('tas-berayun');
+            });
+        }
+    })();
+</script>
