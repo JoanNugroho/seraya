@@ -1,6 +1,9 @@
 <link rel="stylesheet" href="{{ asset('css/studio-v25.css') }}">
 <div class="buku-proyek studio-ringkas">
     <header class="studio-karya">
+        <svg class="bingkai-studio" aria-hidden="true" focusable="false" fill="none">
+            <rect x="1" y="1" stroke="#be7456" stroke-width="1.25" stroke-dasharray="6 6" stroke-linecap="round"/>
+        </svg>
         <div class="cari-proyek">
             <p class="cap-peran">Studio pengrajin</p>
             @include('dashboard.judul', ['judul' => $name.'!', 'salam' => 'Halo,'])
@@ -62,6 +65,55 @@
 @include('dashboard.material')
 
 <style>
+    body.dasbor[data-peran=buyer] > header {border-bottom:0}
+    body.dasbor[data-peran=buyer] > header::after {content:none; background:none}
+
+    body.dasbor[data-peran=buyer] .db .studio-ringkas header.studio-karya {
+        --sudut-studio:clamp(1rem,1.6vw,1.5rem);
+        position:relative;
+        border:0;
+        border-radius:var(--sudut-studio);
+        padding:clamp(1.15rem,1.8vw,1.65rem) clamp(1.25rem,2.3vw,2rem);
+        background:transparent;
+    }
+    /* Tanpa viewBox agar panjang jahitan tetap sama pada layar sempit dan lebar. */
+    .studio-karya > .bingkai-studio {
+        position:absolute;
+        inset:0;
+        width:100%;
+        height:100%;
+        pointer-events:none;
+    }
+    .bingkai-studio rect {
+        width:calc(100% - 2px);
+        height:calc(100% - 2px);
+        rx:var(--sudut-studio);
+    }
+    @media (49rem < width <= 66rem) {
+        .db .studio-ringkas header.studio-karya {
+            grid-template-columns:minmax(0,1fr) minmax(0,.64fr) minmax(0,1.26fr);
+        }
+        .db .studio-ringkas header.studio-karya form {padding:1rem}
+        body.dasbor[data-peran=buyer] .db .studio-ringkas header a.aksi-kain {
+            padding-inline:.85rem;
+            font-size:1rem;
+        }
+    }
+    @media (max-width:49rem) {
+        body.dasbor[data-peran=buyer] .db .studio-ringkas header.studio-karya {padding:1rem}
+    }
+    @media (max-width:25rem) {
+        body.dasbor[data-peran=buyer] .db .studio-ringkas header.studio-karya {padding:.8rem;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+        body.dasbor[data-peran=buyer] .db .studio-ringkas header.studio-karya form {padding:.85rem}
+    }
+    @media (max-width:23rem) {
+        body.dasbor[data-peran=buyer] .db .studio-ringkas header.studio-karya {
+            grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+            column-gap:.25rem;
+        }
+        body.dasbor[data-peran=buyer] .db .studio-ringkas header .cap-peran {font-size:1.25rem}
+        body.dasbor[data-peran=buyer] .db .studio-ringkas header a.aksi-kain {padding-inline:.8rem;font-size:.94rem}
+    }
     .db .studio-ringkas header .pajangan {
         z-index:0;
         pointer-events:none;

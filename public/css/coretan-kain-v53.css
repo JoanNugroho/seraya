@@ -1,0 +1,142 @@
+/* Bidang klik diam, hanya kain, jahitan, dan tulisan yang terangkat. */
+body.db-page[data-peran] main a:is(.aksi-kain, .aksi-admin a)[data-coretan-kain] {
+    /* Sisakan ruang di atas dan di bawah untuk lintasan pena. */
+    &:is(.studio-karya *) {margin-block: .95rem .75rem}
+    &.mt-5 {margin-top: 2.25rem}
+    @media (max-width: 76rem) {
+        --awal:-27px;
+        --lebar:calc(100% + 54px);
+        &:is(.studio-karya *) {margin-left:.6rem; --awal:-23px; --lebar:calc(100% + 54px)}
+        &:is(.flex > *) {margin:.9rem 1rem .25rem}
+    }
+    /* Jaga ujung coretan di dalam layar saat label lebih panjang. */
+    @media (width > 76rem) {
+        &:is(.salam-toko > *) {
+            --awal:max(-13.3%, -29px);
+            --lebar:min(132%, calc(100% + 66px));
+        }
+    }
+    @media (40rem < width <= 52rem) {
+        &:is(.salam-toko > *) {margin-right:.5rem}
+    }
+    /* Di ponsel judul dan tombol penyedia tersusun vertikal. */
+    @media (max-width: 40rem) {
+        &:is(.salam-toko > *) {
+            margin: 1rem 1rem .875rem;
+            max-width: calc(100% - 2rem);
+        }
+    }
+    @media (max-width: 25rem) {
+        &:is(.studio-karya *) > .isi-aksi-kain {gap:.2rem}
+    }
+    --angkat: 0px;
+    --miring: 0deg;
+    overflow: visible;
+    translate: none;
+    filter: none;
+    &::before {filter: drop-shadow(0 2px 1px #143a4030)}
+    & > .isi-aksi-kain {display:inline-flex; align-items:center; justify-content:center; gap:inherit}
+    & > :is(.kelim-kain,.kelim-aksi) {animation:none}
+    &::before, & > .isi-aksi-kain, & > :is(.kelim-kain,.kelim-aksi) {
+        translate:0 var(--angkat);
+        rotate:var(--miring);
+    }
+    & > svg.lingkar-kain {
+        position:absolute;
+        left:var(--awal,-13.3%);
+        top:50%;
+        translate:0 calc(-50% + var(--angkat));
+        width:var(--lebar,132%);
+        max-width:none;
+        height:calc(100% + 74px);
+        display:block;
+        overflow:visible;
+        pointer-events:none;
+        stroke:#dc302d;
+        stroke-width:1.45;
+        stroke-dasharray:1 1;
+        stroke-dashoffset:1;
+        opacity:0;
+    }
+    & > .lingkar-kain path:not(:first-child) {opacity:0}
+    &:is(:focus-visible, :active, [data-sentuh]) > .lingkar-kain {
+        opacity:1;
+        stroke-dashoffset:0;
+    }
+    @media (hover:hover) and (pointer:fine) {
+        &:hover > .lingkar-kain {opacity:1;stroke-dashoffset:0}
+    }
+    @media (prefers-reduced-motion:no-preference) {
+        &::before, & > :is(.kelim-kain,.kelim-aksi), & > .isi-aksi-kain {
+            transition:translate .16s, rotate .16s, filter .16s;
+        }
+        & > .lingkar-kain {
+            transition:stroke-dashoffset .38s ease-in-out, translate .16s, opacity .035s .345s;
+        }
+        &:is(:active,[data-sentuh]) > .lingkar-kain {
+            transition:stroke-dashoffset .13s ease-out;
+        }
+        @media (hover:hover) and (pointer:fine) {
+            &:hover {
+                --angkat:-2px;
+                --miring:-1deg;
+                &::before {filter:brightness(.86)}
+                & > .lingkar-kain {
+                    transition:stroke-dashoffset .4s cubic-bezier(.37,0,.52,1), translate .16s, opacity .025s;
+                }
+            }
+        }
+        &:is(:focus-visible,[data-sentuh]) > .lingkar-kain {transition:stroke-dashoffset .17s ease-out}
+    }
+}
+/* Setiap goresan tampil 120 ms. Saat keluar, jalur pertama ditarik mundur. */
+@media (prefers-reduced-motion:no-preference) {
+    a[data-coretan-kain] > .lingkar-kain path {
+        animation-duration:.36s;
+        animation-timing-function:steps(1,end);
+        animation-iteration-count:infinite;
+    }
+    a[data-coretan-kain][data-sentuh] > .lingkar-kain path {animation-name:gores-kain}
+    @media (hover:hover) and (pointer:fine) {
+        a[data-coretan-kain]:hover > .lingkar-kain path {animation-name:gores-kain}
+    }
+    a[data-coretan-kain] > .lingkar-kain path:nth-child(2) {animation-delay:-.24s}
+    a[data-coretan-kain] > .lingkar-kain path:nth-child(3) {animation-delay:-.12s}
+}
+@keyframes gores-kain {
+    0%,100% {opacity:1}
+    33.33333% {opacity:0}
+}
+
+/* Lintasan kedua tombol dashboard punya ruang sendiri, termasuk saat bertumpuk. */
+body.dasbor .db .kepala-admin {
+    row-gap: 2.35rem;
+}
+body.dasbor .db .kepala-admin .aksi-admin {
+    gap: 2rem;
+    .isi-aksi-kain {font-size:inherit; line-height:inherit}
+    a.db-action:hover {background:transparent; box-shadow:none}
+    & > a[data-coretan-kain] {
+        --awal: -25px;
+        --lebar: calc(100% + 54px);
+    }
+    @media (max-width: 56rem) {
+        margin-bottom: .75rem;
+    }
+    @media (max-width: 40rem) {
+        column-gap: 1.375rem;
+        margin-inline: .375rem;
+        & > a[data-coretan-kain] {
+            --awal: -19px;
+            --lebar: calc(100% + 39px);
+            padding-inline: .8rem;
+        }
+    }
+    @media (max-width: 23rem) {
+        display:grid;
+        grid-template-columns:1fr;
+        row-gap: 2.25rem;
+        width: calc(100% - .75rem);
+        & > a[data-coretan-kain] {width:100%}
+    }
+}
