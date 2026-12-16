@@ -1,6 +1,4 @@
-<link rel="stylesheet" href="{{ asset('css/atelier-v20.css') }}">
-<link rel="stylesheet" href="{{ asset('css/sentuh-v21.css') }}">
-<script defer src="{{ asset('js/sentuh-v21.js') }}"></script>
+@include('dashboard.gaya-penyedia')
 <div class="meja-jahit">
     <header class="salam-toko">
         <div @class(["toko-panjang" => mb_strlen($name) > 16])>
@@ -61,7 +59,7 @@
                 @foreach ($weekly as $day)
                     <li>
                         <b>{{ $day['count'] }}</b>
-                        <span aria-hidden="true"><i style="height:{{ $day['count'] * 100 / max(1, $maximum) }}%"></i></span>
+                        @include('dashboard.gulungan')
                         <time datetime="{{ $day['date']->toDateString() }}" title="{{ $day['date']->locale('id')->isoFormat('D MMMM YYYY') }}">{{ $day['date']->locale('id')->isoFormat('ddd') }}</time>
                     </li>
                 @endforeach
@@ -69,3 +67,5 @@
         </section>
     </div>
 </div>
+
+@include('dashboard.gerak-penyedia')

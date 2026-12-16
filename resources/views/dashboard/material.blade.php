@@ -1,3 +1,6 @@
+@unless ($provider)
+    <link rel="stylesheet" href="{{ asset('css/sulam-v24.css') }}">
+@endunless
 <section data-rak class="db-gallery" id="material">
     <div class="db-heading">
         <h2>{{ $provider ? 'Penawaran saya' : 'Material terbaru' }}</h2>
@@ -22,7 +25,7 @@
                 $detail = route($provider ? 'provider.offers.edit' : 'marketplace.show', $offer);
                 $stock = rtrim(rtrim(number_format((float) $offer->quantity_available, 2, ',', '.'), '0'), ',').' '.$offer->unit->label();
             @endphp
-            <a class="db-item" @unless($provider) title="{{ $offer->title }}" @endunless aria-label="{{ $offer->title }}, {{ $stock }}" data-panel-kartu="kain-{{ $offer->id }}" href="{{ $detail }}">
+            <a class="db-item" aria-label="{{ $offer->title }}, {{ $stock }}" data-panel-kartu="kain-{{ $offer->id }}" href="{{ $detail }}">
                 <div class="db-art">
                     @if ($photo)
                         <img src="{{ $photo->url() }}" alt="" loading="lazy" decoding="async">

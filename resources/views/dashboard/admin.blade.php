@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="{{ asset('css/studio-v25.css') }}">
 <header class="kepala-admin">
     <div>
         <p class="cap-peran">Administrator <span>·</span> <time datetime="{{ today()->toDateString() }}">{{ $tanggal }}</time></p>
@@ -28,6 +29,14 @@
             </div>
         @endforelse
     </section>
+    <details open class="db-details analisis-admin" id="rincian">
+        <summary>
+            <x-ikon nama="clipboard" />
+            <span>Rincian kebutuhan dan pengadaan</span>
+            <span class="lipat"> <x-ikon nama="panah" /></span>
+        </summary>
+        <div class="db-breakdown">@yield('more')</div>
+    </details>
     <section class="daftar-admin db-list">
         <div class="db-heading">
             <h2>{{ $listTitle }} <b>{{ array_sum($statuses) }} total</b></h2>
@@ -48,7 +57,3 @@
         <p><span>{{ $summary['penawaran_aktif'] }}</span> material tersedia di katalog</p>
     </div>
 </div>
-<details class="db-details analisis-admin" id="rincian">
-    <summary>Rincian kebutuhan dan pengadaan</summary>
-    <div class="db-breakdown">@yield('more')</div>
-</details>

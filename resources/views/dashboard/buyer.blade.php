@@ -1,16 +1,9 @@
+<link rel="stylesheet" href="{{ asset('css/studio-v25.css') }}">
 <div class="buku-proyek studio-ringkas">
     <header class="studio-karya">
         <div class="cari-proyek">
             <p class="cap-peran">Studio pengrajin</p>
             @include('dashboard.judul', ['judul' => $name.'!', 'salam' => 'Halo,'])
-            <form action="{{ route('marketplace.index') }}" method="GET" role="search">
-                <label for="cari-bahan">Kain apa yang kamu cari?</label>
-                <div>
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.9"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-                    <input type="search" id="cari-bahan" name="q" placeholder="Mis. katun biru">
-                    <button type="submit">Cari</button>
-                </div>
-            </form>
             <a href="{{ $target }}"><x-ikon nama="clipboard" /> {{ $action }} <x-ikon nama="panah" /></a>
         </div>
         <div class="pajangan" aria-hidden="true">
@@ -22,6 +15,14 @@
             </svg>
             <img src="{{ asset('images/dashboard/tas.webp') }}" alt="" width="900" height="600" fetchpriority="high">
         </div>
+            <form action="{{ route('marketplace.index') }}" method="GET" role="search">
+                <label for="cari-bahan">Cari kain di katalog</label>
+                <div>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.9"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+                    <input type="search" id="cari-bahan" name="q" placeholder="Mis. katun biru">
+                    <button type="submit">Cari</button>
+                </div>
+            </form>
     </header>
     <section class="db-panel db-list" data-rak>
         <div class="db-heading">
@@ -36,7 +37,7 @@
             @endforeach
         </nav>
         @yield('rows')
-        <p class="cara-cocok">Buka kebutuhan untuk melihat hasil pencocokan berbasis aturan.</p>
+        <p class="cara-cocok">Pilih kebutuhan untuk melihat kain yang cocok.</p>
     </section>
     <section class="db-panel catatan">
         <div class="db-heading">
