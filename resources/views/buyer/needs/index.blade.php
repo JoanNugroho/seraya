@@ -3,7 +3,7 @@
 @section('title', 'Kebutuhan saya')
 
 @section('content')
-    <x-page-header judul="Kebutuhan saya" deskripsi="Pilih kebutuhan untuk mencari paket kain yang sesuai.">
+    <x-page-header judul="Kebutuhan saya">
         <x-slot:aksi>
             <x-aksi-kain :href="route('buyer.needs.create')"><span aria-hidden="true">＋</span> Buat kebutuhan</x-aksi-kain>
         </x-slot:aksi>

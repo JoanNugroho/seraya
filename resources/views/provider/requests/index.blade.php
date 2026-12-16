@@ -11,7 +11,7 @@
 @endphp
 
 @section('content')
-    <x-page-header judul="Permintaan masuk" deskripsi="Periksa jumlah yang diminta. Stok baru berkurang saat kamu menerima." />
+    <x-page-header judul="Permintaan masuk" />
     @error('procurement')
         <x-alert jenis="error" class="mb-8">{{ $message }}</x-alert>
     @enderror

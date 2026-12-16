@@ -7,7 +7,7 @@
 @endphp
 
 @section('content')
-    <x-page-header judul="Pengguna" deskripsi="Cari akun dan lihat aktivitasnya di SERAYA." />
+    <x-page-header judul="Pengguna" />
 
     <form method="GET" action="{{ route('admin.users.index') }}" role="search" aria-label="Cari pengguna"
         class="saringan mb-6 grid gap-x-4 rounded-3xl px-5 pt-5 pb-1 sm:px-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end">
