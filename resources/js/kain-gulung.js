@@ -76,9 +76,11 @@ function gambarUbinKain(lebar, skala) {
     g.fillRect(w - 8 * s, 0, 8 * s, h);
 
     g.fillStyle = 'rgba(229,57,53,0.6)';
+    // Jalur lebih sempit dari lebar penuh (1224): jahitan dekat pita tepi supaya tidak menabrak teks, sama dengan .kain-jalur di app.css
+    const tepi = lebar < 1224 ? 10 : 18;
     for (let y = 0; y < h; y += 12 * s) {
-        g.fillRect(18 * s, y, 2 * s, 6 * s);
-        g.fillRect(w - 20 * s, y, 2 * s, 6 * s);
+        g.fillRect(tepi * s, y, 2 * s, 6 * s);
+        g.fillRect(w - (tepi + 2) * s, y, 2 * s, 6 * s);
     }
     return c;
 }

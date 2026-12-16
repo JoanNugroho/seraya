@@ -1,56 +1,77 @@
-@php
-    $poin = 'relative pl-7.5 before:absolute before:top-[9px] before:left-0 before:size-3.5 before:rounded before:bg-biru before:shadow-[inset_0_0_0_3px_var(--color-teal-logo)]';
-@endphp
-
 <section class="relative z-[2] pb-20 sm:pb-28">
     <div class="mx-auto grid w-[min(1160px,100%-48px)] gap-28">
         <div id="penyedia" class="grid items-center gap-12 lg:grid-cols-2 lg:gap-18">
-            <div class="grid min-h-[380px] place-items-center rounded-[28px] bg-biru p-6 sm:p-10">
-                <div class="grid">
-                    <div class="w-[min(360px,100%)] rounded-[18px] bg-white p-5.5 shadow-[0_24px_50px_-24px_rgba(34,49,47,.4)]">
-                        <div class="font-bold text-teal">Kain kanvas sisa produksi</div>
-                        <div class="mt-1 text-sm text-abu">6 kg, ketebalan sedang, Surakarta</div>
-                        <div class="mt-3.5 flex items-center justify-between rounded-[10px] bg-biru-tipis px-3 py-2.5 text-sm font-semibold text-teal"><span>Permintaan baru</span><span>2 kg</span></div>
-                    </div>
-                    <div class="mt-3.5 w-[min(360px,100%)] rounded-[18px] bg-white p-5.5 shadow-[0_24px_50px_-24px_rgba(34,49,47,.4)] sm:-mt-4.5 sm:ml-15">
-                        <div class="font-bold text-teal">Kebutuhan pasar minggu ini</div>
-                        <div class="mt-1 text-sm text-abu">Kanvas dan jeans paling banyak dicari</div>
+            <div>
+                <h2 class="max-w-[18ch] text-[clamp(32px,4vw,46px)] text-balance">Stok sisa jadi pemasukan.</h2>
+                <p class="mt-4 max-w-[58ch] text-pretty text-abu">Penjahit dan konveksi sering menyimpan kain sisa yang masih layak pakai. Di SERAYA, stok itu bisa kamu jual ke pengrajin yang memang membutuhkannya.</p>
+                <ul class="poin-jahit mt-6 grid gap-3.5 text-pretty">
+                    <li>Catat stok dan harganya sekali, perbarui kapan saja.</li>
+                    <li>Terima permintaan dan putuskan sendiri jumlah yang dilepas.</li>
+                    <li>Lihat jenis kain yang sedang banyak dicari.</li>
+                </ul>
+                {{-- Label dan tujuan sama dengan tombol penyedia di section ajakan --}}
+                <x-button :href="route('register', ['peran' => 'provider'])" variant="perca-merah" class="mt-9">Daftar sebagai penyedia</x-button>
+            </div>
+            {{-- Potongan kain kanvas: label gantung stok di atasnya, pita meteran berisi kain yang sedang dicari (gaya di app.css, "Untuk penyedia dan dampak").
+                 Kain digunting: tepi gerigi gunting zigzag, sudut kiri atas terpotong, dan gunting yang sedang membelah kain dari kanan (bergerak saat di-scroll). --}}
+            <div class="potong-wadah lg:order-first">
+            <div class="gerigi-atas-bawah">
+            <div class="kain-potong kain-kanvas kain-gunting grid min-h-[340px] place-items-center gap-8 px-6 pt-18 pb-26 sm:px-12 lg:min-h-[420px]">
+                <p class="absolute top-6 right-7 text-sm text-teal">Data contoh</p>
+                <div class="label-gantung">
+                    <svg class="label-tali" viewBox="0 0 160 60" aria-hidden="true" focusable="false"><path d="M158 40 C 112 44, 70 2, 2 12" /></svg>
+                    <div class="label-badan">
+                        <p class="font-serif text-[26px] leading-tight text-balance text-teal">Kain kanvas sisa produksi</p>
+                        <p class="mt-1.5 text-[15px] text-abu">6 kg, ketebalan sedang, Surakarta</p>
+                        <p class="label-tambalan">Permintaan baru <b>2 kg</b></p>
                     </div>
                 </div>
+                <p class="pita-meteran">Paling dicari minggu ini: kanvas dan jeans</p>
+                <span class="garis-potong" aria-hidden="true"></span>
             </div>
-            <div>
-                <h2 class="max-w-[18ch] text-[clamp(32px,4vw,46px)]">Stok sisa jadi peluang baru.</h2>
-                <p class="mt-4 max-w-[58ch] text-abu">Penjahit dan konveksi sering menyimpan kain sisa yang masih layak pakai. Di SERAYA, stok itu bisa ditemukan oleh pengrajin yang memang membutuhkannya.</p>
-                <ul class="mt-6 grid gap-3.5">
-                    <li class="{{ $poin }}">Catat stok sekali, perbarui kapan saja.</li>
-                    <li class="{{ $poin }}">Terima permintaan dan putuskan sendiri jumlah yang dilepas.</li>
-                    <li class="{{ $poin }}">Lihat jenis kain yang sedang banyak dicari.</li>
-                </ul>
+            </div>
+                {{-- Sudut kain yang baru digunting, tergeletak di dekatnya --}}
+                <span class="perca-sudut" aria-hidden="true"><span class="kain-kanvas"></span></span>
+                <svg class="gunting" viewBox="0 0 200 100" aria-hidden="true" focusable="false">
+                    <defs>
+                        <g id="separuh-gunting">
+                            <path class="gunting-bilah" d="M6 -4.5 L-84 -3.5 Q-95 -1 -86 2.5 L6 5 Z" />
+                            <path class="gunting-gagang-isi" d="M4 -4.5 C20 -5.5 31 -2 39 5 L34 10 C26 5 18 5 4 5 Z" />
+                            <ellipse class="gunting-gagang" cx="60" cy="13" rx="21" ry="12.5" />
+                        </g>
+                    </defs>
+                    <g transform="translate(100 50)">
+                        <g class="gunting-b"><use href="#separuh-gunting" transform="scale(1 -1)" /></g>
+                        <g class="gunting-a"><use href="#separuh-gunting" /></g>
+                        <circle class="gunting-baut" r="4.5" />
+                    </g>
+                </svg>
             </div>
         </div>
 
-        <div id="dampak" class="grid items-center gap-12 lg:grid-cols-2 lg:gap-18">
-            <div class="grid min-h-[380px] place-items-center rounded-[28px] bg-teal p-6 sm:p-10 lg:order-2">
-                <div class="grid w-[min(380px,100%)] gap-3.5">
-                    <div class="rounded-2xl bg-white/10 px-5 py-4.5 text-white ring-1 ring-white/20 ring-inset">
-                        <div class="font-serif text-[34px] leading-tight">10 kg</div>
-                        <div class="text-sm text-white/85">kain diterima pengrajin</div>
-                    </div>
-                    <div class="rounded-2xl bg-white/10 px-5 py-4.5 text-white ring-1 ring-white/20 ring-inset">
-                        <div class="font-serif text-[34px] leading-tight">3 penyedia</div>
-                        <div class="text-sm text-white/85">ikut memasok satu kebutuhan</div>
-                    </div>
-                    <p class="text-[13px] text-white/75">Contoh tampilan Circular Impact Tracker. Angka hanya tercatat setelah serah terima dan pemanfaatan dikonfirmasi.</p>
-                </div>
-            </div>
+        {{-- Dampak sengaja berbeda dari baris penyedia: satu pita kain kepar teal berisi teks dan nota, bukan panel + kolom teks --}}
+        <div id="dampak" class="kain-potong kain-kepar-teal grid items-center gap-12 px-7 py-14 sm:px-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:p-16">
             <div>
-                <h2 class="max-w-[18ch] text-[clamp(32px,4vw,46px)]">Dampak yang tercatat, bukan sekadar klaim.</h2>
-                <p class="mt-4 max-w-[58ch] text-abu">Circular Impact Tracker mencatat material yang benar-benar sudah diserahterimakan dan dimanfaatkan kembali, berdasarkan konfirmasi pengguna.</p>
-                <ul class="mt-6 grid gap-3.5">
-                    <li class="{{ $poin }}">Berat material yang diterima dan digunakan ulang.</li>
-                    <li class="{{ $poin }}">Jumlah kebutuhan yang terpenuhi lewat paket gabungan.</li>
-                    <li class="{{ $poin }}">Mendukung SDG 8 dan SDG 12.</li>
+                <h2 class="max-w-[18ch] text-[clamp(32px,4vw,46px)] text-balance text-krem">Dampak dihitung dari kain yang <span class="whitespace-nowrap">benar-benar</span> dipakai.</h2>
+                <p class="mt-4 max-w-[52ch] text-pretty text-krem/85">Pencatat dampak SERAYA (Circular Impact Tracker) baru menghitung kain setelah penerima mengonfirmasi serah terima dan pemakaiannya.</p>
+                <ul class="poin-jahit mt-6 grid gap-3.5 text-pretty text-krem">
+                    <li>Berat kain yang diterima dan dipakai ulang.</li>
+                    <li>Kebutuhan yang terpenuhi lewat paket gabungan.</li>
                 </ul>
+                <p class="mt-7 max-w-[52ch] text-[15px] text-pretty text-krem/85">Sejalan dengan SDG 8 (pekerjaan layak dan pertumbuhan ekonomi) dan SDG 12 (konsumsi dan produksi yang bertanggung jawab).</p>
+            </div>
+            {{-- Nota serah terima: angka baru dicap "Tercatat" setelah dua konfirmasi --}}
+            <div class="nota-bayang w-[min(360px,100%)] justify-self-center">
+                <div class="nota">
+                    <div class="flex justify-between gap-4 text-sm text-abu"><span>Nota serah terima</span><span>Data contoh</span></div>
+                    <p class="mt-4 font-serif text-[44px] leading-none text-teal">10 kg</p>
+                    <p class="mt-1.5 text-[15px] text-abu">kain diterima pengrajin, dari 3 penyedia</p>
+                    <dl class="nota-baris mt-5">
+                        <div><dt>Serah terima</dt><dd>dikonfirmasi</dd></div>
+                        <div><dt>Kain dipakai ulang</dt><dd>dikonfirmasi</dd></div>
+                    </dl>
+                    <p class="nota-cap">Tercatat</p>
+                </div>
             </div>
         </div>
     </div>
