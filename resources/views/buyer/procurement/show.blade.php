@@ -26,13 +26,8 @@
     $telepon = fn (?string $nomor) => preg_replace('/[^0-9+]/', '', (string) $nomor);
 @endphp
 
-@php
-    // Nomor memakai font-sans: angka Young Serif mudah terbaca sebagai huruf (1 seperti I).
-    $judulHalaman = new \Illuminate\Support\HtmlString(e('Permintaan').' <span class="font-sans font-bold">#'.e($procurement->id).'</span>');
-@endphp
-
 @section('content')
-    <x-page-header :judul="$judulHalaman" :kembali="route('buyer.procurement.index')" kembali-label="Kembali ke daftar permintaan" class="mb-6">
+    <x-page-header judul="Permintaan" :nomor="$procurement->id" :kembali="route('buyer.procurement.index')" kembali-label="Kembali ke daftar permintaan" class="mb-6">
         <x-slot:aksi><x-badge :status="$procurement->status" /></x-slot:aksi>
     </x-page-header>
 

@@ -1,0 +1,17 @@
+/* Navigasi aplikasi SERAYA, desktop dan ponsel. */
+@font-face {
+    font-family: "Seraya Menu";
+    src: url("../fonts/tenun/baloo-2.woff2") format("woff2");
+    font-weight: 400 800;
+    font-display: swap;
+}
+body[data-peran][data-seraya] > header nav[aria-label="Menu aplikasi"] a.nav-app,
+body[data-peran][data-seraya] > header button {
+    font-family: "Seraya Menu", sans-serif !important;
+    font-weight: 600;
+    font-size: 1.125rem;
+    letter-spacing: 0;
+}
+body[data-peran][data-seraya] > header nav[aria-label="Menu aplikasi"] a.nav-app[aria-current="page"] {
+    font-weight: 720;
+}

@@ -1,0 +1,56 @@
+@font-face {
+    font-family: Nunito;
+    src: url("../fonts/tenun/nunito.woff2") format("woff2");
+    font-weight: 200 1000;
+    font-display: swap;
+}
+@font-face {
+    font-family: Fraunces;
+    src: url("../fonts/tenun/fraunces.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+/* Satukan tipografi dari ketiga tema dashboard. */
+body.dasbor, body.dasbor * {
+    font-family: Nunito, sans-serif !important;
+    font-variant-numeric: tabular-nums;
+}
+body.dasbor :is(h1,h1 span,h2,h3,h4,#rincian summary > span:first-of-type,.jumlah-admin strong,.perca-status dd,.angka-kain b,.hitung-proyek b,.studio-karya label) {
+    font-family: Fraunces, Georgia, serif !important;
+    letter-spacing: -.025em !important;
+    font-weight: 650;
+}
+body.dasbor h1, body.dasbor h1 span {font-style:normal !important}
+body.dasbor > header .nav-app {font-weight:750}
+body.dasbor .db :is(.db-heading a,.kaki-admin a,.lapor-tenang a,.peran-admin a) {
+    border-radius: .75rem;
+    padding: .42rem .55rem;
+}
+body.dasbor .db .db-heading {flex-wrap:wrap;gap:.5rem}
+body.dasbor [data-jelujur] {
+    transform:none !important;
+    text-decoration:none !important;
+    box-shadow:none !important;
+}
+body.dasbor [data-jelujur]::after {display:none !important}
+body.dasbor [data-jelujur] :is(img,strong,b,svg,.db-caption,.label-stok) {
+    transform:none !important;
+    text-decoration:none !important;
+}
+body.dasbor #rincian summary[data-jelujur],
+body.dasbor > header .nav-app[data-jelujur] {outline-color:transparent}
+body.dasbor [data-jelujur]:focus-visible {outline:2px solid #c0542d !important;outline-offset:2px}
+#benang-aktif {
+    position:fixed; pointer-events:none; z-index:35;
+    fill:none;stroke-width:1.35;stroke-linecap:round;stroke-dasharray:4 5;
+}
+@media (prefers-reduced-motion:no-preference) {
+    #benang-aktif:not([hidden]) rect {animation:jelujur .78s linear infinite}
+}
+@keyframes jelujur {to {stroke-dashoffset:-9}}
+#benang-aktif {overflow:visible;z-index:29}
+body.dasbor > header:has([data-jelujur]) ~ #benang-aktif {z-index:35}
+body.dasbor .db [data-jelujur] span {text-decoration:none !important}
+body.dasbor .db :is(.db-panel,.daftar-admin,.rak-admin,.antri-admin,.lembar-stok):has([data-jelujur]) {
+    box-shadow:none !important;transform:none !important;
+}

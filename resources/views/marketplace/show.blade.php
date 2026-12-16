@@ -52,7 +52,7 @@
                         <x-badge :status="$offer->status" />
                     @endif
                 </div>
-                <h1>{{ $offer->title }}</h1>
+                @include('dashboard.judul', ['judul' => $offer->title])
                 <dl class="asal-bahan">
                     <div><dt class="sr-only">Penyedia</dt><dd>{{ $offer->provider->name }}</dd></div>
                     <div><dt class="sr-only">Lokasi</dt><dd>{{ $offer->location }}</dd></div>

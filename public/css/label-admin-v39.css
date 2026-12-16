@@ -1,0 +1,179 @@
+@font-face {
+    font-family:"Bricolage Admin";
+    src:url("../fonts/label-admin/bricolage-grotesque.woff2") format("woff2");
+    font-weight:200 800;
+    font-display:swap;
+}
+@font-face {
+    font-family:Figtree;
+    src:url("../fonts/label-admin/figtree.woff2") format("woff2");
+    font-weight:300 900;
+    font-display:swap;
+}
+
+/* Berkas ini hanya dimuat oleh tampilan dashboard admin.
+   Lapisan khusus untuk menggantikan aturan !important dari tema bersama. */
+@layer huruf-admin {
+    body.dasbor[data-peran=admin] {
+        --judul:"Bricolage Admin",sans-serif;
+        --isi:Figtree,sans-serif;
+        --sekunder:#395762;
+        --ukuran-label-admin:clamp(1rem,1.2vw,1.125rem);
+        --utama:clamp(1.1rem,1.33vw,1.25rem);
+    }
+    body.dasbor[data-peran=admin], body.dasbor[data-peran=admin] * {
+        font-family:var(--isi) !important;
+        font-variant-numeric:tabular-nums;
+    }
+    body.dasbor[data-peran=admin] :is(h1,h2,.jumlah-admin strong,#rincian summary span:first-of-type,header .nav-app) {
+        font-family:var(--judul) !important;
+        letter-spacing:-.022em !important;
+    }
+    body.dasbor[data-peran=admin] header :is(.nav-app,button),
+    .db .buku-admin :is(.db-heading a,.peran-admin a,.kaki-admin a,.rak-admin>p,.lapor-tenang a,.riwayat-admin,.jumlah-admin a,.db-progress,.db-category,.db-caption span,.db-pill,small,time,.minggu-admin span,.db-heading b,.db-heading strong,.lipat),
+    .db .kepala-admin :is(a,time), body.dasbor[data-peran=admin] footer {
+        font-size:var(--ukuran-label-admin) !important;
+    }
+    .db .buku-admin :is(.db-person>span,.db-caption strong,.lapor-admin,.lapor-tenang strong,.minggu-admin li b) {
+        font-size:var(--utama) !important;
+        font-weight:680 !important;
+        line-height:1.32 !important;
+    }
+    .db .buku-admin :is(h2,#rincian summary>span:first-of-type) {
+        font-size:clamp(1.48rem,2vw,1.9rem) !important;
+        font-weight:720 !important;
+        line-height:1.14 !important;
+    }
+    .db .buku-admin :is(.arus-admin,#rincian .db-heading) h2 {
+        font-size:clamp(1.32rem,1.7vw,1.65rem) !important;
+    }
+    .db .buku-admin :is(.db-row small,.db-row time,.rak-admin>p,.db-caption span) {color:var(--sekunder) !important}
+    .db .buku-admin .jumlah-admin strong {font-size:clamp(3rem,5.2vw,5rem) !important;line-height:1 !important}
+}
+body.dasbor[data-peran=admin] .db .kepala-admin h1 {
+    font-size:clamp(2.15rem,4.4vw,4.25rem);
+    font-weight:750;line-height:1.06;color:#153d45;margin-top:.55rem;text-wrap:balance;
+}
+body.dasbor .kepala-admin h1::after {content:none}
+.db .kepala-admin .cap-peran {
+    display:flex;align-items:center;gap:.55rem 1rem;flex-wrap:wrap;text-transform:none;
+    color:#35545e;letter-spacing:0;font-weight:520;
+}
+.db .cap-peran b {
+    display:flex;align-items:center;gap:.55rem;
+    font-size:1rem;letter-spacing:.055em;text-transform:uppercase;color:#98412c;
+}
+.db .cap-peran b::before {
+    content:"";width:1.1rem;height:1.1rem;border-radius:3px;rotate:-6deg;
+    background:linear-gradient(90deg,#ae392965 50%,transparent 50%),linear-gradient(#ae392965 50%,transparent 50%),#ffded0;
+    background-size:8px 8px;
+}
+.aksi-admin,.buka-rincian {display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.aksi-admin .buka-rincian {
+    color:#164a53;border:1px solid #98b8b6;background:white;
+    min-height:3rem;padding:.55rem 1rem;border-radius:.8rem;font-weight:650;
+}
+.aksi-admin .buka-rincian:hover {background:#e5f5ef}
+body.dasbor .db .buku-admin.buku-ringkas {gap:clamp(1rem,1.8vw,1.8rem)}
+body.dasbor .db .buku-admin .db-heading {gap:.45rem .65rem}
+body.dasbor .db .buku-admin .db-heading h2 {display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+body.dasbor .db .buku-admin .db-heading h2 b {white-space:nowrap}
+body.dasbor .db .buku-admin .db-heading a {padding-inline:.2rem}
+body.dasbor .db .buku-admin .lapor-tenang img {max-height:10.5rem}
+body.dasbor .db .buku-admin .peran-admin a {padding:.55rem .75rem;border:1px solid #cee1df}
+body.dasbor .db .buku-admin .peran-admin {gap:.5rem}
+body.dasbor .db .buku-admin .db-person b {width:2.65rem;height:2.65rem;font-size:1.15rem}
+body.dasbor .db .buku-admin .db-row small {margin-top:.18rem;font-weight:500}
+body.dasbor .db .buku-admin .db-row time {font-weight:520}
+body.dasbor .db .buku-admin .db-caption strong {display:block;overflow-wrap:anywhere}
+body.dasbor .db .buku-admin #material .db-item {padding:.65rem;gap:.62rem}
+body.dasbor .db .buku-admin #material .db-art {height:clamp(6rem,8.2vw,8.6rem);outline:none}
+body.dasbor .db .buku-admin #material .db-example {font-size:.875rem;padding:.16rem .5rem}
+body.dasbor .db .buku-admin #material .db-caption span {
+    background:#e3f1ec;border-radius:.55rem;padding:.19rem .48rem;font-weight:700;
+    position:absolute;top:.85rem;right:.94rem;margin:0;
+}
+body.dasbor .db .buku-admin #rincian .db-progress {grid-template-columns:minmax(10rem,43%) 1fr auto;margin:.6rem 0}
+@media(min-width:64rem) {
+    body.dasbor .db .buku-admin.buku-ringkas {grid-template-columns:minmax(0,1.23fr) minmax(0,1fr)}
+}
+@media(max-width:70rem) {
+    body.dasbor .db .kepala-admin {flex-wrap:wrap;gap:1rem}
+}
+@media(max-width:40rem) {
+    .db .aksi-admin {gap:.5rem}
+    .db .aksi-admin :is(.buka-rincian,.db-action) {gap:.4rem;padding-inline:.65rem;min-height:2.9rem}
+    .db .buku-admin .minggu-admin h2 {grid-column:1/-1}
+    .db .buku-admin .minggu-admin span {grid-column:1/-1}
+    body.dasbor .db .buku-admin #material .db-cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+    body.dasbor .db .buku-admin #material .db-item {display:flex;flex-direction:column;align-items:stretch}
+    body.dasbor .db .buku-admin #material .db-art {width:100%}
+}
+@media(max-width:26rem) {
+    body.dasbor .db .buku-admin #material .db-cards {grid-template-columns:minmax(0,1fr)}
+    body.dasbor .db .buku-admin #material .db-art {height:8rem}
+}
+
+/* Hanya kartu tautan mendapat jahitan. Garis mengikuti keempat sudut. */
+@layer sentuhan-admin {
+    .buku-admin :is(a.db-row,a.db-item,.peran-admin a,a.lapor-admin) {
+        position:relative;
+        border-radius:1rem !important;
+        transform:translateY(var(--angkat,0)) scale(var(--skala,1)) !important;
+        box-shadow:var(--bayangan,none) !important;
+        touch-action:manipulation;
+        text-decoration:none !important;
+    }
+    .buku-admin :is(a.db-row,a.db-item,.peran-admin a,a.lapor-admin)::after {content:none !important}
+    .buku-admin a .jahitan-admin {
+        position:absolute !important;inset:5px !important;
+        width:calc(100% - 10px) !important;height:calc(100% - 10px) !important;
+        max-width:none !important;max-height:none !important;overflow:visible;pointer-events:none;z-index:2;opacity:0;
+        fill:none;stroke:#1e746a;stroke-width:1.6px;stroke-dasharray:5 6;stroke-linecap:round;
+        transform:none !important;
+    }
+    .buku-admin :is(a.db-row,a.db-item,.peran-admin a,a.lapor-admin):is(:focus-visible,:active,[data-ditekan]) {
+        background-color:#ddf1eb !important;
+        --bayangan:0 0 0 2px #206255;
+    }
+    .buku-admin a:is(:focus-visible,:active,[data-ditekan]) .jahitan-admin {opacity:1}
+    @media(hover:hover) and (pointer:fine) {
+        .buku-admin :is(a.db-row,a.db-item,.peran-admin a,a.lapor-admin):hover {
+            background-color:#e8f6f1 !important;
+            --bayangan:0 8px 18px #184d4720;
+        }
+        .buku-admin a:hover .jahitan-admin {opacity:1}
+    }
+    @media(prefers-reduced-motion:no-preference) {
+        .buku-admin :is(a.db-row,a.db-item,.peran-admin a,a.lapor-admin) {
+            transition:transform .2s ease-out,background-color .18s,box-shadow .2s !important;
+        }
+        @media(hover:hover) and (pointer:fine) {
+            .buku-admin :is(a.db-row,a.db-item,.peran-admin a,a.lapor-admin):hover {
+                --angkat:-4px;
+            }
+            .buku-admin a:hover .jahitan-admin {animation:keliling-admin 1.15s linear infinite}
+        }
+        .buku-admin a:focus-visible .jahitan-admin {animation:keliling-admin 1.15s linear 2}
+        .buku-admin :is(a.db-row,a.db-item,.peran-admin a,a.lapor-admin):is(:active,[data-ditekan]) {
+            --angkat:1px;--skala:.965;--bayangan:inset 0 3px 8px #15524b2a;
+            background-color:#cde9e0 !important;transition-duration:65ms !important;
+        }
+    }
+}
+@keyframes keliling-admin {to {stroke-dashoffset:-22}}
+@layer sentuhan-admin {
+    .buku-admin #material .db-caption {transform:none !important;position:static !important}
+    .buku-admin #material .db-item .db-art {width:100% !important}
+    .buku-admin #material .db-item {flex-direction:column !important;align-items:stretch !important}
+    .buku-admin #material .db-cards {grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+    @media(max-width:26rem) {
+        .buku-admin #material .db-cards {grid-template-columns:minmax(0,1fr) !important}
+    }
+}
+@media(max-width:74rem) and (min-width:64rem) {
+    body.dasbor .db .buku-admin .minggu-admin :is(h2,span) {grid-column:1/-1}
+    body.dasbor .db .buku-admin .daftar-admin a.db-row {grid-template-columns:minmax(0,1fr) auto 1rem}
+    body.dasbor .db .buku-admin .daftar-admin a.db-row time {grid-area:2/1;padding-left:3.4rem}
+    body.dasbor .db .buku-admin .daftar-admin a.db-row :is(.db-pill,svg) {grid-row:1/3}
+}

@@ -4,11 +4,11 @@
 
 @section('content')
     <x-page-header judul="Permintaan saya" deskripsi="Pantau jawaban penyedia untuk setiap paket kain.">
-        <x-slot:aksi><x-button variant="kedua" :href="route('buyer.needs.index')">Buka kebutuhan saya <x-ikon nama="panah" /></x-button></x-slot:aksi>
+        <x-slot:aksi><x-aksi-kain :href="route('buyer.needs.index')">Buka kebutuhan saya <x-ikon nama="panah" /></x-aksi-kain></x-slot:aksi>
     </x-page-header>
     <x-filter-rak :filters="$filters" :status="$status" :total="$requests->total()" />
     @if ($requests->isEmpty())
-        <x-empty-state :aksi-href="route('buyer.needs.index')" aksi-label="Buka kebutuhan saya">
+        <x-empty-state kain :aksi-href="route('buyer.needs.index')" aksi-label="Buka kebutuhan saya">
             {{ $status ? 'Belum ada permintaan dengan status ini.' : 'Belum ada permintaan. Cari paket kain dari halaman kebutuhan untuk mengirim permintaan.' }}
         </x-empty-state>
     @else

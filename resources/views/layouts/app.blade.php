@@ -11,15 +11,27 @@
         {{-- Tanda JS aktif: panel yang bisa dilipat (mis. filter katalog di ponsel) baru dilipat kalau JS berjalan --}}
         <script>document.documentElement.classList.add('js');</script>
 
-        @fonts
-        {{-- Cabinet Grotesk (Fontshare, lisensi gratis ITF) untuk header, sama seperti landing --}}
-        <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-        <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-        <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap"></noscript>
+        @php($dasbor = request()->routeIs('admin.dashboard', 'provider.dashboard', 'buyer.dashboard'))
+        @unless ($dasbor)
+            @fonts
+            {{-- Cabinet Grotesk (Fontshare, lisensi gratis ITF) untuk header, sama seperti landing --}}
+            <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+            <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+            <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+            <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap"></noscript>
+        @endunless
         @vite(['resources/css/app.css', 'resources/js/aplikasi.js'])
+        @auth
+            <link rel="stylesheet" href="{{ asset('css/rak-v23.css') }}">
+            <link rel="stylesheet" href="{{ asset('css/menu-v29.css') }}">
+            @if ($dasbor)
+                <link rel="stylesheet" href="{{ asset('css/kartu-v27.css') }}">
+            @else
+                <script defer src="{{ asset('js/rak-v23.js') }}"></script>
+            @endif
+        @endauth
     </head>
-    <body data-seraya="v13" data-peran="{{ auth()->user()?->role->value }}" @class(['flex min-h-dvh flex-col', 'db-page' => request()->routeIs('buyer.*', 'provider.*', 'admin.*', 'marketplace.*'), 'koleksi' => request()->routeIs('admin.categories.*', 'admin.users.*', 'admin.reports.*', 'marketplace.*', 'buyer.needs.*', 'buyer.procurement.*', 'buyer.matching.*', 'provider.offers.*', 'provider.requests.*'), 'ruang' => request()->routeIs('buyer.*', 'provider.*')])>
+    <body data-seraya="v15" data-peran="{{ auth()->user()?->role->value }}" @class(['flex min-h-dvh flex-col', 'dasbor' => $dasbor, 'db-page' => request()->routeIs('buyer.*', 'provider.*', 'admin.*', 'marketplace.*'), 'koleksi' => request()->routeIs('admin.categories.*', 'admin.users.*', 'admin.reports.*', 'marketplace.*', 'buyer.needs.*', 'buyer.procurement.*', 'buyer.matching.*', 'provider.offers.*', 'provider.requests.*'), 'ruang' => request()->routeIs('buyer.*', 'provider.*')])>
         <a href="#konten" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-semibold">Langsung ke konten</a>
 
         <header class="sticky top-0 z-30 border-b border-garis bg-white/95 backdrop-blur">

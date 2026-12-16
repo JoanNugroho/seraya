@@ -4,13 +4,8 @@
 
 @use('App\Enums\ReportStatus')
 
-@php
-    // Nomor memakai font-sans: angka Young Serif mudah terbaca sebagai huruf (1 seperti I).
-    $judulHalaman = new \Illuminate\Support\HtmlString(e('Laporan').' <span class="font-sans font-bold">#'.e($report->id).'</span>');
-@endphp
-
 @section('content')
-    <x-page-header :judul="$judulHalaman" :kembali="route('admin.reports.index')" kembali-label="Kembali ke daftar laporan" class="mb-6">
+    <x-page-header judul="Laporan" :nomor="$report->id" :kembali="route('admin.reports.index')" kembali-label="Kembali ke daftar laporan" class="mb-6">
         <x-slot:aksi><x-badge :status="$report->status" /></x-slot:aksi>
     </x-page-header>
 

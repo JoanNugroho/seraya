@@ -32,11 +32,12 @@
 
 @section('more')
     <section id="kebutuhan">
-        <div class="db-heading"><h2>Kebutuhan per kategori (5 teratas)</h2></div>
+        <div class="db-heading"><h2>Kebutuhan per kategori</h2><small>5 teratas</small></div>
 
         @forelse ($categories as $category)
             <div class="db-category"><strong>{{ $category->name }}</strong>
                 <span>{{ $category->open_count }} terbuka dari {{ $category->needs_count }}</span>
+                <span class="meter-kategori" aria-hidden="true"><i style="width: {{ 100 * $category->open_count / max(1, $category->needs_count) }}%"></i></span>
             </div>
         @empty
             <p class="db-empty">Belum ada kebutuhan yang dicatat.</p>
@@ -52,5 +53,4 @@
             </div>
         @endforeach
     </section>
-    <a class="riwayat-admin" href="{{ route('admin.reports.index', ['status' => 'resolved']) }}">Laporan yang sudah ditindaklanjuti <x-ikon nama="panah" /></a>
 @endsection

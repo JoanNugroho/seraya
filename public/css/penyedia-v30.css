@@ -1,0 +1,47 @@
+/* Satu garis jahit, hanya di pemisah harga. */
+body.dasbor .db .meja-jahit #material a.db-item {
+    padding:.8rem; gap:1rem; background:#fffefa; border-radius:1.2rem;
+    border:1px solid #d9e5dc; min-width:0; touch-action:manipulation;
+}
+body.dasbor .db .meja-jahit #material a.db-item::after {display:none !important}
+.meja-jahit #material .db-caption {min-width:0;padding:.25rem .35rem;overflow-wrap:anywhere}
+.meja-jahit #material .db-item .db-caption strong {font-size:1.22rem;line-height:1.25;letter-spacing:-.02em}
+.meja-jahit #material .db-item .label-stok {top:1.6rem;right:1.65rem}
+.meja-jahit #material .db-single .label-stok {left:1.65rem;right:auto}
+.meja-jahit #material .harga-contoh {position:relative}
+.meja-jahit #material .harga-contoh::before {
+    content:"";position:absolute;inset:-1px 0 auto;height:2px;
+    background:repeating-linear-gradient(90deg,#b5442b 0 6px,transparent 6px 10px);
+    transform:scaleX(var(--tarik,0));transform-origin:left;
+}
+.meja-jahit #material .harga-contoh svg {flex:none}
+.meja-jahit #material a.db-item:focus-visible {outline:3px solid #155744;outline-offset:3px}
+.meja-jahit #material a.db-item:is(:active,[data-ditekan],:focus-visible) {--tarik:1}
+@media(hover:hover) and (pointer:fine) {
+    body.dasbor .db .meja-jahit #material a.db-item:hover {
+        --tarik:1;--foto:1.055;--bayang:0 8px 18px #173e3020;border-color:#89ad9c;
+    }
+}
+.meja-jahit .pekan-jahit ol {gap:0}
+.meja-jahit .pekan-jahit li {min-width:0;gap:.25rem}
+.pekan-jahit svg.gulungan {
+    width:min(100%,3.25rem);height:5.15rem;min-height:0;max-height:5.15rem;pointer-events:all;overflow:visible;color:#147669;
+    touch-action:manipulation;user-select:none;
+}
+.pekan-jahit li:last-child .gulungan {color:#c45532}
+.gulungan .bobine {transform-origin:29px 82px}
+.gulungan .helai {stroke-dasharray:100;stroke-dashoffset:60}
+@media(prefers-reduced-motion:no-preference) {
+    .meja-jahit #material .harga-contoh::before {transition:transform .38s var(--gerak)}
+    .meja-jahit #material .harga-contoh svg {
+        transform:translateX(calc(2px * var(--tarik,0)));transition:transform .3s,background-color .25s,color .25s;
+    }
+    .gulungan.bergoyang .bobine {animation:goyang-rol .72s ease-in-out}
+    .gulungan.bergoyang .helai {animation:ulur-rol .72s ease-in-out}
+}
+@keyframes goyang-rol {
+    28% {transform:translateY(-4px) rotate(-8deg)}
+    60% {transform:translateY(-2px) rotate(5deg)}
+    82% {transform:rotate(-2deg)}
+}
+@keyframes ulur-rol {45%,60% {stroke-dashoffset:0}}

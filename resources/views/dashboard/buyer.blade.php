@@ -1,29 +1,29 @@
-<header class="studio-karya">
-    <div class="cari-proyek">
-        <p class="cap-peran">Studio pengrajin</p>
-        <h1>Halo, {{ $name }}!</h1>
-        <form action="{{ route('marketplace.index') }}" method="GET" role="search">
-            <label for="cari-bahan">Kain apa yang kamu cari?</label>
-            <div>
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.9"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-                <input type="search" id="cari-bahan" name="q" placeholder="Mis. katun biru">
-                <button type="submit">Cari</button>
-            </div>
-        </form>
-        <a href="{{ $target }}"><x-ikon nama="clipboard" /> {{ $action }} <x-ikon nama="panah" /></a>
-    </div>
-    <div class="pajangan" aria-hidden="true">
-        <svg viewBox="0 0 450 240" fill="none">
-            <path d="M4 193C125 240 88 77 46 106S116 277 326 169 408 2 375 40 367 119 438 58" stroke="#ad6b47" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
-            <path d="M87 32Q89 54 111 56Q89 59 87 80Q84 59 64 56Q84 54 87 32" fill="#d34636"/>
-            <path d="M118 22Q119 34 131 35Q119 36 118 48Q117 36 105 35Q117 34 118 22" fill="#ec9b29"/>
-            <path d="M376 147Q379 169 398 172Q379 174 376 197Q373 174 354 172Q373 169 376 147" fill="#2f696f"/>
-        </svg>
-        <img src="{{ asset('images/dashboard/tas.webp') }}" alt="" width="900" height="600" fetchpriority="high">
-    </div>
-</header>
-@include('dashboard.material')
-<div class="proyek buku-proyek">
+<link rel="stylesheet" href="{{ asset('css/studio-v25.css') }}">
+<div class="buku-proyek studio-ringkas">
+    <header class="studio-karya">
+        <div class="cari-proyek">
+            <p class="cap-peran">Studio pengrajin</p>
+            @include('dashboard.judul', ['judul' => $name.'!', 'salam' => 'Halo,'])
+            <x-aksi-kain :href="$target"><x-ikon nama="clipboard" /> {{ $action }} <x-ikon nama="panah" /></x-aksi-kain>
+        </div>
+        <div class="pajangan" aria-hidden="true">
+            <svg viewBox="0 0 450 240" fill="none">
+                <path d="M4 193C125 240 88 77 46 106S116 277 326 169 408 2 375 40 367 119 438 58" stroke="#ad6b47" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+                <path d="M87 32Q89 54 111 56Q89 59 87 80Q84 59 64 56Q84 54 87 32" fill="#d34636"/>
+                <path d="M118 22Q119 34 131 35Q119 36 118 48Q117 36 105 35Q117 34 118 22" fill="#ec9b29"/>
+                <path d="M376 147Q379 169 398 172Q379 174 376 197Q373 174 354 172Q373 169 376 147" fill="#2f696f"/>
+            </svg>
+            <img src="{{ asset('images/dashboard/tas.webp') }}" alt="" width="900" height="600" fetchpriority="high">
+        </div>
+            <form action="{{ route('marketplace.index') }}" method="GET" role="search">
+                <label for="cari-bahan">Cari kain di katalog</label>
+                <div>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.9"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+                    <input type="search" id="cari-bahan" name="q" placeholder="Mis. katun biru">
+                    <button type="submit">Cari</button>
+                </div>
+            </form>
+    </header>
     <section class="db-panel db-list" data-rak>
         <div class="db-heading">
             <h2>{{ $listTitle }}</h2>
@@ -37,7 +37,7 @@
             @endforeach
         </nav>
         @yield('rows')
-        <p class="cara-cocok">Buka kebutuhan untuk melihat hasil pencocokan berbasis aturan.</p>
+        <p class="cara-cocok">Pilih kebutuhan untuk melihat kain yang cocok.</p>
     </section>
     <section class="db-panel catatan">
         <div class="db-heading">
@@ -59,3 +59,53 @@
         @yield('tindak')
     </section>
 </div>
+@include('dashboard.material')
+
+<style>
+    .db .studio-ringkas header .pajangan {
+        z-index:0;
+        pointer-events:none;
+    }
+    /* Bidang sentuh tetap diam saat tas berayun. */
+    .studio-karya .pajangan::after {
+        content:"";position:absolute;inset:0;margin:auto;
+        width:min(46%,11rem);height:min(100%,16rem);
+        pointer-events:auto;touch-action:manipulation;
+    }
+    .studio-karya .pajangan img {transform-origin:50% 16%}
+    .studio-karya .pajangan path:not(:first-child) {transform-box:fill-box;transform-origin:center}
+    @media (prefers-reduced-motion:no-preference) {
+        .studio-karya .tas-berayun img {animation:ayun-tas .8s ease-in-out}
+        .studio-karya .tas-berayun path:first-child {animation:jahitan-tas .8s ease-out}
+        .studio-karya .tas-berayun path:not(:first-child) {animation:kilau-tas .55s ease-in-out}
+        .studio-karya .tas-berayun path:nth-child(3) {animation-delay:.09s}
+        .studio-karya .tas-berayun path:last-child {animation-delay:.18s}
+    }
+    @keyframes ayun-tas {
+        0%,100% {rotate:0deg;translate:0 -50%}
+        25% {rotate:-5deg;translate:0 calc(-50% - 6px)}
+        55% {rotate:3deg;translate:0 calc(-50% - 3px)}
+        80% {rotate:-1deg;translate:0 -50%}
+    }
+    @keyframes jahitan-tas {to {stroke-dashoffset:-33}}
+    @keyframes kilau-tas {45% {scale:1.22;rotate:16deg;fill:#f7b84f}}
+</style>
+<script>
+    (() => {
+        const area = document.querySelector('.studio-ringkas .studio-karya .pajangan');
+        const tas = area.querySelector('img');
+        const diam = matchMedia('(prefers-reduced-motion: reduce)');
+        function ayun() {
+            if (!diam.matches) area.classList.add('tas-berayun');
+        }
+        area.addEventListener('pointerenter', e => {
+            if (e.pointerType === 'mouse') ayun();
+        });
+        area.addEventListener('pointerdown', ayun, {passive:true});
+        for (const event of ['animationend', 'animationcancel']) {
+            tas.addEventListener(event, e => {
+                if (e.animationName === 'ayun-tas') area.classList.remove('tas-berayun');
+            });
+        }
+    })();
+</script>

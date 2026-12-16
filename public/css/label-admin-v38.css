@@ -1,0 +1,65 @@
+@font-face {
+    font-family: "DM Sans";
+    src: url("../fonts/label-admin/dm-sans.woff2") format("woff2");
+    font-weight: 100 1000;
+    font-display: swap;
+}
+
+/* Satu keluarga huruf untuk seluruh dashboard admin. */
+/* Prioritaskan di atas deklarasi !important tema bersama. */
+@layer tipografi-admin {
+    body.dasbor[data-peran=admin],
+    body.dasbor[data-peran=admin] * {
+        font-family: "DM Sans", sans-serif !important;
+        font-variant-numeric: tabular-nums;
+    }
+}
+body.dasbor[data-peran=admin] > header nav[aria-label] a.nav-app {
+    font-size: .97rem;
+    font-weight: 560;
+    letter-spacing: -.015em;
+}
+body.dasbor[data-peran=admin] > header nav[aria-label] a.nav-app[aria-current] {font-weight: 690}
+body.dasbor[data-peran=admin] .db .kepala-admin h1 {
+    color:#173f48;
+    font-size:clamp(1.75rem,3.15vw,2.85rem);
+    line-height:1.16;
+    font-weight:670;
+    letter-spacing:-.045em !important;
+    margin-top:.44rem;
+}
+body.dasbor[data-peran=admin] .kepala-admin h1::after {content:none}
+body.dasbor[data-peran=admin] .kepala-admin .cap-peran {
+    display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;
+    color:#42646a;font-size:.83rem;letter-spacing:0;text-transform:none;
+}
+.kepala-admin .cap-peran b {
+    display:flex;align-items:center;gap:.45rem;
+    font-weight:700;letter-spacing:.095em;text-transform:uppercase;font-size:.72rem;
+}
+.kepala-admin .cap-peran b::before {
+    content:"";width:.72rem;height:.72rem;border-radius:2px;
+    background:linear-gradient(90deg,#a23f2e55 50%,transparent 50%),
+               linear-gradient(#a23f2e55 50%,transparent 50%),#f6c0a6;
+    background-size:6px 6px;
+}
+.kepala-admin .cap-peran time {padding-left:.7rem;border-left:1px solid #b9ccca;font-weight:470}
+body.dasbor[data-peran=admin] .db .buku-admin :is(h2,#rincian summary > span:first-of-type) {
+    font-weight:660;
+    font-size:clamp(1.12rem,1.55vw,1.36rem);
+    line-height:1.3;
+    letter-spacing:-.028em !important;
+}
+body.dasbor[data-peran=admin] .db .buku-admin :is(.arus-admin h2,#rincian h2,#rincian summary > span:first-of-type) {
+    font-size:clamp(1rem,1.3vw,1.16rem);
+}
+body.dasbor[data-peran=admin] .db .buku-admin :is(.db-person > span,.db-caption strong,.db-heading a,.db-action) {
+    font-weight:610;letter-spacing:-.012em;
+}
+body.dasbor[data-peran=admin] .db .buku-admin :is(.db-row time,.db-person small,.db-progress,.db-category span) {font-weight:450;font-size:.905rem}
+body.dasbor[data-peran=admin] .db .buku-admin .jumlah-admin strong {font-weight:610}
+@media(max-width:24rem) {
+    body.dasbor[data-peran=admin] .kepala-admin .cap-peran {font-size:.75rem;gap:.4rem}
+    .kepala-admin .cap-peran time {padding-left:.4rem}
+    .kepala-admin .cap-peran b {font-size:.65rem}
+}

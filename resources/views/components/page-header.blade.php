@@ -4,7 +4,7 @@
         <x-slot:aksi><x-button :href="...">Tambah material</x-button></x-slot:aksi>
     </x-page-header>
 --}}
-@props(['judul', 'deskripsi' => null, 'kembali' => null, 'kembaliLabel' => 'Kembali'])
+@props(['judul', 'nomor' => null, 'deskripsi' => null, 'kembali' => null, 'kembaliLabel' => 'Kembali'])
 
 <div {{ $attributes->class(['mb-8']) }}>
     @if ($kembali)
@@ -15,7 +15,11 @@
     @endif
     <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div class="min-w-0 max-w-3xl">
-            <h1 class="text-[clamp(30px,4vw,42px)]">{{ $judul }}@if (request()->routeIs('admin.*.index', 'buyer.*.index', 'provider.*.index'))<x-benang />@endif</h1>
+            @include('dashboard.judul', [
+                'judul' => $judul,
+                'nomor' => $nomor,
+                'denganBenang' => request()->routeIs('admin.*.index', 'buyer.*.index', 'provider.*.index'),
+            ])
             @if ($deskripsi)
                 <p class="mt-2 text-abu">{{ $deskripsi }}</p>
             @endif

@@ -1,0 +1,80 @@
+/* Sampel kain pada dashboard penyedia */
+.meja-jahit #material .db-item {
+    --lentur:cubic-bezier(.2,.82,.25,1);
+    overflow:visible;
+    isolation:isolate;
+    position:relative;
+    transform:none;
+    box-shadow:none;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+}
+.meja-jahit #material .db-item::before {
+    content:"";
+    pointer-events:none;
+    position:absolute;
+    inset:-.62rem;
+    border-radius:1.3rem;
+    background:#fffefa;
+    box-shadow:0 12px 22px #193f321f,0 2px 4px #193f3214;
+    outline:1px dashed #87aa98;
+    outline-offset:-5px;
+    opacity:var(--angkat,0);
+    z-index:-1;
+}
+.meja-jahit #material .db-item strong {text-decoration:none}
+.meja-jahit #material .db-art {overflow:hidden}
+.meja-jahit #material .harga-contoh {position:relative}
+.meja-jahit #material .harga-contoh::before {
+    content:"";
+    position:absolute;
+    inset:-2px 0 auto;
+    height:2px;
+    background:repeating-linear-gradient(90deg,#bd492f 0 6px,transparent 6px 10px);
+    clip-path:inset(0 var(--sisa,100%) 0 0);
+}
+.meja-jahit #material .db-item .harga-contoh svg {
+    background:var(--tinta,#e0eee6);
+    color:var(--panah,#1e604f);
+}
+@media(hover:hover) and (pointer:fine) {
+    .meja-jahit #material .db-item:hover {
+        --angkat:1; --sisa:0%; --tinta:#125846; --panah:white;
+    }
+}
+.meja-jahit #material .db-item:is(:focus-visible,:active,[data-ditekan]) {
+    --angkat:1; --sisa:0%; --tinta:#125846; --panah:white;
+}
+.meja-jahit #material .db-item:focus-visible {outline:3px solid #125846;outline-offset:.68rem}
+@media(prefers-reduced-motion:no-preference) {
+    .meja-jahit #material .db-item {
+        transform:translateY(calc(var(--angkat,0) * -6px));
+        transition:transform .32s var(--lentur);
+    }
+    .meja-jahit #material .db-item::before {transition:opacity .23s}
+    .meja-jahit #material .db-art img {
+        transform:scale(calc(1 + .09 * var(--angkat,0)));
+        transition:transform .55s var(--lentur);
+    }
+    .meja-jahit #material .label-stok {
+        transform:translateY(calc(-3px * var(--angkat,0))) rotate(calc(-6deg * var(--angkat,0)));
+        transition:transform .4s cubic-bezier(.2,1.6,.4,1);
+    }
+    .meja-jahit #material .harga-contoh::before {transition:clip-path .42s var(--lentur)}
+    .meja-jahit #material .harga-contoh svg {
+        transform:rotate(calc(-45deg * var(--angkat,0))) scale(calc(1 + .1 * var(--angkat,0)));
+        transition:transform .36s var(--lentur),background-color .2s,color .2s;
+    }
+    .meja-jahit #material .db-item:is(:active,[data-ditekan]) {
+        transform:translateY(1px) scale(.97);
+        transition-duration:75ms;
+        --tinta:#a53a24;
+    }
+    .meja-jahit #material .db-item:is(:active,[data-ditekan]) .db-art img {
+        transform:scale(1.14);
+        transition-duration:110ms;
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    .meja-jahit #material .db-item,.meja-jahit #material .db-item * {transition:none;transform:none}
+}

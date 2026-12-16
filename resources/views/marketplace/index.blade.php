@@ -25,7 +25,7 @@
     <form method="GET" action="{{ route('marketplace.index') }}" class="rak-katalog">
         <div class="kepala-katalog">
             <div>
-                <h1>Katalog material<x-benang /></h1>
+                @include('dashboard.judul', ['judul' => 'Katalog material', 'denganBenang' => true])
                 <p>Temukan kain untuk karya berikutnya.</p>
             </div>
             <div class="cari-kain">

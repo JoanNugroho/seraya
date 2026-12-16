@@ -11,7 +11,7 @@
     <header>
         <div>
             <a href="{{ $batal }}"><x-ikon nama="panah" class="rotate-180" /> Kebutuhan saya</a>
-            <h1>@yield('title')<x-benang /></h1>
+            @include('dashboard.judul', ['judul' => $__env->yieldContent('title'), 'denganBenang' => true])
         </div>
         <nav aria-label="Langkah kebutuhan" data-tahapan hidden>
             @foreach ($tahap as $i => $nama)

@@ -24,9 +24,11 @@
     @forelse ($recent as $item)
         <a class="baris-toko" href="{{ $listUrl }}#masuk-{{ $item->id }}" data-panel-kartu="jawab-{{ $item->id }}">
             <x-katalog.foto :offer="$item->offer" />
-            <span>{{ $item->offer?->title ?? 'Material' }}<small>{{ $item->request->buyer->name }} · {{ $item->created_at?->locale('id')->isoFormat('D MMM YYYY') }}</small></span>
-            <span>{{ (float) $item->requested_quantity }} {{ $item->unit->label() }}</span>
-            <span class="db-pill" data-status="{{ $item->request->status === \App\Enums\ProcurementStatus::Cancelled ? 'cancelled' : $item->provider_status->value }}">{{ $item->request->status === \App\Enums\ProcurementStatus::Cancelled ? 'Dibatalkan' : $item->provider_status->label() }}</span>
+            <span class="judul-pesan">{{ $item->offer?->title ?? 'Material' }}<small>{{ $item->request->buyer->name }} · {{ $item->created_at?->locale('id')->isoFormat('D MMM YYYY') }}</small></span>
+            <span class="info-pesan">
+                <span class="jumlah-pesan">{{ (float) $item->requested_quantity }} {{ $item->unit->label() }}</span>
+                <span class="db-pill" data-status="{{ $item->request->status === \App\Enums\ProcurementStatus::Cancelled ? 'cancelled' : $item->provider_status->value }}">{{ $item->request->status === \App\Enums\ProcurementStatus::Cancelled ? 'Dibatalkan' : $item->provider_status->label() }}</span>
+            </span>
             <x-ikon nama="panah" />
         </a>
         <x-masuk-panel :item="$item" />

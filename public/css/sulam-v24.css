@@ -1,0 +1,60 @@
+/* Interaksi dashboard pengrajin dan admin, tanpa perubahan ukuran layout. */
+.dasbor[data-peran=buyer] {--benang:#ae4228;--kertas-kain:#fff2db;--bayang-kain:#86351029}
+.dasbor[data-peran=admin] {--benang:#146666;--kertas-kain:#e2f4f1;--bayang-kain:#143f4e26}
+body.dasbor .db :is(.db-item,.baris-proyek,.db-row,.db-tindak,.lapor-admin) {
+    position:relative;isolation:isolate;
+}
+body.dasbor .db #material .db-item {
+    border-radius:1rem;
+    --arah:-1deg;
+}
+body.dasbor .db #material .db-item:nth-of-type(even) {--arah:1deg}
+body.dasbor .db #material .db-art {overflow:hidden}
+body.dasbor .db #material .db-item strong {text-decoration:none}
+body.dasbor .db :is(.db-item,.baris-proyek,.db-row,.db-tindak,.lapor-admin)::after {
+    content:"";pointer-events:none;position:absolute;
+    left:5%;right:5%;bottom:3px;height:2px;
+    background:repeating-linear-gradient(90deg,var(--benang) 0 6px,transparent 6px 10px);
+    transform-origin:left;transform:scaleX(0);
+}
+body.dasbor .db :is(.db-item,.baris-proyek,.db-row,.db-tindak,.lapor-admin,.hitung-proyek a,.peran-admin a):is(:focus-visible,:active,[data-sentuhan]) {
+    background-color:var(--kertas-kain);outline:2px solid var(--benang);outline-offset:2px;
+}
+body.dasbor .db :is(.db-item,.baris-proyek,.db-row,.db-tindak,.lapor-admin):is(:focus-visible,:active,[data-sentuhan])::after {transform:scaleX(1)}
+@media(hover:hover) and (pointer:fine) {
+    body.dasbor .db :is(.db-item,.baris-proyek,.db-row,.db-tindak,.lapor-admin):hover::after {transform:scaleX(1)}
+    body.dasbor .db #material .db-item:hover,
+    body.dasbor .db :is(.baris-proyek,.db-row,.db-tindak,.lapor-admin,.peran-admin a):hover {
+        background-color:var(--kertas-kain);border-color:transparent;
+    }
+    body.db-page.dasbor main .db #material .db-item:hover:not(:active) {
+        box-shadow:0 13px 24px var(--bayang-kain),0 3px 0 var(--benang);
+    }
+    body.dasbor .db #material .db-item:hover strong {color:var(--benang)}
+}
+@media(prefers-reduced-motion:no-preference) {
+    body.dasbor .db :is(.db-item,.baris-proyek,.db-row,.db-tindak,.lapor-admin,.hitung-proyek a,.peran-admin a,.studio-karya,.db-panel,.antri-admin,.arus-admin,.daftar-admin,.rak-admin) {
+        transition:transform .32s cubic-bezier(.2,.85,.25,1),background-color .25s,box-shadow .3s,border-color .25s;
+    }
+    body.dasbor .db :is(.db-item,.baris-proyek,.db-row,.db-tindak,.lapor-admin)::after {transition:transform .5s cubic-bezier(.22,.8,.2,1)}
+    body.dasbor .db :is(.db-art img,.pajangan img,.lapor-tenang img,.label-stok,.db-caption,.db-person b,.hitung-proyek b,.baris-proyek img,.peran-admin b),
+    body.dasbor .db .db-caption b::after {transition:transform .46s cubic-bezier(.17,.93,.25,1.12),background-color .25s}
+    @media(hover:hover) and (pointer:fine) {
+        body.db-page.dasbor main .db #material .db-item:hover:not(:active,[data-sentuhan]) {
+            transform:translateY(-8px) rotate(var(--arah));z-index:2;
+        }
+        body.dasbor .db #material .db-item:hover .db-art img {transform:scale(1.14) rotate(-1.5deg)}
+        body.dasbor .db #material .db-item:hover .label-stok {transform:translate(-4px,3px) rotate(-7deg)}
+        body.dasbor .db #material .db-item:hover .db-caption b::after {transform:rotate(-38deg) scale(1.14)}
+        body.dasbor[data-peran=admin] .db #material .db-item:hover .db-caption {transform:translateX(0)}
+        body.dasbor .db :is(.studio-karya,.db-panel,.antri-admin,.arus-admin,.daftar-admin,.rak-admin):hover {
+            box-shadow:0 12px 21px var(--bayang-kain);
+        }
+        body.dasbor .db :is(.studio-karya,.antri-admin):hover :is(.pajangan,.lapor-tenang) img {transform:translateY(-4px) rotate(3deg) scale(1.05)}
+        body.db-page.dasbor main .db :is(.hitung-proyek,.peran-admin) a:hover:not(:active) {transform:translateY(-5px);box-shadow:0 6px 12px var(--bayang-kain)}
+        body.dasbor .db :is(.hitung-proyek,.peran-admin) a:hover b {transform:scale(1.14)}
+        body.dasbor .db .db-row:hover .db-person b,body.dasbor .db .baris-proyek:hover img {transform:scale(1.1) rotate(-6deg)}
+    }
+    body.db-page.dasbor main .db #material .db-item:is(:active,[data-sentuhan]) {transform:scale(.965);transition-duration:85ms}
+}
+body.dasbor[data-peran=admin] .db #material .db-item .db-caption {padding-inline:.45rem}
