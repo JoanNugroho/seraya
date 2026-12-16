@@ -5,7 +5,7 @@
 @use('App\Enums\ReportStatus')
 
 @section('content')
-    <x-page-header judul="Laporan penawaran" deskripsi="Periksa laporan pengguna dan tindak lanjuti penawaran bermasalah." />
+    <x-page-header judul="Laporan penawaran" />
 
     <nav aria-label="Status laporan">
         <ul class="rak status-laporan">

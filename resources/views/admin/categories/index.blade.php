@@ -3,7 +3,7 @@
 @section('title', 'Kategori material')
 
 @section('content')
-    <x-page-header judul="Kategori material" deskripsi="Lihat pemakaian setiap jenis kain di penawaran dan kebutuhan.">
+    <x-page-header judul="Kategori material">
         <x-slot:aksi><x-aksi-kain :href="route('admin.categories.create')"><span aria-hidden="true">＋</span> Tambah kategori</x-aksi-kain></x-slot:aksi>
     </x-page-header>
 

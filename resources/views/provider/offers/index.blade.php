@@ -3,7 +3,7 @@
 @section('title', 'Penawaran saya')
 
 @section('content')
-    <x-page-header judul="Penawaran saya" deskripsi="Penawaran aktif dengan stok tersedia akan tampil di katalog.">
+    <x-page-header judul="Penawaran saya">
         <x-slot:aksi>
             <x-aksi-kain :href="route('provider.offers.create')"><span aria-hidden="true">＋</span> Tambah material</x-aksi-kain>
         </x-slot:aksi>

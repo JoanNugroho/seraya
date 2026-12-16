@@ -26,7 +26,6 @@
         <div class="kepala-katalog">
             <div>
                 @include('dashboard.judul', ['judul' => 'Katalog material', 'denganBenang' => true])
-                <p>Temukan kain untuk karya berikutnya.</p>
             </div>
             <div class="cari-kain">
                 <label for="q" class="sr-only">Cari material</label>

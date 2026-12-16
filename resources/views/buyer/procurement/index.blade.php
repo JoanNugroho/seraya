@@ -3,7 +3,7 @@
 @section('title', 'Permintaan saya')
 
 @section('content')
-    <x-page-header judul="Permintaan saya" deskripsi="Pantau jawaban penyedia untuk setiap paket kain.">
+    <x-page-header judul="Permintaan saya">
         <x-slot:aksi><x-aksi-kain :href="route('buyer.needs.index')">Buka kebutuhan saya <x-ikon nama="panah" /></x-aksi-kain></x-slot:aksi>
     </x-page-header>
     <x-filter-rak :filters="$filters" :status="$status" :total="$requests->total()" />
