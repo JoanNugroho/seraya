@@ -1,6 +1,6 @@
 <section class="relative z-[2] pb-20 text-center sm:pb-28">
     <div class="mx-auto w-[min(1160px,100%-48px)]">
-        <h2 class="mx-auto max-w-[18ch] text-[clamp(32px,4vw,46px)]">Bandingkan paket, lihat alasannya.</h2>
+        <h2 class="mx-auto max-w-[18ch] text-[clamp(32px,4vw,46px)]">Bandingkan <span class="kata-muncul text-merah-tombol">paket,</span> lihat alasannya.</h2>
         <p class="mx-auto mt-4 max-w-[58ch] text-abu">Setiap paket menunjukkan jumlah dari tiap penyedia, seberapa cocok materialnya, dan peringatan kalau kebutuhan baru terpenuhi sebagian.</p>
 
         <div class="mt-13 overflow-hidden rounded-[28px] bg-white text-left shadow-[0_40px_80px_-40px_rgba(47,94,107,.45)] ring-1 ring-garis ring-inset">

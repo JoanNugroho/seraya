@@ -4,7 +4,7 @@
 --}}
 <section id="cara-kerja" class="relative z-[2] pb-20 sm:pb-28">
     <div class="mx-auto w-[min(1160px,100%-48px)]">
-        <h2 class="text-[clamp(32px,4vw,46px)]">Cara kerjanya</h2>
+        <h2 class="text-[clamp(32px,4vw,46px)]"><span class="kata-muncul text-merah-tombol">Cara</span> kerjanya</h2>
 
         <div data-benang class="benang-langkah relative mt-13">
             {{-- Jalur benang digambar JS dari posisi tiap nomor langkah --}}

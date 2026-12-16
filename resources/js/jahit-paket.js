@@ -1,8 +1,9 @@
 /**
  * Contoh kasus: benang merah "mengumpulkan stok", terjahit mengikuti scroll.
  *
- * Benang turun melewati kancing A → B → C, membelok di sisi luar kancing D (jenisnya tidak sesuai),
- * lalu masuk ke kotak Total paket. Panjang benang mengikuti posisi scroll (seperti benang di
+ * Benang membentang dari atas daftar (sejajar label "Data contoh"), turun melewati kancing A → B → C,
+ * membelok di sisi luar kancing D (jenisnya tidak sesuai, jadi tidak dijahit), lalu lurus menembus
+ * kotak Total paket sampai tepi bawahnya. Panjang benang mengikuti posisi scroll (seperti benang di
  * "Cara kerjanya"): scroll turun menjahit, scroll naik membuka jahitan lagi. Setiap kali benang
  * sampai di satu penyedia, kancingnya terjahit (lubang merah) dan total paket bertambah.
  *
@@ -10,7 +11,9 @@
  */
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const PENA = 0.75; // "jarum" berada di 75% tinggi layar, jadi jahitan selesai saat kartu masih di tengah layar
+const PENA = 0.85; // "jarum" berada di 85% tinggi layar, jadi jahitan sampai bawah selagi kotak total masih terlihat
+const AWAL_ATAS = 26; // benang mulai sekian px di atas daftar, sejajar label "Data contoh"
+const SKALA_JARUM = 1.5; // jarum dibuat 1,5 kali ukuran jarum di "Cara kerjanya"
 
 function pasang(wadah) {
     const svg = wadah.querySelector('[data-jahit-svg]');
@@ -39,8 +42,9 @@ function pasang(wadah) {
         });
         const k = akhir.getBoundingClientRect();
         const x0 = pusat[0].x;
-        const awalY = pusat[0].y - pusat[0].r - 14;
-        const ujung = { x: x0, y: k.top - kotak.top + 10 };
+        const awalY = -AWAL_ATAS;
+        // Ujung benang: menembus kotak Total paket sampai dekat tepi bawahnya
+        const ujung = { x: x0, y: k.bottom - kotak.top - 6 };
 
         // Jalur: lurus menembus kancing yang diambil, melengkung di sisi luar kancing yang ditolak
         let d = `M${x0.toFixed(1)} ${awalY.toFixed(1)}`;
@@ -99,7 +103,7 @@ function pasang(wadah) {
         const p = isi.getPointAtLength(clamp(tampil, 0, total));
         const q = isi.getPointAtLength(clamp(tampil - 3, 0, total));
         const sudut = (Math.atan2(p.y - q.y, p.x - q.x) * 180) / Math.PI;
-        jarum.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${sudut.toFixed(1)})`);
+        jarum.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${sudut.toFixed(1)}) scale(${SKALA_JARUM})`);
         jarum.toggleAttribute('data-sembunyi', tampil < 2 || tampil > total - 2);
 
         let kg = 0;

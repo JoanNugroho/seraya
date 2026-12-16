@@ -6,6 +6,9 @@ import { mulaiBenangLangkah } from './benang-langkah.js';
 import { mulaiStikerMencar } from './stiker-mencar.js';
 import { mulaiKetikJudul } from './ketik-judul.js';
 import { mulaiJahitPaket } from './jahit-paket.js';
+import { mulaiGuntingKain } from './gunting-kain.js';
+import { mulaiMeteranNota } from './meteran-nota.js';
+import { mulaiMesinJahit } from './mesin-jahit.js';
 
 const wadahKain = document.querySelector('[data-kain]');
 const gerakDikurangi = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -90,3 +93,12 @@ mulaiKetikJudul();
 
 // Contoh kasus: benang menjahit penyedia yang diambil lalu masuk ke total paket
 mulaiJahitPaket();
+
+// Untuk penyedia: gunting memotong melingkari kotak di kain kanvas mengikuti scroll
+mulaiGuntingKain();
+
+// Dampak: meteran jahit melingkari nota, terhampar dan tergulung mengikuti scroll
+mulaiMeteranNota();
+
+// Ajakan daftar: kain dari mesin jahit diteruskan sampai gulungan kain di bawah
+mulaiMesinJahit();

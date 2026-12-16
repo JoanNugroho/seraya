@@ -1,0 +1,956 @@
+diff --git a/app/Http/Controllers/LandingController.php b/app/Http/Controllers/LandingController.php
+index bc64f4b..12b7e4f 100644
+--- a/app/Http/Controllers/LandingController.php
++++ b/app/Http/Controllers/LandingController.php
+@@ -51,9 +51,9 @@ public function __invoke(): View
+             ],
+ 
+             'nilai' => [
+-                ['judul' => 'Pemberdayaan ekonomi', 'isi' => 'Akses bahan baku yang lebih mudah bagi UMKM.'],
+-                ['judul' => 'Pengadaan cerdas', 'isi' => 'Bandingkan dan gabungkan pasokan sesuai kebutuhan.'],
+-                ['judul' => 'Ekonomi sirkular', 'isi' => 'Kain layak pakai tidak berakhir terbuang.'],
++                ['judul' => 'Bahan mudah didapat', 'isi' => 'Kain dari banyak penyedia, satu paket.'],
++                ['judul' => 'Pesan sesuai kebutuhan', 'isi' => 'Bandingkan paket, pilih yang paling cocok.'],
++                ['judul' => 'Kain tidak terbuang', 'isi' => 'Sisa produksi dipakai lagi.'],
+             ],
+         ]);
+     }
+diff --git a/resources/css/app.css b/resources/css/app.css
+index 2129f37..6e9a515 100644
+--- a/resources/css/app.css
++++ b/resources/css/app.css
+@@ -591,6 +591,41 @@ @media (prefers-reduced-motion: reduce) {
+ 
+ /* ===== Kartu fitur: merah saat disorot, dengan jarum yang menjahit tepi bawahnya ===== */
+ /* Di luar @layer supaya menang dari utilitas Tailwind (bg-teal, text-teal, text-abu) */
++/* Kartu fitur dari kain: tepi atas dan bawah bergerigi seperti dipotong gunting zigzag, jahitan putus-putus di dalam tepi.
++   Teksturnya berupa garis tenun transparan, jadi saat disorot dan warnanya jadi merah, tenunannya tetap terlihat. */
++.kartu-kain {
++    --gerigi: 8px;
++    --jahit-tepi: color-mix(in srgb, var(--color-teal) 38%, transparent);
++    border-radius: 4px;
++    mask:
++        conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--gerigi)) 51% repeat-x,
++        conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--gerigi)) 51% repeat-x;
++}
++.kartu-kain::before {
++    content: "";
++    position: absolute;
++    inset: 16px 10px;
++    border: 1.6px dashed var(--jahit-tepi);
++    border-radius: 4px;
++    pointer-events: none;
++    transition: border-color 200ms ease-out;
++}
++.kain-linen {
++    background-color: color-mix(in srgb, var(--color-krem) 55%, var(--color-biru));
++    background-image:
++        repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-teal) 7%, transparent) 0 1px, transparent 1px 3px),
++        repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-white) 18%, transparent) 0 1px, transparent 1px 3px);
++}
++.kartu-kain.kain-kepar-teal { --jahit-tepi: color-mix(in srgb, var(--color-krem) 45%, transparent); }
++.kartu-kain:hover, .kartu-kain:focus-within { --jahit-tepi: color-mix(in srgb, var(--color-krem) 60%, transparent); }
++/* Kancing di pojok kartu fitur: memakai rupa .pita-kancing (kancing krem, jahitan silang merah), terus berputar pelan */
++.kartu-kain .kancing-kartu { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; }
++@media (prefers-reduced-motion: no-preference) {
++    .kancing-kartu { animation: kancing-putar 7s linear infinite; }
++    .kartu-kain:nth-child(even) .kancing-kartu { animation-direction: reverse; animation-duration: 9s; }
++}
++@keyframes kancing-putar { to { rotate: 360deg; } }
++
+ .kartu-fitur { transition: background-color 200ms ease-out, box-shadow 200ms ease-out; }
+ .kartu-fitur h3, .kartu-fitur p, .kartu-fitur .ikon-fitur { transition: color 200ms ease-out; }
+ .kartu-fitur:hover,
+@@ -853,8 +888,8 @@ .stiker-perca .kain-perca {
+ }
+ 
+ /* ===== Ajakan daftar: dua potong kain yang dijahit jadi satu (resources/views/landing/sections/cta.blade.php) =====
+-   Kiri kain kepar merah (pengrajin), kanan kain lurik (penyedia). Di layar lebar keduanya sedikit miring
+-   dan bertumpuk di sambungan, dijahit silang warna teal. Di layar kecil bertumpuk atas-bawah.
++   Kiri kain kepar merah (pengrajin), kanan kain lurik (penyedia). Di layar lebar keduanya lurus sejajar
++   dengan mesin jahit di kolom tengah. Di layar kecil bertumpuk atas-bawah, dijahit silang warna teal.
+    Di luar @layer supaya menang dari gaya dasar h3 (text-teal). */
+ .ajakan-sambungan { isolation: isolate; }
+ .ajakan-kain {
+@@ -927,19 +962,76 @@ .ajakan-jahitan-datar {
+ 
+ @media (min-width: 64rem) {
+     .ajakan-kain { min-height: 380px; }
+-    .ajakan-kain-merah { border-radius: 26px 8px 8px 22px; transform: rotate(-1deg); }
+-    .ajakan-kain-lurik { border-radius: 8px 22px 26px 8px; transform: rotate(.8deg); margin-left: -10px; }
++    .ajakan-kain-merah, .ajakan-kain-lurik { border-radius: 24px; }
+     .ajakan-jahitan-datar { display: none; }
+-    .ajakan-jahitan-tegak {
+-        display: block;
++}
++
++/* Mesin jahit besar di atas kain penyedia. Kain merah lebar keluar dari bawah jarum, turun di belakang kain penyedia
++   dan pita, sampai dasar section (tinggi diatur resources/js/mesin-jahit.js). Tersembunyi di layar kecil. */
++.ajakan-kanan { position: relative; display: grid; }
++.ajakan-kanan > .ajakan-kain { position: relative; z-index: 1; }
++.ajakan-mesin { display: none; }
++@media (min-width: 64rem) {
++    .ajakan-mesin {
++        --lebar-mesin: 240px;
++        --jarum-x: calc(var(--lebar-mesin) * 42 / 160); /* jarum di x 42 dari viewBox 160 */
+         position: absolute;
+-        z-index: 2;
+-        top: 7%;
+-        left: calc(50% - 17px);
+-        width: 24px;
+-        height: 86%;
++        left: calc(50% - var(--jarum-x));
++        bottom: calc(100% + 34px); /* sedikit di atas kain, supaya kain merahnya terlihat keluar dari mesin */
++        /* Tanpa z-index: mesin dan kain merah ditumpuk terpisah terhadap kain penyedia (lihat z-index masing-masing) */
++        display: block;
++        width: var(--lebar-mesin);
+     }
+ }
++.mesin-jahit {
++    position: relative;
++    z-index: 3;
++    display: block;
++    width: 100%;
++    overflow: visible;
++    filter: drop-shadow(0 12px 12px color-mix(in srgb, var(--color-tinta) 30%, transparent));
++}
++.mj-badan { fill: var(--color-teal); }
++.mj-garis { fill: none; stroke: var(--color-krem); stroke-width: 3; stroke-linecap: round; opacity: .55; }
++.mj-utas { fill: none; stroke: var(--color-merah-tombol); stroke-width: 1.4; }
++.mj-benang { fill: var(--color-merah-tombol); }
++.mj-logam { fill: var(--color-garis); stroke: var(--color-abu); stroke-width: 1; }
++.mj-logam-garis, .mj-jarum-garis { fill: none; stroke: var(--color-abu); stroke-width: 1.6; stroke-linecap: round; }
++.mj-roda-luar { fill: var(--color-merah-tombol); }
++.mj-roda-jari { fill: none; stroke: var(--color-krem); stroke-width: 2.5; stroke-linecap: round; }
++.mj-roda-poros { fill: var(--color-krem); }
++.mj-roda { transform-box: fill-box; transform-origin: center; }
++/* Kain merah lebar yang sedang dijahit: kepar merah dengan jahitan putus-putus krem di tengah (14px benang, 10px celah) */
++.mesin-kain {
++    --langkah: 24px; /* panjang satu tusukan = jarak kain maju tiap jarum turun */
++    /* Selebar alas mesin (x 8 sampai 152 dari viewBox 160); jahitan tetap tepat di bawah jarum */
++    --kiri-kain: calc(var(--lebar-mesin) * 8 / 160);
++    --lebar-kain: calc(var(--lebar-mesin) * 144 / 160);
++    --jahit-x: calc(var(--jarum-x) - var(--kiri-kain) - 1.5px);
++    position: absolute;
++    z-index: 0; /* di bawah mesin (z 3) dan di belakang kain penyedia (z 1) */
++    top: calc(100% - 14px);
++    left: var(--kiri-kain);
++    width: var(--lebar-kain);
++    height: var(--panjang-kain, 400px);
++    background-color: var(--color-merah-tombol);
++    background-image:
++        linear-gradient(to bottom, var(--color-krem) 0 14px, transparent 14px),
++        repeating-linear-gradient(45deg, color-mix(in srgb, var(--color-krem) 10%, transparent) 0 1.6px, transparent 1.6px 5px);
++    background-size: 3px var(--langkah), auto;
++    background-position: var(--jahit-x) 0, 0 0;
++    background-repeat: repeat-y, repeat;
++    box-shadow: inset 10px 0 10px -8px color-mix(in srgb, var(--color-tinta) 35%, transparent), inset -10px 0 10px -8px color-mix(in srgb, var(--color-tinta) 35%, transparent);
++}
++@media (prefers-reduced-motion: no-preference) {
++    .mj-jarum { animation: mj-jarum .35s ease-in-out infinite alternate; }
++    .mj-roda { animation: mj-roda .7s linear infinite; }
++    .mesin-kain { animation: mesin-kain-turun .7s linear infinite; }
++}
++@keyframes mj-jarum { to { transform: translateY(8px); } }
++@keyframes mj-roda { to { rotate: 360deg; } }
++@keyframes mesin-kain-turun { to { background-position: var(--jahit-x) var(--langkah), 0 var(--langkah); } }
++
+ 
+ /* Satu-satunya gerak otomatis di section ini: jahitan silang tergambar satu per satu saat section di-scroll masuk.
+    Hanya untuk browser yang mendukung scroll-driven animation; selain itu jahitan langsung tampil. */
+@@ -966,8 +1058,8 @@ .ajakan-pita {
+     position: relative;
+     z-index: 3;
+     display: grid;
+-    width: min(1000px, 100% - 16px);
+-    margin: -26px auto 0;
++    width: 100%;
++    margin: 24px auto 0;
+     padding: 26px 56px;
+     background-color: var(--color-teal);
+     background-image: linear-gradient(to bottom, transparent 7px, var(--tepi-pita) 7px 8px, transparent 8px calc(100% - 8px), var(--tepi-pita) calc(100% - 8px) calc(100% - 7px), transparent calc(100% - 7px));
+@@ -975,7 +1067,6 @@ .ajakan-pita {
+     /* Layar kecil: pita menggantung, ujung bawahnya dipotong huruf V */
+     clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 18px), 0 100%);
+     padding-bottom: 40px;
+-    transform: rotate(-.6deg);
+     filter: drop-shadow(0 14px 16px color-mix(in srgb, var(--color-tinta) 28%, transparent));
+ }
+ .ajakan-pita::before,
+@@ -993,19 +1084,55 @@ @media (max-width: 63.99rem) {
+     .ajakan-pita::before { top: 12px; bottom: auto; left: 32px; right: 32px; border-left: 0; border-top: 2px dashed var(--color-merah); }
+     .ajakan-pita::after { display: none; }
+ }
+-.ajakan-pita li { padding-block: 12px; }
++.ajakan-pita li { display: flex; align-items: center; gap: 14px; padding-block: 12px; }
+ .ajakan-pita li + li { border-top: 1.5px dashed var(--tepi-pita); }
+-.ajakan-pita b { display: block; font-weight: 600; }
+-.ajakan-pita span { display: block; font-size: 15px; line-height: 1.45; color: color-mix(in srgb, var(--color-krem) 86%, transparent); }
++.pita-teks b { display: block; font-weight: 700; font-size: 17px; line-height: 1.3; }
++.pita-teks span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.4; color: color-mix(in srgb, var(--color-krem) 86%, transparent); }
++/* Kancing krem empat lubang, dijahit silang benang merah. Berputar sedikit saat butirnya disorot. */
++.pita-kancing {
++    position: relative;
++    flex: none;
++    width: 40px;
++    height: 40px;
++    border-radius: 50%;
++    background:
++        radial-gradient(circle at 37% 37%, var(--color-teal) 0 2.4px, transparent 2.9px),
++        radial-gradient(circle at 63% 37%, var(--color-teal) 0 2.4px, transparent 2.9px),
++        radial-gradient(circle at 37% 63%, var(--color-teal) 0 2.4px, transparent 2.9px),
++        radial-gradient(circle at 63% 63%, var(--color-teal) 0 2.4px, transparent 2.9px),
++        var(--color-krem);
++    box-shadow:
++        inset 0 0 0 3px color-mix(in srgb, var(--color-krem) 80%, var(--color-tinta)),
++        inset 0 0 0 7px var(--color-krem),
++        inset 0 0 0 8px color-mix(in srgb, var(--color-krem) 85%, var(--color-tinta)),
++        0 4px 8px -2px color-mix(in srgb, var(--color-tinta) 45%, transparent);
++    transition: rotate .35s ease;
++}
++.pita-kancing::before,
++.pita-kancing::after {
++    content: "";
++    position: absolute;
++    left: 37%;
++    top: calc(50% - 1px);
++    width: 26%;
++    height: 2px;
++    border-radius: 1px;
++    background: var(--color-merah-tombol);
++    transform: rotate(45deg) scaleX(1.414);
++}
++.pita-kancing::after { transform: rotate(-45deg) scaleX(1.414); }
++@media (prefers-reduced-motion: no-preference) {
++    .ajakan-pita li:hover .pita-kancing { rotate: 90deg; }
++}
+ @media (min-width: 64rem) {
+     .ajakan-pita {
+         grid-template-columns: repeat(3, minmax(0, 1fr));
+-        margin-top: -30px;
++        margin-top: 28px;
+         padding: 26px 56px;
+         /* Ujung kiri dan kanan dipotong huruf V */
+         clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%, 18px 50%);
+     }
+-    .ajakan-pita li { padding: 4px 26px; }
++    .ajakan-pita li { padding: 4px 22px; }
+     .ajakan-pita li + li { border-top: 0; border-left: 1.5px dashed var(--tepi-pita); }
+ }
+ /* Tombol di kain ajakan: sedikit tertekan saat diklik */
+@@ -1040,17 +1167,39 @@ .kain-kepar-teal {
+     background-image: repeating-linear-gradient(45deg, color-mix(in srgb, var(--color-krem) 9%, transparent) 0 1.6px, transparent 1.6px 5px);
+ }
+ 
++/* Kata merah di judul ("pemasukan.", "satu tempat.", "10 kg."): masuk dari kiri saat di-scroll turun,
++   dan hilang lagi saat di-scroll naik (animasi terikat posisi scroll). Tanpa dukungan, kata langsung tampil. */
++.kata-muncul { display: inline-block; }
++/* Di atas kain teal, teks merah kontrasnya terlalu rendah: kata jadi tambalan merah berjahit dengan teks krem (kontras sekitar 5:1) */
++.kata-tambalan {
++    padding: 0 .22em .06em;
++    border-radius: .14em;
++    background: var(--color-merah-tombol);
++    color: var(--color-krem);
++    outline: 1.5px dashed color-mix(in srgb, var(--color-krem) 60%, transparent);
++    outline-offset: -.12em;
++    rotate: -1.5deg;
++}
++@supports (animation-timeline: view()) {
++    @media (prefers-reduced-motion: no-preference) {
++        .kata-muncul { animation: kata-muncul linear both; animation-timeline: view(); animation-range: entry 60% cover 45%; }
++    }
++}
++@keyframes kata-muncul {
++    from { opacity: 0; clip-path: inset(-.25em 100% -.35em 0); translate: -.3em 0; }
++    to { opacity: 1; clip-path: inset(-.25em -.1em -.35em 0); translate: 0 0; }
++}
++
+ /* Kain yang digunting (panel stok penyedia).
+-   Tepi gerigi dibuat dengan dua mask bertingkat: .gerigi-atas-bawah untuk atas-bawah, .kain-gunting untuk kiri-kanan,
+-   sudut kiri atas yang terpotong, dan celah guntingan dari kanan. Gunting dan perca ada di luar mask supaya tidak terpotong. */
+-@property --potong { syntax: "<number>"; inherits: true; initial-value: 1; }
++   Tepi gerigi dibuat dengan dua mask bertingkat: .gerigi-atas-bawah untuk atas-bawah, .kain-gunting untuk kiri-kanan
++   dan sudut kiri atas yang terpotong. Di dalamnya gunting memotong melingkari kotak (jalur sama: inset --jarak-potong).
++   Gunting dan perca ada di luar mask supaya tidak terpotong. */
++@property --potong { syntax: "<number>"; inherits: true; initial-value: .97; }
+ .potong-wadah {
+     --gerigi: 9px;
+-    --sudut: 46px;          /* jarak potongan sudut dari pojok */
+-    --panjang-potong: 42cqw; /* panjang celah guntingan saat selesai */
+-    --tinggi-potong: 46px;   /* jarak celah dari bawah kain */
++    --sudut: 46px;        /* jarak potongan sudut dari pojok */
++    --jarak-potong: 32px; /* jarak jalur gunting dari tepi kain */
+     position: relative;
+-    container-type: inline-size;
+     view-timeline-name: --potong-kain;
+     /* Bayangan di wadah: mask pada kain akan memotong bayangan kalau dipasang di kain sendiri */
+     filter: drop-shadow(0 14px 16px color-mix(in srgb, var(--color-tinta) 14%, transparent));
+@@ -1061,25 +1210,34 @@ .gerigi-atas-bawah {
+         conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--gerigi)) 51% repeat-x;
+ }
+ .kain-gunting {
+-    --ujung-potong: calc(100cqw - var(--potong) * var(--panjang-potong));
+     border-radius: 0;
+     mask:
+         linear-gradient(135deg, #0000 var(--sudut), #000 calc(var(--sudut) + .5px)),
+-        conic-gradient(from 0deg at var(--ujung-potong) calc(100% - var(--tinggi-potong)), #000 0 89.2deg, #0000 89.2deg 90.8deg, #000 90.8deg),
+         conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) left / 51% calc(2 * var(--gerigi)) repeat-y,
+         conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) right / 51% calc(2 * var(--gerigi)) repeat-y;
+-    mask-composite: intersect, intersect, add, add;
++    mask-composite: intersect, add, add;
+ }
+ .kain-gunting::before { border-radius: 4px; }
+-/* Garis potong putus-putus: sisa jalur yang belum digunting */
+-.garis-potong {
++/* Jalur potong: rect SVG dengan pathLength 100, jadi --potong (0 sampai 1) langsung jadi panjang guntingan */
++.jalur-potong {
+     position: absolute;
+-    left: 14cqw;
+-    right: calc(var(--potong) * var(--panjang-potong) + 2px);
+-    bottom: var(--tinggi-potong);
+-    border-top: 1.6px dashed color-mix(in srgb, var(--color-teal) 55%, transparent);
++    inset: var(--jarak-potong);
++    width: calc(100% - 2 * var(--jarak-potong));
++    height: calc(100% - 2 * var(--jarak-potong));
++    z-index: -1;
++    overflow: visible;
+     pointer-events: none;
+ }
++.jalur-potong rect { fill: none; }
++.jalur-sisa { stroke: color-mix(in srgb, var(--color-teal) 55%, transparent); stroke-width: 1.6; stroke-dasharray: .35 .35; }
++/* Bekas guntingan: celah krem dengan bayangan tipis di satu sisi */
++.jalur-terpotong {
++    stroke: var(--color-krem);
++    stroke-width: 3;
++    stroke-linecap: round;
++    stroke-dasharray: calc(var(--potong) * 100) 200;
++    filter: drop-shadow(0 1.5px 0 color-mix(in srgb, var(--color-tinta) 28%, transparent));
++}
+ /* Potongan sudut kiri atas, tergeletak sedikit bergeser */
+ .perca-sudut {
+     position: absolute;
+@@ -1092,17 +1250,21 @@ .perca-sudut {
+     pointer-events: none;
+ }
+ .perca-sudut > span { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
+-/* Gunting: poros diletakkan tepat di depan ujung celah */
++/* Gunting berjalan di jalur yang sama dengan .jalur-potong, ujung bilah menghadap arah potong */
+ .gunting {
+     position: absolute;
+-    left: calc(100cqw - var(--potong) * var(--panjang-potong) + 20px);
+-    bottom: var(--tinggi-potong);
+-    width: clamp(112px, 30cqw, 148px);
+-    transform: translate(-50%, 50%) rotate(-4deg);
++    top: 0;
++    left: 0;
++    width: clamp(108px, 26vw, 140px);
++    /* offset-path diisi resources/js/gunting-kain.js (path sesuai ukuran kain) */
++    offset-distance: calc(var(--potong) * 100%);
++    offset-rotate: auto 180deg;
+     filter: drop-shadow(0 10px 8px color-mix(in srgb, var(--color-tinta) 30%, transparent));
+     overflow: visible;
+     pointer-events: none;
+ }
++/* Tanpa JavaScript: gunting diam di sisi kiri, di ujung guntingan */
++.gunting:not([data-jalur]) { left: var(--jarak-potong); top: calc(var(--jarak-potong) + 34px); translate: -50% -50%; rotate: 90deg; }
+ .gunting-bilah { fill: color-mix(in srgb, var(--color-garis) 55%, var(--color-white)); stroke: var(--color-abu); stroke-width: 1.2; stroke-linejoin: round; }
+ .gunting-gagang-isi { fill: var(--color-merah-tombol); }
+ .gunting-gagang { fill: none; stroke: var(--color-merah-tombol); stroke-width: 7; }
+@@ -1110,17 +1272,17 @@ .gunting-baut { fill: var(--color-teal); stroke: var(--color-white); stroke-widt
+ .gunting-a { rotate: 13deg; }
+ .gunting-b { rotate: -13deg; }
+ 
+-/* Saat di-scroll: celah memanjang dan gunting maju sambil membuka-menutup. Tanpa dukungan, tampil sudah tergunting. */
++/* Saat di-scroll: gunting berkeliling sambil membuka-menutup. Tanpa dukungan, tampil hampir selesai menggunting. */
+ @supports (animation-timeline: view()) {
+     @media (prefers-reduced-motion: no-preference) {
+-        .potong-wadah { animation: potong-maju linear both; animation-timeline: --potong-kain; animation-range: entry 40% cover 55%; }
+-        .gunting-a { animation: bilah-a linear both; animation-timeline: --potong-kain; animation-range: entry 40% cover 55%; }
+-        .gunting-b { animation: bilah-b linear both; animation-timeline: --potong-kain; animation-range: entry 40% cover 55%; }
++        .potong-wadah { animation: potong-maju linear both; animation-timeline: --potong-kain; animation-range: entry 30% exit 25%; }
++        .gunting-a { animation: bilah-a linear both; animation-timeline: --potong-kain; animation-range: entry 30% exit 25%; }
++        .gunting-b { animation: bilah-b linear both; animation-timeline: --potong-kain; animation-range: entry 30% exit 25%; }
+     }
+ }
+-@keyframes potong-maju { from { --potong: .12; } to { --potong: 1; } }
+-@keyframes bilah-a { 0%, 40%, 80% { rotate: 14deg; } 20%, 60% { rotate: 2deg; } 100% { rotate: 13deg; } }
+-@keyframes bilah-b { 0%, 40%, 80% { rotate: -14deg; } 20%, 60% { rotate: -2deg; } 100% { rotate: -13deg; } }
++@keyframes potong-maju { from { --potong: 0; } to { --potong: .97; } }
++@keyframes bilah-a { 0.0% { rotate: 14deg; } 4.17% { rotate: 2deg; } 8.33% { rotate: 14deg; } 12.5% { rotate: 2deg; } 16.67% { rotate: 14deg; } 20.83% { rotate: 2deg; } 25.0% { rotate: 14deg; } 29.17% { rotate: 2deg; } 33.33% { rotate: 14deg; } 37.5% { rotate: 2deg; } 41.67% { rotate: 14deg; } 45.83% { rotate: 2deg; } 50.0% { rotate: 14deg; } 54.17% { rotate: 2deg; } 58.33% { rotate: 14deg; } 62.5% { rotate: 2deg; } 66.67% { rotate: 14deg; } 70.83% { rotate: 2deg; } 75.0% { rotate: 14deg; } 79.17% { rotate: 2deg; } 83.33% { rotate: 14deg; } 87.5% { rotate: 2deg; } 91.67% { rotate: 14deg; } 95.83% { rotate: 2deg; } 100.0% { rotate: 14deg; } }
++@keyframes bilah-b { 0.0% { rotate: -14deg; } 4.17% { rotate: -2deg; } 8.33% { rotate: -14deg; } 12.5% { rotate: -2deg; } 16.67% { rotate: -14deg; } 20.83% { rotate: -2deg; } 25.0% { rotate: -14deg; } 29.17% { rotate: -2deg; } 33.33% { rotate: -14deg; } 37.5% { rotate: -2deg; } 41.67% { rotate: -14deg; } 45.83% { rotate: -2deg; } 50.0% { rotate: -14deg; } 54.17% { rotate: -2deg; } 58.33% { rotate: -14deg; } 62.5% { rotate: -2deg; } 66.67% { rotate: -14deg; } 70.83% { rotate: -2deg; } 75.0% { rotate: -14deg; } 79.17% { rotate: -2deg; } 83.33% { rotate: -14deg; } 87.5% { rotate: -2deg; } 91.67% { rotate: -14deg; } 95.83% { rotate: -2deg; } 100.0% { rotate: -14deg; } }
+ 
+ /* Label gantung: karton krem berujung runcing, berlubang, diikat tali merah */
+ .label-gantung {
+@@ -1174,6 +1336,61 @@ .pita-meteran {
+     box-shadow: 0 10px 18px -12px color-mix(in srgb, var(--color-tinta) 40%, transparent);
+ }
+ 
++/* Meteran jahit di nota: pita krem bergaris ukur teal yang melingkari nota.
++   Jalur (d dan viewBox) dibuat resources/js/meteran-nota.js. --hampar 0 = tergulung, 1 = terhampar penuh.
++   Mask pada pita memperlihatkan bagian yang sudah terhampar; gulungannya berjalan di ujung bagian itu. */
++@property --hampar { syntax: "<number>"; inherits: true; initial-value: 1; }
++.meteran-wadah { position: relative; isolation: isolate; view-timeline-name: --meteran-nota; }
++.meteran-wadah > .nota-bayang { position: relative; z-index: 1; }
++.meteran-lingkar {
++    position: absolute;
++    inset: calc(-1 * var(--luar, 54px));
++    width: calc(100% + 2 * var(--luar, 54px));
++    height: calc(100% + 2 * var(--luar, 54px));
++    overflow: visible;
++    pointer-events: none;
++    filter: drop-shadow(0 6px 6px color-mix(in srgb, var(--color-tinta) 30%, transparent));
++}
++.meteran-jalur { fill: none; stroke-linejoin: round; }
++.meteran-pita { stroke: var(--color-krem); stroke-width: 18; }
++/* Garis ukur menempel di satu tepi pita: garis pendek tiap 6px, garis panjang tiap 30px */
++.meteran-garis-kecil { stroke: var(--color-teal); stroke-width: 6; stroke-dasharray: 1.2 4.8; }
++.meteran-garis-besar { stroke: var(--color-merah-tombol); stroke-width: 11; stroke-dasharray: 1.6 28.4; }
++.meteran-buka { stroke: var(--color-white); stroke-width: 24; stroke-dasharray: calc(var(--hampar) * 100) 200; }
++/* Gulungan meteran: kaset bulat di ujung pita. Putaran dan ukurannya di ::before,
++   karena rotate/scale di elemen yang sama akan ikut memutar posisi offset-path. */
++.meteran-gulungan {
++    position: absolute;
++    top: 0;
++    left: 0;
++    z-index: 2;
++    width: 46px;
++    height: 46px;
++    offset-distance: calc(var(--hampar) * 100%);
++    pointer-events: none;
++}
++.meteran-gulungan::before {
++    content: "";
++    position: absolute;
++    inset: 0;
++    border-radius: 50%;
++    background:
++        radial-gradient(circle, var(--color-teal) 0 5px, var(--color-krem) 5.5px 9px, transparent 9.5px),
++        repeating-radial-gradient(circle, var(--color-krem) 0 2px, color-mix(in srgb, var(--color-teal) 35%, var(--color-krem)) 2px 3px);
++    box-shadow: inset 0 0 0 3px var(--color-merah-tombol), 0 8px 10px -4px color-mix(in srgb, var(--color-tinta) 45%, transparent);
++    rotate: calc(var(--hampar) * 1440deg);
++    /* Makin terhampar, gulungan makin kecil */
++    scale: calc(1.3 - var(--hampar) * .45);
++}
++.meteran-gulungan:not([data-jalur]) { display: none; }
++
++@supports (animation-timeline: view()) {
++    @media (prefers-reduced-motion: no-preference) {
++        .meteran-wadah { animation: meteran-hampar linear both; animation-timeline: --meteran-nota; animation-range: entry 20% cover 55%; }
++    }
++}
++@keyframes meteran-hampar { from { --hampar: 0; } to { --hampar: 1; } }
++
+ /* Nota serah terima: kertas putih bertepi bawah sobek (gerigi) */
+ .nota-bayang { filter: drop-shadow(0 22px 22px color-mix(in srgb, var(--color-tinta) 38%, transparent)); transform: rotate(1.2deg); }
+ .nota {
+diff --git a/resources/js/app.js b/resources/js/app.js
+index e119fe6..951e6f0 100644
+--- a/resources/js/app.js
++++ b/resources/js/app.js
+@@ -6,6 +6,9 @@ import { mulaiBenangLangkah } from './benang-langkah.js';
+ import { mulaiStikerMencar } from './stiker-mencar.js';
+ import { mulaiKetikJudul } from './ketik-judul.js';
+ import { mulaiJahitPaket } from './jahit-paket.js';
++import { mulaiGuntingKain } from './gunting-kain.js';
++import { mulaiMeteranNota } from './meteran-nota.js';
++import { mulaiMesinJahit } from './mesin-jahit.js';
+ 
+ const wadahKain = document.querySelector('[data-kain]');
+ const gerakDikurangi = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+@@ -90,3 +93,12 @@ mulaiKetikJudul();
+ 
+ // Contoh kasus: benang menjahit penyedia yang diambil lalu masuk ke total paket
+ mulaiJahitPaket();
++
++// Untuk penyedia: gunting memotong melingkari kotak di kain kanvas mengikuti scroll
++mulaiGuntingKain();
++
++// Dampak: meteran jahit melingkari nota, terhampar dan tergulung mengikuti scroll
++mulaiMeteranNota();
++
++// Ajakan daftar: kain dari mesin jahit diteruskan sampai gulungan kain di bawah
++mulaiMesinJahit();
+diff --git a/resources/js/jahit-paket.js b/resources/js/jahit-paket.js
+index d842827..d5f13e9 100644
+--- a/resources/js/jahit-paket.js
++++ b/resources/js/jahit-paket.js
+@@ -1,8 +1,9 @@
+ /**
+  * Contoh kasus: benang merah "mengumpulkan stok", terjahit mengikuti scroll.
+  *
+- * Benang turun melewati kancing A → B → C, membelok di sisi luar kancing D (jenisnya tidak sesuai),
+- * lalu masuk ke kotak Total paket. Panjang benang mengikuti posisi scroll (seperti benang di
++ * Benang membentang dari atas daftar (sejajar label "Data contoh"), turun melewati kancing A → B → C,
++ * membelok di sisi luar kancing D (jenisnya tidak sesuai, jadi tidak dijahit), lalu lurus menembus
++ * kotak Total paket sampai tepi bawahnya. Panjang benang mengikuti posisi scroll (seperti benang di
+  * "Cara kerjanya"): scroll turun menjahit, scroll naik membuka jahitan lagi. Setiap kali benang
+  * sampai di satu penyedia, kancingnya terjahit (lubang merah) dan total paket bertambah.
+  *
+@@ -10,7 +11,9 @@
+  */
+ 
+ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+-const PENA = 0.75; // "jarum" berada di 75% tinggi layar, jadi jahitan selesai saat kartu masih di tengah layar
++const PENA = 0.85; // "jarum" berada di 85% tinggi layar, jadi jahitan sampai bawah selagi kotak total masih terlihat
++const AWAL_ATAS = 26; // benang mulai sekian px di atas daftar, sejajar label "Data contoh"
++const SKALA_JARUM = 1.5; // jarum dibuat 1,5 kali ukuran jarum di "Cara kerjanya"
+ 
+ function pasang(wadah) {
+     const svg = wadah.querySelector('[data-jahit-svg]');
+@@ -39,8 +42,9 @@ function pasang(wadah) {
+         });
+         const k = akhir.getBoundingClientRect();
+         const x0 = pusat[0].x;
+-        const awalY = pusat[0].y - pusat[0].r - 14;
+-        const ujung = { x: x0, y: k.top - kotak.top + 10 };
++        const awalY = -AWAL_ATAS;
++        // Ujung benang: menembus kotak Total paket sampai dekat tepi bawahnya
++        const ujung = { x: x0, y: k.bottom - kotak.top - 6 };
+ 
+         // Jalur: lurus menembus kancing yang diambil, melengkung di sisi luar kancing yang ditolak
+         let d = `M${x0.toFixed(1)} ${awalY.toFixed(1)}`;
+@@ -99,7 +103,7 @@ function pasang(wadah) {
+         const p = isi.getPointAtLength(clamp(tampil, 0, total));
+         const q = isi.getPointAtLength(clamp(tampil - 3, 0, total));
+         const sudut = (Math.atan2(p.y - q.y, p.x - q.x) * 180) / Math.PI;
+-        jarum.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${sudut.toFixed(1)})`);
++        jarum.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${sudut.toFixed(1)}) scale(${SKALA_JARUM})`);
+         jarum.toggleAttribute('data-sembunyi', tampil < 2 || tampil > total - 2);
+ 
+         let kg = 0;
+diff --git a/resources/js/stiker-mencar.js b/resources/js/stiker-mencar.js
+index 3d925f5..50f5f7d 100644
+--- a/resources/js/stiker-mencar.js
++++ b/resources/js/stiker-mencar.js
+@@ -41,7 +41,8 @@ export function mulaiStikerMencar() {
+ 
+         if (judul) {
+             // 0 di puncak halaman, 1 sebelum judul tertutup header, supaya gerak menyebarnya masih terlihat
+-            const jarak = Math.max(1, (judul.getBoundingClientRect().bottom + window.scrollY) * 0.6);
++            // Stiker selesai memencar lebih awal (0,3 dari jarak ke dasar judul), jadi "Daya besar" masih terlihat di bawah header saat stiker sudah menyebar
++            const jarak = Math.max(1, (judul.getBoundingClientRect().bottom + window.scrollY) * 0.3);
+             const p = clamp(window.scrollY / jarak, 0, 1);
+             // Di layar kecil sebarnya dipendekkan supaya stiker tidak keluar layar
+             const jauh = kecil ? lebar * 0.1 : Math.min(lebar * 0.22, 280);
+diff --git a/resources/views/components/landing/feature-card.blade.php b/resources/views/components/landing/feature-card.blade.php
+index e47aeea..36de52f 100644
+--- a/resources/views/components/landing/feature-card.blade.php
++++ b/resources/views/components/landing/feature-card.blade.php
+@@ -10,12 +10,13 @@
+ @endphp
+ 
+ <article @class([
+-    'kartu-fitur relative grid min-h-[236px] grid-cols-[auto_1fr] grid-rows-[auto_auto_1fr] items-center gap-x-3 overflow-hidden rounded-[22px] p-7 pb-12 lg:min-h-[260px]',
+-    'bg-teal' => $inti,
+-    'bg-white ring-1 ring-garis ring-inset' => ! $inti,
++    'kartu-fitur kartu-kain relative grid min-h-[236px] grid-cols-[auto_1fr] grid-rows-[auto_auto_1fr] items-center gap-x-3 overflow-hidden p-7 pt-9 pb-12 lg:min-h-[260px]',
++    // Potongan kain: kepar teal untuk fitur inti, linen biru muda untuk yang lain (gaya di app.css, "Kartu fitur dari kain")
++    'kain-kepar-teal' => $inti,
++    'kain-linen' => ! $inti,
+ ])>
+     <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" @class(['ikon-fitur', 'text-white' => $inti, 'text-teal' => ! $inti])>{!! $ikonSvg !!}</svg>
+-    <h3 @class(['font-sans text-[21px] font-bold leading-tight', 'text-white' => $inti])>{{ $judul }}</h3>
++    <h3 @class(['pr-8 font-sans text-[21px] font-bold leading-tight', 'text-white' => $inti])>{{ $judul }}</h3>
+     <p @class(['col-span-full mt-4 self-start text-[17px] leading-relaxed', 'text-white/90' => $inti, 'text-abu' => ! $inti])>{{ $slot }}</p>
+     @if ($poin)
+         <ul @class(['poin-fitur col-span-full mt-4 grid gap-1.5 self-start text-[15px] font-medium', 'text-white' => $inti, 'text-tinta' => ! $inti])>
+@@ -25,6 +26,9 @@
+         </ul>
+     @endif
+ 
++    {{-- Kancing dijahit di pojok kanan atas, terus berputar pelan (gaya .kancing-kartu di app.css) --}}
++    <span class="pita-kancing kancing-kartu" aria-hidden="true"></span>
++
+     {{-- Jarum dan benang: menjahit tepi bawah kartu saat kartu disorot (lihat .kartu-fitur di app.css) --}}
+     <span class="jahit-kartu" aria-hidden="true">
+         <span class="jahit-benang"></span>
+diff --git a/resources/views/landing/sections/cara-kerja.blade.php b/resources/views/landing/sections/cara-kerja.blade.php
+index 4456e27..0ee3099 100644
+--- a/resources/views/landing/sections/cara-kerja.blade.php
++++ b/resources/views/landing/sections/cara-kerja.blade.php
+@@ -4,7 +4,7 @@
+ --}}
+ <section id="cara-kerja" class="relative z-[2] pb-20 sm:pb-28">
+     <div class="mx-auto w-[min(1160px,100%-48px)]">
+-        <h2 class="text-[clamp(32px,4vw,46px)]">Cara kerjanya</h2>
++        <h2 class="text-[clamp(32px,4vw,46px)]"><span class="kata-muncul text-merah-tombol">Cara</span> kerjanya</h2>
+ 
+         <div data-benang class="benang-langkah relative mt-13">
+             {{-- Jalur benang digambar JS dari posisi tiap nomor langkah --}}
+diff --git a/resources/views/landing/sections/contoh-kasus.blade.php b/resources/views/landing/sections/contoh-kasus.blade.php
+index 7b6528f..a7a23b5 100644
+--- a/resources/views/landing/sections/contoh-kasus.blade.php
++++ b/resources/views/landing/sections/contoh-kasus.blade.php
+@@ -2,14 +2,15 @@
+     <div class="mx-auto w-[min(1160px,100%-48px)]">
+         <div class="grid items-center gap-14 rounded-[28px] bg-white px-7 py-10 outline-2 outline-dashed -outline-offset-10 outline-biru lg:grid-cols-[1fr_1.15fr] lg:p-16">
+             <div>
+-                <h2 data-ketik class="max-w-[18ch] text-[clamp(32px,4vw,46px)]">Butuh 10 kg, tak ada yang punya <span class="text-merah-tombol">10 kg.</span></h2>
++                <h2 data-ketik class="max-w-[18ch] text-[clamp(32px,4vw,46px)]">Butuh 10 kg, tak ada yang punya <span class="kata-muncul text-merah-tombol">10 kg.</span></h2>
+                 <p class="mt-4 max-w-[58ch] text-[17px] text-abu">Stok jeans tebal Penyedia A, B, dan C masing-masing sedikit. Digabung, kebutuhanmu terpenuhi.</p>
+                 <p class="mt-5.5 max-w-[52ch] border-l-3 border-biru pl-3.5 text-[15px] text-abu">Penyedia D tidak masuk karena jenis kainnya beda. Syarat wajib tidak bisa ditawar.</p>
+             </div>
+ 
+             <div>
+                 <p class="mb-3 text-right text-sm text-abu">Data contoh</p>
+-                {{-- Benang merah menjahit penyedia yang diambil (A, B, C), melewati D, lalu masuk ke total paket (resources/js/jahit-paket.js) --}}
++                {{-- Benang merah dari atas daftar menjahit penyedia yang diambil (A, B, C), melewati D, lalu menembus total paket sampai bawah (resources/js/jahit-paket.js).
++                     Kotak total diberi pl-16 supaya teksnya tidak tertimpa benang. --}}
+                 <div data-jahit-paket class="relative">
+                 <svg data-jahit-svg class="pointer-events-none absolute inset-0 z-10 size-full overflow-visible" aria-hidden="true" focusable="false">
+                     <path data-jahit-jalur class="jahit-paket-jalur" fill="none" />
+@@ -46,7 +47,7 @@
+                         </li>
+                     @endforeach
+                 </ul>
+-                <div data-jahit-akhir class="jahit-paket-total mt-4 flex items-center justify-between rounded-[14px] bg-biru px-5 py-4.5 font-bold text-teal">
++                <div data-jahit-akhir class="jahit-paket-total mt-4 flex items-center justify-between rounded-[14px] bg-biru py-4.5 pr-5 pl-16 font-bold text-teal">
+                     <span>Total paket</span>
+                     @php $totalPaket = collect($penyedia)->sum('diambil').' kg dari '.collect($penyedia)->where('diambil', '>', 0)->count().' penyedia'; @endphp
+                     {{-- Angka yang dianimasikan hanya untuk mata; pembaca layar membaca versi sr-only yang tetap --}}
+diff --git a/resources/views/landing/sections/cta.blade.php b/resources/views/landing/sections/cta.blade.php
+index 68aef69..7b73ed2 100644
+--- a/resources/views/landing/sections/cta.blade.php
++++ b/resources/views/landing/sections/cta.blade.php
+@@ -1,19 +1,17 @@
+ {{--
+     Ajakan daftar: dua potong kain yang dijahit jadi satu, kain kepar merah untuk pengrajin
+-    dan kain lurik untuk penyedia. Jahitan silang di sambungannya tergambar saat section masuk
+-    layar (CSS scroll-driven, hanya jika browser mendukung dan gerak tidak dikurangi; tanpa itu
+-    jahitannya langsung tampil lengkap). Di bawahnya pita label kain berisi tiga nilai SERAYA.
++    dan kain lurik untuk penyedia. Di layar lebar, di atas kain penyedia ada mesin jahit besar yang terus menjahit
++    kain merah lebar; kain itu mengalir ke bawah di belakang kain penyedia sampai menyatu dengan gulungan kain di bawah halaman
++    (gerak berulang, berhenti kalau gerak dikurangi).
++    Di layar kecil kain bertumpuk dengan jahitan silang mendatar. Di bawahnya pita label kain berisi tiga nilai SERAYA.
+     Gaya: resources/css/app.css (bagian "Ajakan daftar"). Tombolnya x-button varian perca,
+     jadi benang lilit muncul saat tombol atau kainnya disorot.
+ --}}
+ <section class="ajakan relative z-[2] pb-20 sm:pb-28">
+     <div class="mx-auto w-[min(1160px,100%-48px)]">
+-        <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,46ch)] lg:items-end lg:gap-12">
+-            <h2 class="max-w-[14ch] text-[clamp(34px,4.6vw,56px)]">Mulai dari satu kebutuhan.</h2>
+-            <p class="max-w-[46ch] text-abu lg:pb-2">Tulis kain yang kamu cari, atau tawarkan stok yang kamu punya. Uji coba awal berfokus di Surakarta dan sekitarnya.</p>
+-        </div>
++        <h2 class="max-w-[14ch] text-[clamp(34px,4.6vw,56px)]">Mulai dari <span class="kata-muncul text-merah-tombol">satu</span> kebutuhan.</h2>
+ 
+-        <div class="ajakan-sambungan relative mt-10 grid lg:mt-14 lg:grid-cols-2">
++        <div class="ajakan-sambungan relative mt-10 grid lg:mt-24 lg:grid-cols-2 lg:gap-6">
+             {{-- Pengguna yang sudah login diarahkan ke dashboard oleh middleware guest. --}}
+             <div class="ajakan-kain ajakan-kain-merah">
+                 <h3>Saya mencari kain</h3>
+@@ -21,22 +19,46 @@
+                 <x-button :href="route('register', ['peran' => 'buyer'])" variant="perca-lurik">Daftar sebagai pengrajin</x-button>
+             </div>
+ 
+-            {{-- Jahitan silang teal di sambungan: tegak di layar lebar, mendatar saat kain bertumpuk --}}
+-            <svg class="ajakan-jahitan ajakan-jahitan-tegak" viewBox="0 0 24 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+-                @foreach (range(16, 354, 26) as $urut => $y)
+-                    <path pathLength="1" d="M5 {{ $y }}L19 {{ $y + 14 }}M19 {{ $y }}L5 {{ $y + 14 }}" style="--urut: {{ $urut }}" />
+-                @endforeach
+-            </svg>
++            {{-- Jahitan silang mendatar di sambungan saat kain bertumpuk (layar kecil) --}}
+             <svg class="ajakan-jahitan ajakan-jahitan-datar" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                 @foreach (range(16, 354, 26) as $urut => $x)
+                     <path pathLength="1" d="M{{ $x }} 5L{{ $x + 14 }} 19M{{ $x + 14 }} 5L{{ $x }} 19" style="--urut: {{ $urut }}" />
+                 @endforeach
+             </svg>
+ 
+-            <div class="ajakan-kain ajakan-kain-lurik">
+-                <h3>Saya punya stok kain</h3>
+-                <p>Catat jenis, ukuran, ketebalan, jumlah, dan lokasi. Kamu yang memutuskan berapa yang dilepas.</p>
+-                <x-button :href="route('register', ['peran' => 'provider'])" variant="perca-merah">Daftar sebagai penyedia</x-button>
++            <div class="ajakan-kanan">
++                {{-- Mesin jahit besar di atas kain penyedia (layar lebar): jarum naik-turun, kain merah lebar terus mengalir ke bawah --}}
++                <div class="ajakan-mesin" aria-hidden="true">
++                    <svg class="mesin-jahit" viewBox="0 0 160 124" focusable="false">
++                        <rect class="mj-logam" x="26" y="96" width="32" height="4" rx="1" />
++                        <rect class="mj-badan" x="8" y="98" width="144" height="18" rx="6" />
++                        <rect class="mj-badan" x="110" y="34" width="32" height="70" rx="9" />
++                        <rect class="mj-badan" x="26" y="20" width="118" height="28" rx="13" />
++                        <rect class="mj-badan" x="24" y="20" width="36" height="52" rx="9" />
++                        <path class="mj-garis" d="M42 31 H128" />
++                        <path class="mj-utas" d="M92 10 C72 6 52 10 44 26" />
++                        <path class="mj-logam-garis" d="M92 6 V1" />
++                        <rect class="mj-benang" x="84" y="6" width="16" height="14" rx="3" />
++                        <g class="mj-roda">
++                            <circle class="mj-roda-luar" cx="146" cy="46" r="15" />
++                            <path class="mj-roda-jari" d="M146 33 V59 M133 46 H159" />
++                            <circle class="mj-roda-poros" cx="146" cy="46" r="4.5" />
++                        </g>
++                        <g class="mj-jarum">
++                            <rect class="mj-logam" x="38" y="70" width="8" height="14" rx="2" />
++                            <path class="mj-jarum-garis" d="M42 84 V99" />
++                        </g>
++                        <rect class="mj-logam" x="33" y="92" width="18" height="5" rx="2" />
++                    </svg>
++                    {{-- Kain terus turun melewati pita sampai menyatu dengan gulungan kain besar di bawah halaman (panjangnya diatur resources/js/mesin-jahit.js) --}}
++                    <span class="mesin-kain"></span>
++                </div>
++
++                <div class="ajakan-kain ajakan-kain-lurik">
++                    <h3>Saya punya stok kain</h3>
++                    <p>Catat jenis, ukuran, ketebalan, jumlah, dan lokasi. Kamu yang memutuskan berapa yang dilepas.</p>
++                    <x-button :href="route('register', ['peran' => 'provider'])" variant="perca-merah">Daftar sebagai penyedia</x-button>
++                </div>
+             </div>
+         </div>
+ 
+@@ -44,8 +66,12 @@
+         <ul class="ajakan-pita">
+             @foreach ($nilai as $n)
+                 <li>
+-                    <b>{{ $n['judul'] }}</b>
+-                    <span>{{ $n['isi'] }}</span>
++                    {{-- Kancing berjahit silang sebagai penanda, bukan ikon --}}
++                    <span class="pita-kancing" aria-hidden="true"></span>
++                    <span class="pita-teks">
++                        <b>{{ $n['judul'] }}</b>
++                        <span>{{ $n['isi'] }}</span>
++                    </span>
+                 </li>
+             @endforeach
+         </ul>
+diff --git a/resources/views/landing/sections/dashboard.blade.php b/resources/views/landing/sections/dashboard.blade.php
+index 0c4c675..a22ef86 100644
+--- a/resources/views/landing/sections/dashboard.blade.php
++++ b/resources/views/landing/sections/dashboard.blade.php
+@@ -1,6 +1,6 @@
+ <section class="relative z-[2] pb-20 text-center sm:pb-28">
+     <div class="mx-auto w-[min(1160px,100%-48px)]">
+-        <h2 class="mx-auto max-w-[18ch] text-[clamp(32px,4vw,46px)]">Bandingkan paket, lihat alasannya.</h2>
++        <h2 class="mx-auto max-w-[18ch] text-[clamp(32px,4vw,46px)]">Bandingkan <span class="kata-muncul text-merah-tombol">paket,</span> lihat alasannya.</h2>
+         <p class="mx-auto mt-4 max-w-[58ch] text-abu">Setiap paket menunjukkan jumlah dari tiap penyedia, seberapa cocok materialnya, dan peringatan kalau kebutuhan baru terpenuhi sebagian.</p>
+ 
+         <div class="mt-13 overflow-hidden rounded-[28px] bg-white text-left shadow-[0_40px_80px_-40px_rgba(47,94,107,.45)] ring-1 ring-garis ring-inset">
+diff --git a/resources/views/landing/sections/fitur.blade.php b/resources/views/landing/sections/fitur.blade.php
+index 8aa42a8..fd2c664 100644
+--- a/resources/views/landing/sections/fitur.blade.php
++++ b/resources/views/landing/sections/fitur.blade.php
+@@ -1,11 +1,8 @@
+ <section id="fitur" class="relative z-[2] py-20 sm:py-28">
+     <div class="mx-auto w-[min(1160px,100%-48px)]">
+-        <div class="flex flex-wrap items-end justify-between gap-8">
+-            <h2 class="max-w-[18ch] text-[clamp(32px,4vw,46px)]">Dari mencari kain sampai memesan, <span class="block whitespace-nowrap">di <span class="text-merah-tombol">satu tempat.</span></span></h2>
+-            <p class="max-w-[58ch] text-abu">SERAYA membandingkan stok untukmu dan memberi tahu paket mana yang paling cocok.</p>
+-        </div>
++        <h2 class="max-w-[18ch] text-[clamp(32px,4vw,46px)]">Dari mencari kain sampai memesan, <span class="block whitespace-nowrap">di <span class="kata-muncul text-merah-tombol">satu tempat.</span></span></h2>
+ 
+-        <div class="mt-12 grid gap-4.5 sm:grid-cols-2 lg:grid-cols-4">
++        <div class="relative z-[1] mt-12 grid gap-4.5 sm:grid-cols-2 lg:grid-cols-4">
+             @foreach ($fitur as $item)
+                 <x-landing.feature-card :ikon="$item['ikon']" :judul="$item['judul']" :inti="$item['inti'] ?? false" :poin="$item['poin'] ?? []">
+                     {{ $item['isi'] }}
+diff --git a/resources/views/landing/sections/hero.blade.php b/resources/views/landing/sections/hero.blade.php
+index 05bf940..06ac697 100644
+--- a/resources/views/landing/sections/hero.blade.php
++++ b/resources/views/landing/sections/hero.blade.php
+@@ -4,7 +4,7 @@
+     adalah gulungan kain 3D (resources/js/kain-gulung.js) yang terbentang ke
+     bawah halaman saat di-scroll.
+ --}}
+-<section class="relative z-[2] overflow-x-clip pt-34 pb-10 text-center sm:pt-38">
++<section class="relative z-[2] overflow-x-clip pt-40 pb-10 text-center sm:pt-48">
+     {{-- Kancing yang melayang pelan, pengganti kupu-kupu di video --}}
+     <div class="pointer-events-none absolute inset-x-0 top-24 bottom-0" aria-hidden="true">
+     @foreach ([
+diff --git a/resources/views/landing/sections/penyedia-dampak.blade.php b/resources/views/landing/sections/penyedia-dampak.blade.php
+index 47097ca..52274fe 100644
+--- a/resources/views/landing/sections/penyedia-dampak.blade.php
++++ b/resources/views/landing/sections/penyedia-dampak.blade.php
+@@ -2,7 +2,7 @@
+     <div class="mx-auto grid w-[min(1160px,100%-48px)] gap-28">
+         <div id="penyedia" class="grid items-center gap-12 lg:grid-cols-2 lg:gap-18">
+             <div>
+-                <h2 class="max-w-[18ch] text-[clamp(32px,4vw,46px)] text-balance">Stok sisa jadi pemasukan.</h2>
++                <h2 class="max-w-[18ch] text-[clamp(32px,4vw,46px)] text-balance">Stok sisa jadi <span class="kata-muncul text-merah-tombol">pemasukan.</span></h2>
+                 <p class="mt-4 max-w-[58ch] text-pretty text-abu">Penjahit dan konveksi sering menyimpan kain sisa yang masih layak pakai. Di SERAYA, stok itu bisa kamu jual ke pengrajin yang memang membutuhkannya.</p>
+                 <ul class="poin-jahit mt-6 grid gap-3.5 text-pretty">
+                     <li>Catat stok dan harganya sekali, perbarui kapan saja.</li>
+@@ -13,11 +13,16 @@
+                 <x-button :href="route('register', ['peran' => 'provider'])" variant="perca-merah" class="mt-9">Daftar sebagai penyedia</x-button>
+             </div>
+             {{-- Potongan kain kanvas: label gantung stok di atasnya, pita meteran berisi kain yang sedang dicari (gaya di app.css, "Untuk penyedia dan dampak").
+-                 Kain digunting: tepi gerigi gunting zigzag, sudut kiri atas terpotong, dan gunting yang sedang membelah kain dari kanan (bergerak saat di-scroll). --}}
++                 Kain digunting: tepi gerigi gunting zigzag, sudut kiri atas terpotong, dan gunting yang memotong melingkari kotak saat di-scroll. --}}
+             <div class="potong-wadah lg:order-first">
+             <div class="gerigi-atas-bawah">
+-            <div class="kain-potong kain-kanvas kain-gunting grid min-h-[340px] place-items-center gap-8 px-6 pt-18 pb-26 sm:px-12 lg:min-h-[420px]">
+-                <p class="absolute top-6 right-7 text-sm text-teal">Data contoh</p>
++            <div class="kain-potong kain-kanvas kain-gunting grid min-h-[340px] place-items-center gap-8 px-6 pt-24 pb-20 sm:px-14 lg:min-h-[420px]">
++                {{-- Jalur gunting melingkari kotak: putus-putus = belum digunting, garis krem = sudah --}}
++                <svg class="jalur-potong" aria-hidden="true" focusable="false">
++                    <rect class="jalur-sisa" width="100%" height="100%" rx="22" pathLength="100" />
++                    <rect class="jalur-terpotong" width="100%" height="100%" rx="22" pathLength="100" />
++                </svg>
++                <p class="absolute top-13 right-13 text-sm text-teal">Data contoh</p>
+                 <div class="label-gantung">
+                     <svg class="label-tali" viewBox="0 0 160 60" aria-hidden="true" focusable="false"><path d="M158 40 C 112 44, 70 2, 2 12" /></svg>
+                     <div class="label-badan">
+@@ -27,7 +32,6 @@
+                     </div>
+                 </div>
+                 <p class="pita-meteran">Paling dicari minggu ini: kanvas dan jeans</p>
+-                <span class="garis-potong" aria-hidden="true"></span>
+             </div>
+             </div>
+                 {{-- Sudut kain yang baru digunting, tergeletak di dekatnya --}}
+@@ -52,7 +56,7 @@
+         {{-- Dampak sengaja berbeda dari baris penyedia: satu pita kain kepar teal berisi teks dan nota, bukan panel + kolom teks --}}
+         <div id="dampak" class="kain-potong kain-kepar-teal grid items-center gap-12 px-7 py-14 sm:px-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:p-16">
+             <div>
+-                <h2 class="max-w-[18ch] text-[clamp(32px,4vw,46px)] text-balance text-krem">Dampak dihitung dari kain yang <span class="whitespace-nowrap">benar-benar</span> dipakai.</h2>
++                <h2 class="max-w-[18ch] text-[clamp(32px,4vw,46px)] text-balance text-krem"><span class="kata-muncul kata-tambalan">Dampak</span> dihitung dari kain yang <span class="whitespace-nowrap">benar-benar</span> dipakai.</h2>
+                 <p class="mt-4 max-w-[52ch] text-pretty text-krem/85">Pencatat dampak SERAYA (Circular Impact Tracker) baru menghitung kain setelah penerima mengonfirmasi serah terima dan pemakaiannya.</p>
+                 <ul class="poin-jahit mt-6 grid gap-3.5 text-pretty text-krem">
+                     <li>Berat kain yang diterima dan dipakai ulang.</li>
+@@ -60,8 +64,23 @@
+                 </ul>
+                 <p class="mt-7 max-w-[52ch] text-[15px] text-pretty text-krem/85">Sejalan dengan SDG 8 (pekerjaan layak dan pertumbuhan ekonomi) dan SDG 12 (konsumsi dan produksi yang bertanggung jawab).</p>
+             </div>
+-            {{-- Nota serah terima: angka baru dicap "Tercatat" setelah dua konfirmasi --}}
+-            <div class="nota-bayang w-[min(360px,100%)] justify-self-center">
++            {{-- Nota serah terima: angka baru dicap "Tercatat" setelah dua konfirmasi.
++                 Meteran jahit melingkari nota: terhampar saat di-scroll turun, tergulung saat di-scroll naik (resources/js/meteran-nota.js) --}}
++            <div class="meteran-wadah w-[min(360px,100%)] justify-self-center">
++            <svg class="meteran-lingkar" aria-hidden="true" focusable="false">
++                <defs>
++                    <mask id="meteran-terhampar" maskUnits="userSpaceOnUse">
++                        <path class="meteran-jalur meteran-buka" pathLength="100" />
++                    </mask>
++                </defs>
++                <g mask="url(#meteran-terhampar)">
++                    <path class="meteran-jalur meteran-pita" />
++                    <path class="meteran-jalur meteran-garis-kecil" />
++                    <path class="meteran-jalur meteran-garis-besar" />
++                </g>
++            </svg>
++            <span class="meteran-gulungan" aria-hidden="true"></span>
++            <div class="nota-bayang">
+                 <div class="nota">
+                     <div class="flex justify-between gap-4 text-sm text-abu"><span>Nota serah terima</span><span>Data contoh</span></div>
+                     <p class="mt-4 font-serif text-[44px] leading-none text-teal">10 kg</p>
+@@ -73,6 +92,7 @@
+                     <p class="nota-cap">Tercatat</p>
+                 </div>
+             </div>
++            </div>
+         </div>
+     </div>
+ </section>
+diff --git a/resources/js/gunting-kain.js b/resources/js/gunting-kain.js
+new file mode 100644
+index 0000000..325272c
+--- /dev/null
++++ b/resources/js/gunting-kain.js
+@@ -0,0 +1,28 @@
++/**
++ * Panel stok penyedia: gunting berjalan melingkari kotak di dalam kain.
++ * Jalurnya dibuat sama persis dengan <rect class="jalur-potong"> (mulai dari ujung kiri lengkung atas, searah jarum jam),
++ * jadi bekas guntingan krem dan posisi gunting selalu bertemu. Gerak dan buka-tutup bilahnya diatur CSS
++ * (offset-distance dari --potong, lihat "Kain yang digunting" di app.css); skrip ini hanya menghitung ulang jalur saat ukuran kain berubah.
++ */
++const RADIUS = 22; // sama dengan rx pada rect dan nilai round di CSS
++
++function jalurKotak(w, h, j, r) {
++    const ka = w - j;
++    const bw = h - j;
++    return `M ${j + r} ${j} H ${ka - r} A ${r} ${r} 0 0 1 ${ka} ${j + r} V ${bw - r} A ${r} ${r} 0 0 1 ${ka - r} ${bw} `
++        + `H ${j + r} A ${r} ${r} 0 0 1 ${j} ${bw - r} V ${j + r} A ${r} ${r} 0 0 1 ${j + r} ${j} Z`;
++}
++
++export function mulaiGuntingKain() {
++    document.querySelectorAll('.potong-wadah').forEach((wadah) => {
++        const gunting = wadah.querySelector('.gunting');
++        if (!gunting || !CSS.supports('offset-path', 'path("M 0 0 H 1")')) return;
++
++        const atur = () => {
++            const j = parseFloat(getComputedStyle(wadah).getPropertyValue('--jarak-potong')) || 32;
++            gunting.style.offsetPath = `path("${jalurKotak(wadah.clientWidth, wadah.clientHeight, j, RADIUS)}")`;
++            gunting.dataset.jalur = '';
++        };
++        new ResizeObserver(atur).observe(wadah);
++    });
++}
+diff --git a/resources/js/mesin-jahit.js b/resources/js/mesin-jahit.js
+new file mode 100644
+index 0000000..33966fc
+--- /dev/null
++++ b/resources/js/mesin-jahit.js
+@@ -0,0 +1,19 @@
++/**
++ * Ajakan daftar: kain merah dari mesin jahit diteruskan ke bawah sampai dasar section,
++ * tempat gulungan kain halaman berada, jadi keduanya terlihat menyatu.
++ * Skrip ini hanya mengukur panjang kain (--panjang-kain) dari bawah mesin sampai dasar section;
++ * gerak kainnya diatur CSS (lihat "Mesin jahit besar di atas kain penyedia" di app.css).
++ */
++const LEBIH = 12; // sedikit masuk ke bawah gulungan supaya tidak ada celah
++
++export function mulaiMesinJahit() {
++    const section = document.querySelector('.ajakan');
++    const kain = section?.querySelector('.mesin-kain');
++    if (!kain) return;
++
++    const atur = () => {
++        const panjang = section.getBoundingClientRect().bottom - kain.getBoundingClientRect().top + LEBIH;
++        kain.style.setProperty('--panjang-kain', `${Math.max(0, Math.round(panjang))}px`);
++    };
++    new ResizeObserver(atur).observe(section);
++}
+diff --git a/resources/js/meteran-nota.js b/resources/js/meteran-nota.js
+new file mode 100644
+index 0000000..d6652e4
+--- /dev/null
++++ b/resources/js/meteran-nota.js
+@@ -0,0 +1,52 @@
++/**
++ * Untuk dampak: meteran jahit yang melingkari nota serah terima.
++ * Jalurnya spiral persegi membulat (sedikit lebih dari satu putaran, makin lama makin renggang) di sekeliling nota.
++ * Skrip ini hanya menggambar jalur sesuai ukuran nota; terhampar dan tergulungnya diatur CSS lewat --hampar
++ * (lihat "Meteran jahit di nota" di app.css), jadi ikut scroll naik dan turun.
++ */
++const PUTARAN = 1.3;   // panjang meteran, dalam putaran
++const RUNCING = 8;     // makin besar, makin mendekati persegi
++const TITIK = 260;
++
++function jalurSpiral(w, h, jarakAwal, jarakAkhir) {
++    const cx = w / 2;
++    const cy = h / 2;
++    const mulai = Math.PI * 0.75; // dari kiri bawah, berputar searah jarum jam
++    const kuasa = 2 / RUNCING;
++    const tanda = (v) => Math.sign(v) * Math.abs(v) ** kuasa;
++    const titik = [];
++    for (let i = 0; i <= TITIK; i++) {
++        const s = i / TITIK;
++        const sudut = mulai + s * PUTARAN * Math.PI * 2;
++        const jarak = jarakAwal + (jarakAkhir - jarakAwal) * s;
++        const x = cx + (w / 2 + jarak) * tanda(Math.cos(sudut));
++        const y = cy + (h / 2 + jarak) * tanda(Math.sin(sudut));
++        titik.push(`${x.toFixed(1)} ${y.toFixed(1)}`);
++    }
++    return `M ${titik.join(' L ')}`;
++}
++
++export function mulaiMeteranNota() {
++    document.querySelectorAll('.meteran-wadah').forEach((wadah) => {
++        const svg = wadah.querySelector('.meteran-lingkar');
++        const gulungan = wadah.querySelector('.meteran-gulungan');
++        if (!svg) return;
++
++        const gambar = () => {
++            const w = wadah.clientWidth;
++            const h = wadah.clientHeight;
++            const kecil = w < 340;
++            const luar = kecil ? 20 : 34; // ruang di luar nota untuk meteran
++            const d = jalurSpiral(w, h, kecil ? 10 : 16, luar + 12);
++            // Koordinat SVG = koordinat wadah, digeser sebesar ruang luar
++            svg.setAttribute('viewBox', `${-luar - 20} ${-luar - 20} ${w + 2 * luar + 40} ${h + 2 * luar + 40}`);
++            svg.style.setProperty('--luar', `${luar + 20}px`);
++            svg.querySelectorAll('.meteran-jalur').forEach((jalur) => jalur.setAttribute('d', d));
++            if (gulungan && CSS.supports('offset-path', 'path("M 0 0 H 1")')) {
++                gulungan.style.offsetPath = `path("${d}")`;
++                gulungan.dataset.jalur = '';
++            }
++        };
++        new ResizeObserver(gambar).observe(wadah);
++    });
++}

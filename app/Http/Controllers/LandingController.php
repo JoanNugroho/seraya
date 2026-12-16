@@ -51,9 +51,9 @@ class LandingController extends Controller
             ],
 
             'nilai' => [
-                ['judul' => 'Pemberdayaan ekonomi', 'isi' => 'Akses bahan baku yang lebih mudah bagi UMKM.'],
-                ['judul' => 'Pengadaan cerdas', 'isi' => 'Bandingkan dan gabungkan pasokan sesuai kebutuhan.'],
-                ['judul' => 'Ekonomi sirkular', 'isi' => 'Kain layak pakai tidak berakhir terbuang.'],
+                ['judul' => 'Bahan mudah didapat', 'isi' => 'Kain dari banyak penyedia, satu paket.'],
+                ['judul' => 'Pesan sesuai kebutuhan', 'isi' => 'Bandingkan paket, pilih yang paling cocok.'],
+                ['judul' => 'Kain tidak terbuang', 'isi' => 'Sisa produksi dipakai lagi.'],
             ],
         ]);
     }

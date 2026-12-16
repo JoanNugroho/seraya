@@ -10,12 +10,13 @@
 @endphp
 
 <article @class([
-    'kartu-fitur relative grid min-h-[236px] grid-cols-[auto_1fr] grid-rows-[auto_auto_1fr] items-center gap-x-3 overflow-hidden rounded-[22px] p-7 pb-12 lg:min-h-[260px]',
-    'bg-teal' => $inti,
-    'bg-white ring-1 ring-garis ring-inset' => ! $inti,
+    'kartu-fitur kartu-kain relative grid min-h-[236px] grid-cols-[auto_1fr] grid-rows-[auto_auto_1fr] items-center gap-x-3 overflow-hidden p-7 pt-9 pb-12 lg:min-h-[260px]',
+    // Potongan kain: kepar teal untuk fitur inti, linen biru muda untuk yang lain (gaya di app.css, "Kartu fitur dari kain")
+    'kain-kepar-teal' => $inti,
+    'kain-linen' => ! $inti,
 ])>
     <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" @class(['ikon-fitur', 'text-white' => $inti, 'text-teal' => ! $inti])>{!! $ikonSvg !!}</svg>
-    <h3 @class(['font-sans text-[21px] font-bold leading-tight', 'text-white' => $inti])>{{ $judul }}</h3>
+    <h3 @class(['pr-8 font-sans text-[21px] font-bold leading-tight', 'text-white' => $inti])>{{ $judul }}</h3>
     <p @class(['col-span-full mt-4 self-start text-[17px] leading-relaxed', 'text-white/90' => $inti, 'text-abu' => ! $inti])>{{ $slot }}</p>
     @if ($poin)
         <ul @class(['poin-fitur col-span-full mt-4 grid gap-1.5 self-start text-[15px] font-medium', 'text-white' => $inti, 'text-tinta' => ! $inti])>
@@ -24,6 +25,9 @@
             @endforeach
         </ul>
     @endif
+
+    {{-- Kancing dijahit di pojok kanan atas, terus berputar pelan (gaya .kancing-kartu di app.css) --}}
+    <span class="pita-kancing kancing-kartu" aria-hidden="true"></span>
 
     {{-- Jarum dan benang: menjahit tepi bawah kartu saat kartu disorot (lihat .kartu-fitur di app.css) --}}
     <span class="jahit-kartu" aria-hidden="true">

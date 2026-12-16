@@ -2,14 +2,15 @@
     <div class="mx-auto w-[min(1160px,100%-48px)]">
         <div class="grid items-center gap-14 rounded-[28px] bg-white px-7 py-10 outline-2 outline-dashed -outline-offset-10 outline-biru lg:grid-cols-[1fr_1.15fr] lg:p-16">
             <div>
-                <h2 data-ketik class="max-w-[18ch] text-[clamp(32px,4vw,46px)]">Butuh 10 kg, tak ada yang punya <span class="text-merah-tombol">10 kg.</span></h2>
+                <h2 data-ketik class="max-w-[18ch] text-[clamp(32px,4vw,46px)]">Butuh 10 kg, tak ada yang punya <span class="kata-muncul text-merah-tombol">10 kg.</span></h2>
                 <p class="mt-4 max-w-[58ch] text-[17px] text-abu">Stok jeans tebal Penyedia A, B, dan C masing-masing sedikit. Digabung, kebutuhanmu terpenuhi.</p>
                 <p class="mt-5.5 max-w-[52ch] border-l-3 border-biru pl-3.5 text-[15px] text-abu">Penyedia D tidak masuk karena jenis kainnya beda. Syarat wajib tidak bisa ditawar.</p>
             </div>
 
             <div>
                 <p class="mb-3 text-right text-sm text-abu">Data contoh</p>
-                {{-- Benang merah menjahit penyedia yang diambil (A, B, C), melewati D, lalu masuk ke total paket (resources/js/jahit-paket.js) --}}
+                {{-- Benang merah dari atas daftar menjahit penyedia yang diambil (A, B, C), melewati D, lalu menembus total paket sampai bawah (resources/js/jahit-paket.js).
+                     Kotak total diberi pl-16 supaya teksnya tidak tertimpa benang. --}}
                 <div data-jahit-paket class="relative">
                 <svg data-jahit-svg class="pointer-events-none absolute inset-0 z-10 size-full overflow-visible" aria-hidden="true" focusable="false">
                     <path data-jahit-jalur class="jahit-paket-jalur" fill="none" />
@@ -46,7 +47,7 @@
                         </li>
                     @endforeach
                 </ul>
-                <div data-jahit-akhir class="jahit-paket-total mt-4 flex items-center justify-between rounded-[14px] bg-biru px-5 py-4.5 font-bold text-teal">
+                <div data-jahit-akhir class="jahit-paket-total mt-4 flex items-center justify-between rounded-[14px] bg-biru py-4.5 pr-5 pl-16 font-bold text-teal">
                     <span>Total paket</span>
                     @php $totalPaket = collect($penyedia)->sum('diambil').' kg dari '.collect($penyedia)->where('diambil', '>', 0)->count().' penyedia'; @endphp
                     {{-- Angka yang dianimasikan hanya untuk mata; pembaca layar membaca versi sr-only yang tetap --}}

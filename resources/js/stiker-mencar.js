@@ -41,7 +41,8 @@ export function mulaiStikerMencar() {
 
         if (judul) {
             // 0 di puncak halaman, 1 sebelum judul tertutup header, supaya gerak menyebarnya masih terlihat
-            const jarak = Math.max(1, (judul.getBoundingClientRect().bottom + window.scrollY) * 0.6);
+            // Stiker selesai memencar lebih awal (0,3 dari jarak ke dasar judul), jadi "Daya besar" masih terlihat di bawah header saat stiker sudah menyebar
+            const jarak = Math.max(1, (judul.getBoundingClientRect().bottom + window.scrollY) * 0.3);
             const p = clamp(window.scrollY / jarak, 0, 1);
             // Di layar kecil sebarnya dipendekkan supaya stiker tidak keluar layar
             const jauh = kecil ? lebar * 0.1 : Math.min(lebar * 0.22, 280);

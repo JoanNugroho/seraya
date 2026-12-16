@@ -4,7 +4,7 @@
     adalah gulungan kain 3D (resources/js/kain-gulung.js) yang terbentang ke
     bawah halaman saat di-scroll.
 --}}
-<section class="relative z-[2] overflow-x-clip pt-34 pb-10 text-center sm:pt-38">
+<section class="relative z-[2] overflow-x-clip pt-40 pb-10 text-center sm:pt-48">
     {{-- Kancing yang melayang pelan, pengganti kupu-kupu di video --}}
     <div class="pointer-events-none absolute inset-x-0 top-24 bottom-0" aria-hidden="true">
     @foreach ([
