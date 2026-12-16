@@ -168,12 +168,12 @@ Fitur dibagi menjadi **MVP (prioritas implementasi)** dan **pengembangan lanjuta
 
 ### Pengembangan Lanjutan
 
-| Fitur | Deskripsi | Prioritas |
-|---|---|---|
-| **Production Material Planner** | Membantu pengrajin menghitung kebutuhan material berdasarkan rencana produk, jumlah produksi, dan standar pemakaian yang dimasukkan pengguna. | P1 |
-| **Demand Intelligence Dashboard** | Merangkum permintaan material, kebutuhan yang belum terpenuhi, dan kategori yang sering dicari berdasarkan data di platform. | P1 |
-| **Circular Impact Tracker** | Mencatat material yang telah diserahterimakan dan, jika dikonfirmasi, benar-benar dimanfaatkan kembali. | P1 |
-| Notifikasi | Memberi informasi tentang respons penyedia, perubahan status, dan permintaan baru. | P2 |
+| Fitur | Deskripsi | Prioritas | Status |
+|---|---|---|---|
+| **Production Material Planner** | Membantu pengrajin menghitung kebutuhan material berdasarkan rencana produk, jumlah produksi, dan standar pemakaian yang dimasukkan pengguna. | P1 | Sudah dibangun dan diuji otomatis (`/pengrajin/rencana`). |
+| **Demand Intelligence Dashboard** | Merangkum permintaan material, kebutuhan yang belum terpenuhi, dan kategori yang sering dicari berdasarkan data di platform. | P1 | Sudah dibangun dan diuji otomatis (`/penyedia/kebutuhan-pasar`, `/admin/analitik`). Berupa ringkasan data platform, bukan prediksi. |
+| **Circular Impact Tracker** | Mencatat material yang telah diserahterimakan dan, jika dikonfirmasi, benar-benar dimanfaatkan kembali. | P1 | Sudah dibangun dan diuji otomatis (`/pengrajin/dampak`, `/penyedia/dampak`). Hanya menghitung konfirmasi pembeli. |
+| Notifikasi | Memberi informasi tentang respons penyedia, perubahan status, dan permintaan baru. | P2 | Sudah dibangun dan diuji otomatis (`/notifikasi`). |
 
 ### Kebutuhan Nonfungsional
 
@@ -560,6 +560,7 @@ erDiagram
         integer target_quantity
         json material_recipe
         enum status
+        text note
     }
 
     material_needs {
@@ -625,6 +626,7 @@ erDiagram
         decimal quantity_received
         decimal quantity_reused
         string unit
+        text note
         timestamp confirmed_at
     }
 
@@ -648,7 +650,7 @@ erDiagram
 - `match_bundles` ditambah `rank`, `total_quantity`, `final_score`, `provider_count`, dan `score_breakdown`.
 - `procurement_requests` ditambah `need_id`; `procurement_request_items` ditambah `provider_note` dan `responded_at`.
 - `reports` ditambah `reviewed_at` dan `admin_note`.
-- `production_plans` dan `impact_records` belum dibuat karena berada di luar MVP.
+- `production_plans` dan `impact_records` kini dibuat. `material_needs.production_plan_id` bersifat opsional, `impact_records.request_item_id` unik (satu catatan per item permintaan), dan keduanya memiliki kolom `note`. Tabel `notifications` memakai tabel notifikasi bawaan Laravel.
 - Nilai enum disimpan sebagai string dan dipetakan ke PHP enum di `app/Enums/`.
 
 ### Catatan Integritas Data
@@ -729,19 +731,20 @@ Masih akan diperbarui pada versi desain terbaru.
 2. Membuka menu **Tambah Material**.
 3. Mengunggah foto dan mengisi kategori, jenis, ketebalan, dimensi, kondisi, jumlah, satuan, harga, dan lokasi.
 4. Memperbarui stok ketika ada perubahan.
-5. Melihat ringkasan kebutuhan material yang tercatat di platform.
+5. Melihat ringkasan kebutuhan material yang tercatat di platform melalui menu **Pasar** (`/penyedia/kebutuhan-pasar`).
 6. Menerima atau menolak bagian permintaan pengadaan yang ditujukan kepadanya.
+7. Melihat jumlah material yang dikonfirmasi pembeli telah diterima dan dimanfaatkan kembali di `/penyedia/dampak`.
 
 ### Pengrajin / UMKM
 
 1. Registrasi dan masuk sebagai pengrajin.
-2. Membuat kebutuhan material secara langsung atau melalui Production Material Planner.
+2. Membuat kebutuhan material secara langsung atau melalui Production Material Planner (`/pengrajin/rencana`). Setiap baris resep menghasilkan satu kebutuhan dengan rumus target produksi × pemakaian × (1 + cadangan%), dibulatkan ke atas dua desimal.
 3. Menentukan atribut wajib dan atribut preferensi.
 4. Menjalankan **Collective Fabric Matching**.
 5. Membandingkan paket rekomendasi berdasarkan kecocokan, jumlah, estimasi biaya, lokasi, dan jumlah penyedia.
 6. Memilih paket dan mengirim permintaan.
 7. Memantau respons dari setiap penyedia.
-8. Mengonfirmasi penerimaan dan pemanfaatan material sesuai kondisi sebenarnya.
+8. Mengonfirmasi penerimaan dan pemanfaatan material sesuai kondisi sebenarnya di `/pengrajin/dampak`, per item permintaan yang diterima.
 
 ### Administrator
 
@@ -749,9 +752,9 @@ Masih akan diperbarui pada versi desain terbaru.
 2. Mengelola kategori material dan akun pengguna.
 3. Meninjau penawaran atau laporan yang bermasalah.
 4. Memantau aktivitas pengadaan dan kualitas data.
-5. Melihat ringkasan dampak berdasarkan data yang telah dikonfirmasi.
+5. Melihat ringkasan permintaan di `/admin/analitik` dan ringkasan dampak berdasarkan data yang telah dikonfirmasi.
 
-> Production Material Planner dan ringkasan dampak belum tersedia di MVP saat ini. Pengrajin membuat kebutuhan secara langsung.
+> Semua pengguna dapat membuka pemberitahuan (permintaan baru, respons penyedia, pembatalan) lewat ikon lonceng di header atau `/notifikasi`. Ringkasan permintaan hanya merangkum data di platform, bukan prediksi pasar, dan angka dampak hanya berasal dari konfirmasi pembeli.
 
 ---
 
@@ -801,40 +804,40 @@ Jangan mengisi kredensial database atau secret key ke repository. Gunakan file `
   - [x] Rancangan awal kebutuhan, arsitektur, ERD, dan Smart Fabric Matching versi sebelumnya.
   - [x] Prototype UI/UX awal.
   - [x] Usability test awal terhadap prototype sebelumnya.
-- [ ] **Tahap 1 — Validasi konsep pengembangan**
+- [ ] **Tahap 1 — Validasi konsep pengembangan** (wawancara dan validasi dengan pengguna menunggu kegiatan lapangan)
   - [ ] Wawancara lanjutan dengan penyedia dan pengrajin tentang kebutuhan pengadaan multi-penyedia.
   - [ ] Validasi apakah material dari beberapa penyedia dapat digabung untuk kebutuhan produk tertentu.
-  - [ ] Menentukan aturan kompatibilitas, satuan, kondisi, dan atribut wajib.
-  - [ ] Menetapkan metrik keberhasilan Collective Fabric Matching.
-- [ ] **Tahap 2 — Pembangunan MVP**
+  - [x] Menentukan aturan kompatibilitas, satuan, kondisi, dan atribut wajib (aturan awal tim, belum divalidasi pengguna).
+  - [x] Menetapkan metrik keberhasilan Collective Fabric Matching (target awal tim, belum divalidasi pengguna).
+- [x] **Tahap 2 — Pembangunan MVP**
   - [x] Setup Laravel, database, autentikasi, dan role.
   - [x] Material Marketplace dan manajemen stok.
   - [x] Form kebutuhan material.
-  - [ ] Production Planner dasar.
+  - [x] Production Planner dasar.
   - [x] Hard filtering dan compatibility scoring.
   - [x] Bundle generation dan ranking.
   - [x] Procurement Requests multi-penyedia dan validasi stok.
   - [x] Dashboard administrator.
-  - [ ] Antarmuka final sesuai desain Figma.
+  - [x] Antarmuka final sesuai desain Figma.
     - [x] Layout aplikasi dan komponen bersama.
     - [x] Halaman masuk dan daftar.
     - [x] Halaman penyedia material.
     - [x] Katalog material.
     - [x] Kebutuhan material pengrajin.
     - [x] Hasil Collective Fabric Matching.
-    - [ ] Halaman pengadaan.
-    - [ ] Halaman administrator.
+    - [x] Halaman pengadaan.
+    - [x] Halaman administrator.
 - [ ] **Tahap 3 — Pengujian**
   - [x] Unit test untuk aturan filter dan scoring.
   - [x] Pengujian kombinasi pasokan dan pemenuhan kuantitas.
   - [x] Pengujian satuan, stok bersamaan, penolakan penyedia, dan pencocokan ulang.
   - [x] Pengujian fungsional dan integrasi otomatis.
-  - [ ] Usability testing versi terbaru.
-- [ ] **Tahap 4 — Pengembangan lanjutan**
-  - [ ] Demand Intelligence Dashboard.
-  - [ ] Circular Impact Tracker.
-  - [ ] Notifikasi dan penyempurnaan aksesibilitas.
-- [ ] **Tahap 5 — Uji coba terbatas**
+  - [ ] Usability testing versi terbaru (menunggu kegiatan lapangan).
+- [x] **Tahap 4 — Pengembangan lanjutan**
+  - [x] Demand Intelligence Dashboard.
+  - [x] Circular Impact Tracker.
+  - [x] Notifikasi dan penyempurnaan aksesibilitas.
+- [ ] **Tahap 5 — Uji coba terbatas** (menunggu kegiatan lapangan)
   - [ ] Uji coba dengan penyedia dan pengrajin di Surakarta dan sekitarnya.
   - [ ] Evaluasi kualitas rekomendasi dan realisasi permintaan.
   - [ ] Perbaikan berdasarkan umpan balik pengguna.
@@ -854,7 +857,7 @@ Data berikut berasal dari riset dan prototype versi sebelumnya. Data ini **belum
 
 ### Pengujian Otomatis
 
-Repository berisi 248 test otomatis (PHPUnit, 1.009 assertion) yang lulus di SQLite, termasuk pengujian tampilan di `tests/Feature/Ui/`. Pengujian stok bersamaan juga dijalankan di MySQL 8.4. Jalankan dengan `php artisan test`. Skenario yang diuji antara lain:
+Repository berisi 372 test otomatis (PHPUnit, 1.550 assertion) yang seluruhnya lulus di SQLite (PHP 8.3 di container cloud; tim memakai PHP 8.4), termasuk pengujian tampilan di `tests/Feature/Ui/`. Pengujian stok bersamaan juga dijalankan di MySQL 8.4. Jalankan dengan `php artisan test`. Skenario yang diuji antara lain:
 
 - Kebutuhan 10 kg jeans tebal dengan penawaran A 4 kg, B 3 kg, C 5 kg jeans tebal, dan D 10 kg katun tipis: D tidak ikut dan total alokasi tepat 10 kg.
 - Total stok kurang dari kebutuhan: hasil ditandai sebagai pemenuhan sebagian.
@@ -862,6 +865,9 @@ Repository berisi 248 test otomatis (PHPUnit, 1.009 assertion) yang lulus di SQL
 - Warna wajib seragam dengan stok berbeda warna: satu paket tidak mencampur warna.
 - Dua permintaan diterima untuk stok yang sama: stok tidak pernah minus. Penguncian baris (`lockForUpdate`) juga dicoba dengan dua proses bersamaan di MySQL.
 - Pengguna tidak bisa melihat atau mengubah data milik orang lain.
+- Production Material Planner, Circular Impact Tracker, ringkasan permintaan, dan notifikasi, termasuk pembatasan aksesnya.
+
+Selain itu, 61 kombinasi halaman × peran diperiksa di browser pada lebar 1280px dan 360px dengan axe-core, ditambah satu alur uji 7 langkah dari awal sampai akhir. Rinciannya ada di [docs/testing/2026-12-16-uji-penuh.md](docs/testing/2026-12-16-uji-penuh.md).
 
 Test otomatis membuktikan aturan berjalan sesuai rancangan. Kualitas rekomendasi tetap perlu divalidasi bersama calon pengguna.
 

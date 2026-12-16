@@ -34,9 +34,14 @@
     <body data-seraya="v15" data-peran="{{ auth()->user()?->role->value }}" @class(['flex min-h-dvh flex-col', 'dasbor' => $dasbor, 'db-page' => request()->routeIs('buyer.*', 'provider.*', 'admin.*', 'marketplace.*'), 'koleksi' => request()->routeIs('admin.categories.*', 'admin.users.*', 'admin.reports.*', 'marketplace.*', 'buyer.needs.*', 'buyer.procurement.*', 'buyer.matching.*', 'provider.offers.*', 'provider.requests.*'), 'ruang' => request()->routeIs('buyer.*', 'provider.*')])>
         <a href="#konten" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-semibold">Langsung ke konten</a>
 
+        @auth
+            @php($belumDibaca = auth()->user()->unreadNotifications()->count())
+            @php($labelLonceng = "Notifikasi, {$belumDibaca} belum dibaca")
+            @php($lonceng = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>')
+        @endauth
         <header class="sticky top-0 z-30 border-b border-garis bg-white/95 backdrop-blur">
             <div class="mx-auto flex h-18 w-[min(1180px,100%-32px)] items-center gap-3 font-nav sm:gap-4">
-                <a href="{{ auth()->check() ? route('dashboard') : route('landing') }}" aria-label="SERAYA, ke {{ auth()->check() ? 'dashboard' : 'beranda' }}" class="flex-none">
+                <a href="{{ auth()->check() ? route('dashboard') : route('landing') }}" aria-label="SERAYA, ke {{ auth()->check() ? 'dashboard' : 'beranda' }}" class="flex min-h-12 flex-none items-center">
                     <x-logo prioritas />
                 </a>
 
@@ -46,9 +51,15 @@
                     </nav>
 
                     <div class="ml-auto hidden items-center gap-2 lg:flex">
-                        <a href="{{ route('profile.edit') }}" aria-label="Profil {{ auth()->user()->name }}, {{ auth()->user()->role->label() }}" @if (request()->routeIs('profile.*')) aria-current="page" @endif
+                        <a href="{{ route('notifications.index') }}" aria-label="{{ $labelLonceng }}" @if (request()->routeIs('notifications.*')) aria-current="page" @endif
+                           class="nav-app relative flex size-12 items-center justify-center rounded-full text-teal no-underline">
+                            {!! $lonceng !!}
+                            @if ($belumDibaca > 0)<span aria-hidden="true" class="absolute top-1 right-0.5 min-w-5 rounded-full bg-merah-tombol px-1 text-center text-xs leading-5 font-bold text-white">{{ $belumDibaca > 99 ? '99+' : $belumDibaca }}</span>@endif
+                        </a>
+                        @php($avatar = request()->routeIs('buyer.*', 'provider.*', 'admin.*', 'marketplace.*'))
+                        <a href="{{ route('profile.edit') }}" @if ($avatar) aria-label="Profil {{ auth()->user()->name }}, {{ auth()->user()->role->label() }}" @endif @if (request()->routeIs('profile.*')) aria-current="page" @endif
                            class="nav-app flex min-h-12 flex-col justify-center rounded-2xl px-2 xl:px-4 text-right leading-tight no-underline">
-                            @if (request()->routeIs('buyer.*', 'provider.*', 'admin.*', 'marketplace.*'))
+                            @if ($avatar)
                                 <span class="db-avatar" title="{{ auth()->user()->name }}">{{ mb_strtoupper(mb_substr(preg_replace('/^Data contoh – /u', '', auth()->user()->name),0,1)) }}</span>
                             @else
                             <span class="max-w-32 xl:max-w-64 truncate text-base font-bold text-tinta">{{ auth()->user()->name }}</span>
@@ -61,8 +72,13 @@
                         </form>
                     </div>
 
+                    <a href="{{ route('notifications.index') }}" aria-label="{{ $labelLonceng }}" @if (request()->routeIs('notifications.*')) aria-current="page" @endif
+                       class="nav-app relative ml-auto flex size-12 flex-none items-center justify-center rounded-full text-teal no-underline lg:hidden">
+                        {!! $lonceng !!}
+                        @if ($belumDibaca > 0)<span aria-hidden="true" class="absolute top-1 right-0.5 min-w-5 rounded-full bg-merah-tombol px-1 text-center text-xs leading-5 font-bold text-white">{{ $belumDibaca > 99 ? '99+' : $belumDibaca }}</span>@endif
+                    </a>
                     <button type="button" data-menu-tombol aria-expanded="false" aria-controls="menu-ponsel"
-                            class="ml-auto inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-lg font-bold text-teal ring-[1.5px] ring-garis ring-inset lg:hidden">
+                            class="inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-lg font-bold text-teal ring-[1.5px] ring-garis ring-inset lg:hidden">
                         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
                         Menu
                     </button>
@@ -79,8 +95,14 @@
                 <div id="menu-ponsel" hidden class="border-t border-garis bg-white lg:hidden">
                     <nav aria-label="Menu aplikasi" class="mx-auto w-[min(1180px,100%-32px)] py-3 font-nav">
                         <x-app.nav ponsel />
+                        <a href="{{ route('notifications.index') }}" aria-label="{{ $labelLonceng }}" @if (request()->routeIs('notifications.*')) aria-current="page" @endif
+                           class="nav-app mt-1 flex min-h-12 items-center gap-3 rounded-full px-4 text-lg font-bold no-underline">
+                            {!! $lonceng !!}
+                            Notifikasi
+                            @if ($belumDibaca > 0)<span aria-hidden="true" class="min-w-6 rounded-full bg-merah-tombol px-1.5 text-center text-sm leading-6 font-bold text-white">{{ $belumDibaca > 99 ? '99+' : $belumDibaca }}</span>@endif
+                        </a>
                         <div class="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-garis pt-3">
-                            <a href="{{ route('profile.edit') }}" aria-label="Profil {{ auth()->user()->name }}, {{ auth()->user()->role->label() }}" class="flex min-h-12 flex-col justify-center no-underline">
+                            <a href="{{ route('profile.edit') }}" class="flex min-h-12 flex-col justify-center no-underline">
                                 <span class="font-bold text-tinta">{{ auth()->user()->name }}</span>
                                 <span class="font-sans text-sm text-abu">{{ auth()->user()->role->label() }} · Profil</span>
                             </a>

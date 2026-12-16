@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
- * Tampilan untuk pengguna lanjut usia: huruf besar (kelas skala-besar), menu berikon, menu bawah di ponsel.
+ * Tampilan untuk pengguna lanjut usia: huruf besar (dasar text-lg di body), menu berikon, menu bawah di ponsel.
  */
 class TampilanLansiaTest extends TestCase
 {
@@ -16,12 +16,16 @@ class TampilanLansiaTest extends TestCase
 
     public function test_halaman_aplikasi_memakai_skala_huruf_besar(): void
     {
-        $this->get(route('login'))->assertOk()->assertSee('class="skala-besar', false);
+        // Kelas skala-besar dihapus pada redesign (81eb63e); skala besar kini dasar body di app.css.
+        $css = file_get_contents(resource_path('css/app.css'));
+        $this->assertMatchesRegularExpression('/body\s*\{[^}]*\btext-lg\b/', $css);
+
+        $this->get(route('login'))->assertOk()->assertSee('<body', false);
 
         $this->actingAs(User::factory()->buyer()->create())
             ->get(route('buyer.dashboard'))
             ->assertOk()
-            ->assertSee('class="skala-besar', false);
+            ->assertSee('data-peran="buyer"', false);
     }
 
     /** @return array<string, array{string, string, string}> */

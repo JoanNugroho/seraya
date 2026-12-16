@@ -9,6 +9,8 @@
  * Tidak jalan kalau pengguna meminta gerak dikurangi.
  */
 
+import { skala } from './skala.js';
+
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 export function mulaiStikerMencar() {
@@ -38,6 +40,7 @@ export function mulaiStikerMencar() {
         rafId = 0;
         const lebar = window.innerWidth;
         const kecil = lebar < 640;
+        const s = skala();
 
         if (judul) {
             // 0 di puncak halaman, 1 sebelum judul tertutup header, supaya gerak menyebarnya masih terlihat
@@ -45,10 +48,10 @@ export function mulaiStikerMencar() {
             const jarak = Math.max(1, (judul.getBoundingClientRect().bottom + window.scrollY) * 0.3);
             const p = clamp(window.scrollY / jarak, 0, 1);
             // Di layar kecil sebarnya dipendekkan supaya stiker tidak keluar layar
-            const jauh = kecil ? lebar * 0.1 : Math.min(lebar * 0.22, 280);
+            const jauh = kecil ? lebar * 0.1 : Math.min(lebar * 0.22, 280 * s);
             stiker.forEach((el) => {
                 const arah = Number(el.dataset.arah);
-                el.style.translate = `${(arah * p * jauh).toFixed(1)}px ${(arah * p * 36).toFixed(1)}px`;
+                el.style.translate = `${(arah * p * jauh).toFixed(1)}px ${(arah * p * 36 * s).toFixed(1)}px`;
                 el.style.rotate = `${(arah * p * 10).toFixed(2)}deg`;
             });
         }
@@ -62,7 +65,7 @@ export function mulaiStikerMencar() {
             // Nama kain dan label berpanah sudah hilang saat kain baru setengah jalan menyebar
             const hilang = String(clamp(1 - p * 2, 0, 1).toFixed(3));
             kain.forEach((k) => {
-                k.el.style.translate = `${(k.x * lebar * p * skala).toFixed(1)}px ${(k.y * p * skala).toFixed(1)}px`;
+                k.el.style.translate = `${(k.x * lebar * p * skala).toFixed(1)}px ${(k.y * p * skala * s).toFixed(1)}px`;
                 k.el.style.rotate = `${(k.r * p).toFixed(2)}deg`;
                 if (k.nama) k.nama.style.opacity = hilang;
             });

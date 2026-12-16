@@ -26,6 +26,8 @@ function jalurSpiral(w, h, jarakAwal, jarakAkhir) {
     return `M ${titik.join(' L ')}`;
 }
 
+import { skala } from './skala.js';
+
 export function mulaiMeteranNota() {
     document.querySelectorAll('.meteran-wadah').forEach((wadah) => {
         const svg = wadah.querySelector('.meteran-lingkar');
@@ -35,12 +37,14 @@ export function mulaiMeteranNota() {
         const gambar = () => {
             const w = wadah.clientWidth;
             const h = wadah.clientHeight;
-            const kecil = w < 340;
-            const luar = kecil ? 20 : 34; // ruang di luar nota untuk meteran
-            const d = jalurSpiral(w, h, kecil ? 10 : 16, luar + 12);
+            const s = skala();
+            const kecil = w < 340 * s;
+            const luar = (kecil ? 20 : 34) * s; // ruang di luar nota untuk meteran
+            const d = jalurSpiral(w, h, (kecil ? 10 : 16) * s, luar + 12 * s);
             // Koordinat SVG = koordinat wadah, digeser sebesar ruang luar
-            svg.setAttribute('viewBox', `${-luar - 20} ${-luar - 20} ${w + 2 * luar + 40} ${h + 2 * luar + 40}`);
-            svg.style.setProperty('--luar', `${luar + 20}px`);
+            const tepi = luar + 20 * s;
+            svg.setAttribute('viewBox', `${-tepi} ${-tepi} ${w + 2 * tepi} ${h + 2 * tepi}`);
+            svg.style.setProperty('--luar', `${tepi}px`);
             svg.querySelectorAll('.meteran-jalur').forEach((jalur) => jalur.setAttribute('d', d));
             if (gulungan && CSS.supports('offset-path', 'path("M 0 0 H 1")')) {
                 gulungan.style.offsetPath = `path("${d}")`;

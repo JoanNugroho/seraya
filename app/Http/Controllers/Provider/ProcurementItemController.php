@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Procurement\RespondItemRequest;
 use App\Models\ProcurementRequestItem;
 use App\Services\Procurement\ProcurementException;
+use App\Services\Procurement\ProcurementNotifier;
 use App\Services\Procurement\ProcurementService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -19,7 +20,10 @@ use Illuminate\View\View;
  */
 class ProcurementItemController extends Controller
 {
-    public function __construct(private readonly ProcurementService $service) {}
+    public function __construct(
+        private readonly ProcurementService $service,
+        private readonly ProcurementNotifier $notifier,
+    ) {}
 
     public function index(Request $request): View
     {
@@ -51,6 +55,8 @@ class ProcurementItemController extends Controller
             return back()->withErrors(['procurement' => $e->getMessage()]);
         }
 
+        $this->notifier->responded($item, true);
+
         return redirect()->route('provider.requests.index')->with('status', 'Permintaan diterima. Stok sudah dikurangi.');
     }
 
@@ -63,6 +69,8 @@ class ProcurementItemController extends Controller
         } catch (ProcurementException $e) {
             return back()->withErrors(['procurement' => $e->getMessage()]);
         }
+
+        $this->notifier->responded($item, false);
 
         return redirect()->route('provider.requests.index')->with('status', 'Permintaan ditolak.');
     }

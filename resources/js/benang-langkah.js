@@ -11,6 +11,7 @@
  */
 
 const NS = 'http://www.w3.org/2000/svg';
+import { skala } from './skala.js';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 /** Catmull-Rom (uniform) menjadi perintah kurva kubik SVG. */
@@ -50,24 +51,25 @@ function pasangBenang(wadah) {
         const kotak = wadah.getBoundingClientRect();
         if (!kotak.width) return false;
         lebarTerakhir = kotak.width;
+        const k = skala(); // angka px di bawah ini untuk skala 100%
 
         const pusat = simpul.map((s) => {
             const b = s.getBoundingClientRect();
             return { x: b.left - kotak.left + b.width / 2, y: b.top - kotak.top + b.height / 2 };
         });
-        mendatar = Math.abs(pusat.at(-1).y - pusat[0].y) < 4;
+        mendatar = Math.abs(pusat.at(-1).y - pusat[0].y) < 4 * k;
 
         // Kerangka lokal: u searah jalannya benang, v tegak lurus terhadapnya
         const keTitik = mendatar ? (u, v) => ({ x: u, y: pusat[0].y + v }) : (u, v) => ({ x: pusat[0].x + v, y: u });
         const posU = pusat.map((p) => (mendatar ? p.x : p.y));
-        const akhirU = mendatar ? kotak.width + 40 : kotak.height + 8;
+        const akhirU = mendatar ? kotak.width + 40 * k : kotak.height + 8 * k;
 
         const titik = [];
         const indeksSimpul = [];
         // Masuk dari luar, sedikit melengkung
-        const awal = mendatar ? 150 : 46;
-        titik.push(keTitik(posU[0] - awal, mendatar ? -34 : -10));
-        titik.push(keTitik(posU[0] - awal * 0.45, mendatar ? -18 : 6));
+        const awal = (mendatar ? 150 : 46) * k;
+        titik.push(keTitik(posU[0] - awal, (mendatar ? -34 : -10) * k));
+        titik.push(keTitik(posU[0] - awal * 0.45, (mendatar ? -18 : 6) * k));
 
         posU.forEach((u, i) => {
             indeksSimpul.push(titik.length);
@@ -77,25 +79,25 @@ function pasangBenang(wadah) {
 
             const jarak = berikut - u;
             const s = i % 2 ? -1 : 1; // arah gelombang bergantian
-            const A = mendatar ? 15 : 7; // tinggi gelombang
-            const R = mendatar ? 15 : 10; // ukuran lilitan
+            const A = (mendatar ? 15 : 7) * k; // tinggi gelombang
+            const R = (mendatar ? 15 : 10) * k; // ukuran lilitan
             const m = u + jarak * 0.52;
             titik.push(keTitik(u + jarak * 0.22, s * A));
             // Lilitan seperti huruf "l" tegak bersambung, selalu ke sisi yang kosong (atas / kiri),
             // supaya tidak menimpa teks langkah.
-            titik.push(keTitik(m - R * 1.3, 5));
+            titik.push(keTitik(m - R * 1.3, 5 * k));
             titik.push(keTitik(m + R * 0.55, -R * 0.35));
             titik.push(keTitik(m + R * 0.85, -R * 1.35));
             titik.push(keTitik(m, -R * 2));
             titik.push(keTitik(m - R * 0.85, -R * 1.35));
             titik.push(keTitik(m - R * 0.45, -R * 0.3));
-            titik.push(keTitik(m + R * 1.1, 5));
+            titik.push(keTitik(m + R * 1.1, 5 * k));
             titik.push(keTitik(u + jarak * 0.8, -s * A * 0.7));
         });
         // Keluar ke ujung, melambai
         const sisa = akhirU - posU.at(-1);
-        titik.push(keTitik(posU.at(-1) + sisa * 0.5, mendatar ? 22 : -8));
-        titik.push(keTitik(akhirU, mendatar ? 6 : 4));
+        titik.push(keTitik(posU.at(-1) + sisa * 0.5, (mendatar ? 22 : -8) * k));
+        titik.push(keTitik(akhirU, (mendatar ? 6 : 4) * k));
 
         const d = kurva(titik);
         jalur.setAttribute('d', d);
@@ -155,7 +157,7 @@ function pasangBenang(wadah) {
         const p = isi.getPointAtLength(clamp(tampil, 0, total));
         const q = isi.getPointAtLength(clamp(tampil - 3, 0, total));
         const sudut = (Math.atan2(p.y - q.y, p.x - q.x) * 180) / Math.PI;
-        jarum.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${sudut.toFixed(1)})`);
+        jarum.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${sudut.toFixed(1)}) scale(${skala().toFixed(3)})`);
         jarum.toggleAttribute('data-sembunyi', tampil < 2 || tampil > total - 2);
 
         langkah.forEach((li, i) => li.toggleAttribute('data-aktif', tampil >= panjangSimpul[i] - 1));

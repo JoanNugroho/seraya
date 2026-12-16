@@ -2,7 +2,7 @@
 .ruang .db-row { grid-template-columns:minmax(0,1fr) 4rem 6.6rem 1rem }
 .ruang .db-tindak {
     display:flex; align-items:center; justify-content:space-between; gap:.65rem; padding:.95rem 1.1rem;
-    border-radius:1rem; background:#e4f0f2; outline:1px dashed #8ebec5; outline-offset:-5px;
+    border-radius:1rem; background:#e4f0f2; outline:1px dashed #8ebec5; outline-offset:-0.3125rem;
     font-size:.91rem; color:#184852;
 }
 .ruang .db-tindak small { display:block; font-size:.84rem; font-weight:500; margin-top:.18rem }
@@ -14,7 +14,7 @@
 .ruang .db-list .db-pill[data-status="pending"] { background:#ffedc2; color:#67400f }
 .ruang .db-list .db-pill:is([data-status="cancelled"],[data-status="rejected"],[data-status="closed"]) { background:#f6e2de; color:#852f21 }
 .ruang .db-list .db-empty { padding:1.5rem 1.1rem; background:#edf7f7; border-radius:1rem; margin-top:1rem }
-.ruang .db-alert { background:#ffe8ba; border:0; outline:1px dashed #a26c31; outline-offset:-6px }
+.ruang .db-alert { background:#ffe8ba; border:0; outline:1px dashed #a26c31; outline-offset:-0.375rem }
 .baris-filter,.baris-filter nav,.meta-rak,.aksi-jawaban {
     display:flex; align-items:center; gap:.65rem; flex-wrap:wrap;
 }
@@ -66,7 +66,7 @@
 .lembar-form legend { font:700 1.32rem/1.3 var(--font-sans); color:#153b43; letter-spacing:-.025em }
 .lembar-form legend > span {
     display:inline-grid; place-items:center; border-radius:50%; width:2.25rem; height:2.25rem;
-    color:#174951; font-size:1rem; background:#c6e9ec; outline:1px dashed currentColor; outline-offset:-4px;
+    color:#174951; font-size:1rem; background:#c6e9ec; outline:1px dashed currentColor; outline-offset:-0.25rem;
 }
 .lembar-form fieldset:nth-of-type(2) legend span { background:#ffe6a5; color:#67400f }
 .lembar-form fieldset:nth-of-type(3) legend span { background:#e8dffd; color:#50347d }
@@ -80,7 +80,7 @@
 .ringkasan-form { display:none }
 .js .ringkasan-form {
     display:block; position:sticky; top:6.5rem; padding:1.8rem; background:#cce9eb; border-radius:1.6rem;
-    outline:1px dashed #74acb3; outline-offset:-8px;
+    outline:1px dashed #74acb3; outline-offset:-0.5rem;
 }
 .ringkasan-form img { height:clamp(9rem,25vh,14rem); width:100%; object-fit:contain; margin:0 0 1.25rem }
 .ringkasan-form dl { margin-top:.85rem }

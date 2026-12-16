@@ -8,8 +8,8 @@
     jadi benang lilit muncul saat tombol atau kainnya disorot.
 --}}
 <section class="ajakan relative z-[2] pb-20 sm:pb-28">
-    <div class="mx-auto w-[min(1160px,100%-48px)]">
-        <h2 class="max-w-[14ch] text-[clamp(34px,4.6vw,56px)]">Mulai dari <span class="kata-muncul text-merah-tombol">satu</span> kebutuhan.</h2>
+    <div class="mx-auto w-[min(72.5rem,100%-3rem)]">
+        <h2 class="max-w-[14ch] text-[clamp(2.125rem,4.6vw,3.5rem)]">Mulai dari <span class="kata-muncul text-merah-tombol">satu</span> kebutuhan.</h2>
 
         <div class="ajakan-sambungan relative mt-10 grid lg:mt-24 lg:grid-cols-2 lg:gap-6">
             {{-- Pengguna yang sudah login diarahkan ke dashboard oleh middleware guest. --}}

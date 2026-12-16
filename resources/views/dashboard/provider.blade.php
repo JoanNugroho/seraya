@@ -47,6 +47,8 @@
                     <span><x-ikon nama="check" /> Belum ada permintaan tertunda</span>
                 @endif
                 <a href="{{ route('provider.requests.index', ['status' => 'history']) }}">Riwayat <x-ikon nama="panah" /></a>
+                <a href="{{ route('provider.impact.index') }}">Dampak <x-ikon nama="panah" /></a>
+                <a href="{{ route('provider.demand') }}">Kebutuhan pasar <x-ikon nama="panah" /></a>
             </div>
             @if ($recent->isNotEmpty())
                 @yield('rows')

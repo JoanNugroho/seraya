@@ -25,7 +25,7 @@
                 $detail = route($provider ? 'provider.offers.edit' : 'marketplace.show', $offer);
                 $stock = rtrim(rtrim(number_format((float) $offer->quantity_available, 2, ',', '.'), '0'), ',').' '.$offer->unit->label();
             @endphp
-            <a class="db-item" aria-label="{{ $offer->title }}, {{ $stock }}" data-panel-kartu="kain-{{ $offer->id }}" href="{{ $detail }}">
+            <a class="db-item" data-panel-kartu="kain-{{ $offer->id }}" href="{{ $detail }}">
                 <div class="db-art">
                     @if ($photo)
                         <img src="{{ $photo->url() }}" alt="" loading="lazy" decoding="async">

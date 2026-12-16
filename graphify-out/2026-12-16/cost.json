@@ -1,0 +1,25 @@
+{
+  "runs": [
+    {
+      "date": "2026-12-13T06:32:06.579640+00:00",
+      "input_tokens": 97138,
+      "output_tokens": 0,
+      "files": 1
+    },
+    {
+      "date": "2026-12-13T09:18:02.741416+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 52
+    },
+    {
+      "date": "2026-12-13T14:05:41.105782+00:00",
+      "input_tokens": 206036,
+      "output_tokens": 0,
+      "files": 198,
+      "note": "update; token = total subagen"
+    }
+  ],
+  "total_input_tokens": 303174,
+  "total_output_tokens": 0
+}

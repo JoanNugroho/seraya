@@ -539,3 +539,43 @@ document.querySelectorAll('.pilih-foto').forEach(nav => {
         link.setAttribute('aria-current', 'true');
     }));
 });
+
+// Form rencana produksi: tombol tambah/hapus baris resep. Tanpa JavaScript, form tetap
+// menampilkan beberapa baris kosong yang bisa diisi; baris kosong diabaikan server.
+document.querySelectorAll('[data-resep]').forEach((form) => {
+    const daftar = form.querySelector('[data-daftar-baris]');
+    const cetakan = form.querySelector('[data-baris-baru]');
+    const tambah = form.querySelector('[data-tambah-baris]');
+    const maks = Number(form.dataset.maksBaris || 10);
+    if (!daftar || !cetakan || !tambah) return;
+
+    let indeks = 1 + Math.max(-1, ...[...daftar.querySelectorAll('[name^="recipe["]')]
+        .map((el) => Number(el.name.match(/^recipe\[(\d+)\]/)?.[1] ?? -1)));
+
+    const baris = () => [...daftar.querySelectorAll('[data-baris-resep]')];
+    const segarkan = () => {
+        baris().forEach((el, i) => {
+            el.querySelector('[data-nomor-baris]').textContent = i + 1;
+            const hapus = el.querySelector('[data-hapus-baris]');
+            hapus.hidden = baris().length <= 1;
+            hapus.setAttribute('aria-label', `Hapus baris material ${i + 1}`);
+        });
+        tambah.disabled = baris().length >= maks;
+    };
+
+    tambah.hidden = false;
+    tambah.addEventListener('click', () => {
+        if (baris().length >= maks) return;
+        daftar.insertAdjacentHTML('beforeend', cetakan.innerHTML.replaceAll('__INDEKS__', String(indeks++)));
+        segarkan();
+        baris().at(-1).querySelector('input')?.focus();
+    });
+    daftar.addEventListener('click', (e) => {
+        const tombol = e.target.closest('[data-hapus-baris]');
+        if (!tombol) return;
+        tombol.closest('[data-baris-resep]').remove();
+        segarkan();
+        tambah.focus();
+    });
+    segarkan();
+});

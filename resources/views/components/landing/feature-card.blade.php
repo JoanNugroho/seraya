@@ -10,16 +10,16 @@
 @endphp
 
 <article @class([
-    'kartu-fitur kartu-kain relative grid min-h-[236px] grid-cols-[auto_1fr] grid-rows-[auto_auto_1fr] items-center gap-x-3 overflow-hidden p-7 pt-9 pb-12 lg:min-h-[260px]',
+    'kartu-fitur kartu-kain relative grid min-h-[14.75rem] grid-cols-[auto_1fr] grid-rows-[auto_auto_1fr] items-center gap-x-3 overflow-hidden p-7 pt-9 pb-12 lg:min-h-[16.25rem]',
     // Potongan kain: kepar teal untuk fitur inti, linen biru muda untuk yang lain (gaya di app.css, "Kartu fitur dari kain")
     'kain-kepar-teal' => $inti,
     'kain-linen' => ! $inti,
 ])>
-    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" @class(['ikon-fitur', 'text-white' => $inti, 'text-teal' => ! $inti])>{!! $ikonSvg !!}</svg>
-    <h3 @class(['pr-8 font-sans text-[21px] font-bold leading-tight', 'text-white' => $inti])>{{ $judul }}</h3>
-    <p @class(['col-span-full mt-4 self-start text-[17px] leading-relaxed', 'text-white/90' => $inti, 'text-abu' => ! $inti])>{{ $slot }}</p>
+    <svg aria-hidden="true" width="26" height="26" style="width: 1.625rem; height: 1.625rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" @class(['ikon-fitur', 'text-white' => $inti, 'text-teal' => ! $inti])>{!! $ikonSvg !!}</svg>
+    <h3 @class(['pr-8 font-sans text-[1.3125rem] font-bold leading-tight', 'text-white' => $inti])>{{ $judul }}</h3>
+    <p @class(['col-span-full mt-4 self-start text-[1.0625rem] leading-relaxed', 'text-white/90' => $inti, 'text-abu' => ! $inti])>{{ $slot }}</p>
     @if ($poin)
-        <ul @class(['poin-fitur col-span-full mt-4 grid gap-1.5 self-start text-[15px] font-medium', 'text-white' => $inti, 'text-tinta' => ! $inti])>
+        <ul @class(['poin-fitur col-span-full mt-4 grid gap-1.5 self-start text-[0.9375rem] font-medium', 'text-white' => $inti, 'text-tinta' => ! $inti])>
             @foreach ($poin as $p)
                 <li>{{ $p }}</li>
             @endforeach

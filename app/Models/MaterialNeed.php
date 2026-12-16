@@ -44,6 +44,11 @@ class MaterialNeed extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function productionPlan(): BelongsTo
+    {
+        return $this->belongsTo(ProductionPlan::class);
+    }
+
     public function category(): BelongsTo
     {
         return $this->belongsTo(MaterialCategory::class, 'category_id');

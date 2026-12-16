@@ -19,6 +19,6 @@
     </form>
 
     <x-slot:bawah>
-        Belum punya akun? <a href="{{ route('register') }}">Daftar sekarang</a>
+        Belum punya akun? <a href="{{ route('register') }}" class="inline-flex min-h-12 items-center">Daftar sekarang</a>
     </x-slot:bawah>
 </x-auth.kerangka>

@@ -21,36 +21,36 @@
 }
 .meja-jahit :is(.baki-pesanan,.baki-contoh,.pekan-jahit) {
     background:#fffefa; border:1px solid var(--garis-toko); padding:var(--dalam);
-    border-radius:1.4rem; box-shadow:0 5px 16px #223e2b06;
+    border-radius:1.4rem; box-shadow:0 0.3125rem 1rem #223e2b06;
 }
 .dasbor .db .meja-jahit .db-heading { margin:0 0 1.25rem; gap:.4rem .85rem }
 .dasbor .db .meja-jahit .db-heading a,.db .tindak-pesan a {
-    display:inline-flex; align-items:center; gap:.3rem; min-height:2.25rem;
+    display:inline-flex; align-items:center; gap:.3rem; min-height:3rem;
     font-size:1rem; color:#186952; font-weight:650;
 }
 .meja-jahit .db-heading svg,.meja-jahit .tindak-pesan svg { width:1rem; height:1rem; flex:none }
 .meja-jahit .papan-stok {
     grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
     padding:var(--dalam); gap:.4rem; background-color:#dceee2;
-    outline-offset:-10px; outline-color:#66977e;
+    outline-offset:-0.625rem; outline-color:#66977e;
 }
 .meja-jahit .gulungan { min-height:11.5rem }
 .db .meja-jahit .gulungan img { width:118%; left:-9%; height:108%; top:-4% }
 .dasbor .meja-jahit .nama-toko .db-action {
     margin-top:1.6rem; border-radius:.95rem; outline:1px dashed #b6ded192;
-    outline-offset:-5px; padding:.9rem 1.35rem; gap:.55rem;
+    outline-offset:-0.3125rem; padding:.9rem 1.35rem; gap:.55rem;
 }
 .dasbor .meja-jahit .nama-toko .db-action:hover { background:#0c4437 }
 /* Label gulungan, dua baris tetap bisa diklik. */
 .etiket-stok {
-    background:repeating-linear-gradient(130deg,#e7b4460a 0 2px,transparent 2px 5px),#fbebc5;
+    background:repeating-linear-gradient(130deg,#e7b4460a 0 2px,transparent 2px 0.3125rem),#fbebc5;
     padding:var(--dalam); border-radius:1.35rem; outline:1px dashed #b98c50;
-    outline-offset:-9px; display:flex; flex-direction:column; justify-content:center;
+    outline-offset:-0.5625rem; display:flex; flex-direction:column; justify-content:center;
     position:relative; isolation:isolate;
 }
 .etiket-stok::before {
     content:""; position:absolute; top:-.4rem; right:12%; width:3.45rem; height:1.1rem;
-    background:repeating-linear-gradient(45deg,#ffffff3b 0 3px,transparent 3px 7px),#df9458ed;
+    background:repeating-linear-gradient(45deg,#ffffff3b 0 0.1875rem,transparent 0.1875rem 0.4375rem),#df9458ed;
     transform:rotate(8deg); box-shadow:0 2px 2px #86683515;
 }
 .dasbor .db .etiket-stok h2 { color:#653f20 }
@@ -80,7 +80,7 @@
 }
 .pekan-jahit li span::after { bottom:-.23rem; top:auto }
 .pekan-jahit i {
-    width:100%; background:repeating-linear-gradient(-6deg,#ffffff33 0 1px,transparent 1px 4px),#217368;
+    width:100%; background:repeating-linear-gradient(-6deg,#ffffff33 0 1px,transparent 1px 0.25rem),#217368;
 }
 .pekan-jahit li:last-child i { background-color:#c55833 }
 .pekan-jahit li:last-child span::before,.pekan-jahit li:last-child span::after { background:#bf8850 }
@@ -91,9 +91,9 @@
 .perca-status div {
     --warna:#895019; --latar:#ffe6ae; --kancing:#cc7824;
     padding:1.12rem 1.22rem; display:flex; flex-direction:column-reverse; gap:.28rem;
-    color:var(--warna); background:repeating-linear-gradient(-50deg,#fff2 0 1px,transparent 1px 4px),var(--latar);
+    color:var(--warna); background:repeating-linear-gradient(-50deg,#fff2 0 1px,transparent 1px 0.25rem),var(--latar);
     border-radius:1.05rem; position:relative;
-    outline:1px dashed color-mix(in srgb,var(--warna) 52%,transparent); outline-offset:-6px;
+    outline:1px dashed color-mix(in srgb,var(--warna) 52%,transparent); outline-offset:-0.375rem;
 }
 .perca-status div:nth-child(2) { --warna:#155849; --latar:#ceebd9; --kancing:#257766 }
 .perca-status div:nth-child(3) { --warna:#963e33; --latar:#ffdbce; --kancing:#c25b4a }
@@ -105,7 +105,7 @@
         radial-gradient(circle at 64% 36%,var(--latar) 0 7%,transparent 10%),
         radial-gradient(circle at 36% 64%,var(--latar) 0 7%,transparent 10%),
         radial-gradient(circle at 64% 64%,var(--latar) 0 7%,transparent 10%),var(--kancing);
-    box-shadow:inset 0 0 0 1px #0002,inset 0 0 0 3px #fff3,0 1px 2px #0002; transform:rotate(17deg);
+    box-shadow:inset 0 0 0 1px #0002,inset 0 0 0 0.1875rem #fff3,0 1px 2px #0002; transform:rotate(17deg);
 }
 .perca-status dt { font-size:1rem; font-weight:620 }
 .perca-status dd { font:600 2rem/1.07 'Lora',Georgia,serif; padding-right:1.15rem }

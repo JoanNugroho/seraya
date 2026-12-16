@@ -54,7 +54,7 @@
     padding: 2rem clamp(1.25rem, 4vw, 2.75rem);
     border: 1px solid color-mix(in srgb, var(--color-teal) 12%, transparent);
     border-radius: 2rem;
-    box-shadow: 0 16px 50px -18px rgb(47 94 107 / 18%), 0 3px 8px rgb(47 94 107 / 4%);
+    box-shadow: 0 1rem 3.125rem -1.125rem rgb(47 94 107 / 18%), 0 0.1875rem 0.5rem rgb(47 94 107 / 4%);
 }
 
 .kartu-daftar {
@@ -84,7 +84,7 @@
 }
 
 .kartu-akun input:not([type="checkbox"], [type="radio"]):focus {
-    outline: 3px solid var(--color-biru-tipis);
+    outline: 0.1875rem solid var(--color-biru-tipis);
     outline-offset: 0;
     border-color: var(--color-teal);
 }
@@ -112,7 +112,7 @@
     height: 60vh;
     overflow: hidden;
     --ayunan: 3vw;
-    --angkat: 12px;
+    --angkat: 0.75rem;
 }
 
 /* Lebihkan tepi kain agar gerakan tidak membuka celah di sisi layar. */
@@ -185,11 +185,11 @@
     background-color: var(--color-krem);
     background-image: linear-gradient(90deg, color-mix(in srgb, var(--color-merah) 55%, transparent) 50%, transparent 50%),
                       linear-gradient(color-mix(in srgb, var(--color-merah) 55%, transparent) 50%, transparent 50%);
-    background-size: 14px 14px;
+    background-size: 0.875rem 0.875rem;
 }
 
 .perca .polkadot {
-    background: radial-gradient(circle, var(--color-krem) 1.8px, transparent 2px) 0 0 / 11px 11px var(--color-merah);
+    background: radial-gradient(circle, var(--color-krem) 1.8px, transparent 2px) 0 0 / 0.6875rem 0.6875rem var(--color-merah);
 }
 
 .perca i:nth-child(1) { left: 26%; top: 17%; --sudut: -24deg; animation-delay: -4s; }
@@ -252,7 +252,7 @@
         position: absolute;
         height: 60%;
         --ayunan: 1.5vw;
-        --angkat: 6px;
+        --angkat: 0.375rem;
     }
     .alas-kain::after { bottom: 0; }
     .menu-akun { margin-bottom: .75rem; }

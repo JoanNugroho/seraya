@@ -8,6 +8,7 @@ use App\Http\Requests\Procurement\StoreProcurementRequest;
 use App\Models\MatchBundle;
 use App\Models\ProcurementRequest;
 use App\Services\Procurement\ProcurementException;
+use App\Services\Procurement\ProcurementNotifier;
 use App\Services\Procurement\ProcurementService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,7 +17,10 @@ use Illuminate\View\View;
 
 class ProcurementController extends Controller
 {
-    public function __construct(private readonly ProcurementService $service) {}
+    public function __construct(
+        private readonly ProcurementService $service,
+        private readonly ProcurementNotifier $notifier,
+    ) {}
 
     public function index(Request $request): View
     {
@@ -37,7 +41,7 @@ class ProcurementController extends Controller
     {
         Gate::authorize('view', $procurement);
 
-        $procurement->load(['need', 'items.offer.images', 'items.offer.category', 'items.provider']);
+        $procurement->load(['need', 'items.offer.images', 'items.offer.category', 'items.provider', 'items.impact']);
 
         return view('buyer.procurement.show', [
             'procurement' => $procurement,
@@ -55,6 +59,8 @@ class ProcurementController extends Controller
             return back()->withErrors(['procurement' => $e->getMessage()]);
         }
 
+        $this->notifier->newItems($request->user(), $procurement->items);
+
         return redirect()->route('buyer.procurement.show', $procurement)->with('status', 'Permintaan terkirim ke penyedia.');
     }
 
@@ -67,6 +73,8 @@ class ProcurementController extends Controller
         } catch (ProcurementException $e) {
             return back()->withErrors(['procurement' => $e->getMessage()]);
         }
+
+        $this->notifier->cancelled($procurement);
 
         return redirect()->route('buyer.procurement.show', $procurement)->with('status', 'Permintaan dibatalkan.');
     }
@@ -84,7 +92,7 @@ class ProcurementController extends Controller
         return redirect()->route('buyer.matching.show', $run);
     }
 
-    public function append(ProcurementRequest $procurement, MatchBundle $bundle): RedirectResponse
+    public function append(Request $request, ProcurementRequest $procurement, MatchBundle $bundle): RedirectResponse
     {
         Gate::authorize('update', $procurement);
 
@@ -93,6 +101,11 @@ class ProcurementController extends Controller
         } catch (ProcurementException $e) {
             return back()->withErrors(['procurement' => $e->getMessage()]);
         }
+
+        $this->notifier->newItems(
+            $request->user(),
+            $procurement->items()->whereIn('offer_id', $bundle->items->pluck('offer_id'))->get(),
+        );
 
         return redirect()->route('buyer.procurement.show', $procurement)->with('status', 'Paket pengganti ditambahkan ke permintaan.');
     }

@@ -72,6 +72,12 @@ class User extends Authenticatable
         return $this->hasMany(MaterialNeed::class);
     }
 
+    /** Rencana produksi milik pengrajin. */
+    public function productionPlans(): HasMany
+    {
+        return $this->hasMany(ProductionPlan::class);
+    }
+
     /** Permintaan pengadaan yang diajukan pengrajin. */
     public function procurementRequests(): HasMany
     {

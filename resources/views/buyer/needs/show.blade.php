@@ -30,6 +30,9 @@
     <div class="-mt-4 mb-8 flex flex-wrap items-center gap-3">
         <p class="text-2xl font-bold text-teal">{{ $angka($need->required_quantity) }} {{ $need->unit->label() }}</p>
         <x-badge :status="$need->status" />
+        @if ($need->productionPlan)
+            <a href="{{ route('buyer.plans.show', $need->productionPlan) }}" class="inline-flex min-h-12 items-center font-semibold text-teal">Dari rencana: {{ $need->productionPlan->product_name }}</a>
+        @endif
     </div>
 
     <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">

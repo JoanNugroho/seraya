@@ -12,7 +12,13 @@ use App\Enums\UserStatus;
 use App\Models\MaterialCategory;
 use App\Models\MaterialNeed;
 use App\Models\MaterialOffer;
+use App\Models\ProductionPlan;
 use App\Models\User;
+use App\Services\Impact\ImpactService;
+use App\Services\Matching\CollectiveMatchingService;
+use App\Services\Procurement\ProcurementNotifier;
+use App\Services\Procurement\ProcurementService;
+use App\Services\Production\ProductionPlanService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -63,13 +69,13 @@ class DemoDataSeeder extends Seeder
             $offer = MaterialOffer::where('provider_id', $user->id)->where('title', $title)->first() ?? new MaterialOffer;
             $offer->provider_id = $user->id;
             $offer->title = $title;
+            $baru = ! $offer->exists;
             $offer->fill([
                 'category_id' => $kategori->id,
                 'description' => 'Data contoh dari contoh kasus README. Bukan stok sungguhan.',
                 'thickness' => $tebal,
                 'length' => 100,
                 'width' => 90,
-                'quantity_available' => $stok,
                 'unit' => Unit::Kg,
                 'condition' => MaterialCondition::Baik,
                 'color' => $warna,
@@ -77,6 +83,10 @@ class DemoDataSeeder extends Seeder
                 'price' => 20000,
                 'location' => $lokasi,
             ]);
+            // Stok hanya diisi saat dibuat; run ulang tidak boleh mengembalikan stok yang sudah dikurangi permintaan.
+            if ($baru) {
+                $offer->quantity_available = $stok;
+            }
             $offer->status = OfferStatus::Active;
             $offer->save();
         }
@@ -93,10 +103,76 @@ class DemoDataSeeder extends Seeder
             'required_attributes' => ['category_id' => $jeans->id, 'thickness' => Thickness::Tebal->value, 'uniform_color' => true],
             'preferred_attributes' => ['condition' => MaterialCondition::Baik->value],
         ]);
-        $need->status = NeedStatus::Open;
+        // Status hanya diisi saat dibuat; run ulang tidak boleh membuka kembali kebutuhan yang sudah terpenuhi.
+        if (! $need->exists) {
+            $need->status = NeedStatus::Open;
+        }
         $need->save();
 
+        $this->seedProductionPlan($pembeli);
+        $this->seedProcurementFlow($pembeli, $need);
+
         $this->command?->info('Data contoh dibuat. Email akun: admin@, pengrajin@, penyedia.a@ s.d. penyedia.d@contoh.seraya.test');
+    }
+
+    /** Rencana produksi contoh: 25 tas jeans, 0,4 kg per tas, cadangan 10% (= 11 kg). Kebutuhan dibuat lewat service. */
+    private function seedProductionPlan(User $pembeli): void
+    {
+        $name = 'Data contoh – Tas jeans';
+        $plan = ProductionPlan::where('user_id', $pembeli->id)->where('product_name', $name)->first()
+            ?? app(ProductionPlanService::class)->create($pembeli, [
+                'product_name' => $name,
+                'target_quantity' => 25,
+                'note' => 'Data contoh untuk demo perencana produksi. Bukan rencana sungguhan.',
+                'recipe' => [[
+                    'material' => 'Kain jeans bekas',
+                    'category_id' => MaterialCategory::where('name', 'Jeans/Denim')->value('id'),
+                    'usage_per_unit' => 0.4,
+                    'unit' => Unit::Kg->value,
+                    'waste_percent' => 10,
+                ]],
+            ]);
+
+        // createNeed mengembalikan null bila baris resep sudah punya kebutuhan, jadi aman diulang.
+        app(ProductionPlanService::class)->createNeed($plan, 0);
+    }
+
+    /**
+     * Alur pengadaan contoh untuk kebutuhan README: permintaan dari paket hasil matching,
+     * satu bagian diterima (lalu dikonfirmasi sebagian dimanfaatkan), satu ditolak, sisanya menunggu.
+     * Lewat service dan notifier supaya stok, status, dampak, dan notifikasi konsisten.
+     */
+    private function seedProcurementFlow(User $pembeli, MaterialNeed $need): void
+    {
+        if ($need->procurementRequests()->exists() || $need->status !== NeedStatus::Open) {
+            return;
+        }
+
+        $bundle = app(CollectiveMatchingService::class)->run($need)->bundles()->orderBy('rank')->first();
+        if ($bundle === null) {
+            return;
+        }
+
+        $procurement = app(ProcurementService::class);
+        $notifier = app(ProcurementNotifier::class);
+
+        $request = $procurement->createFromBundle($pembeli, $bundle, 'Data contoh: permintaan untuk demo.');
+        $items = $request->items()->orderBy('id')->get();
+        $notifier->newItems($pembeli, $items);
+
+        $diterima = $procurement->accept($items->first());
+        $notifier->responded($diterima, true);
+
+        $received = (float) $diterima->requested_quantity;
+        app(ImpactService::class)->record(
+            $pembeli, $diterima, $received, round($received * 0.75, 2),
+            'Data contoh: sebagian dipakai untuk tas, sisanya disimpan.',
+        );
+
+        if ($items->count() > 2) {
+            $ditolak = $procurement->reject($items[1], 'Data contoh: stok sudah terpakai.');
+            $notifier->responded($ditolak, false);
+        }
     }
 
     private function user(string $email, string $name, UserRole $role, string $location, string $password): User

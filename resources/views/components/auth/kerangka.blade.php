@@ -77,7 +77,7 @@
                 <i class="kain-denim"></i>
             </div>
         </div>
-        <a class="mx-auto block w-fit" href="{{ route('landing') }}" aria-label="SERAYA, ke beranda">
+        <a class="mx-auto flex min-h-12 w-fit items-center" href="{{ route('landing') }}" aria-label="SERAYA, ke beranda">
             <x-logo prioritas />
         </a>
         <h1 class="mt-5 text-center">{{ $judul }}</h1>

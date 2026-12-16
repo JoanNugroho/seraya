@@ -9,6 +9,7 @@ import { mulaiJahitPaket } from './jahit-paket.js';
 import { mulaiGuntingKain } from './gunting-kain.js';
 import { mulaiMeteranNota } from './meteran-nota.js';
 import { mulaiMesinJahit } from './mesin-jahit.js';
+import { skala } from './skala.js';
 
 const wadahKain = document.querySelector('[data-kain]');
 const gerakDikurangi = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25,7 +26,7 @@ function dukungWebGL() {
 // Scroll halus di landing: posisi scroll diatur di requestAnimationFrame, jadi isi halaman,
 // kain 3D, dan gulungan bergerak di frame yang sama (tidak tertinggal saat scroll cepat).
 // Hanya untuk mouse/trackpad: di layar sentuh, scroll bawaan browser sudah halus dan Lenis tidak menghaluskan sentuhan.
-const lenis = wadahKain && !gerakDikurangi && window.matchMedia('(pointer: fine)').matches ? new Lenis({ autoRaf: true, lerp: 0.11, anchors: { offset: -96 } }) : null;
+const lenis = wadahKain && !gerakDikurangi && window.matchMedia('(pointer: fine)').matches ? new Lenis({ autoRaf: true, lerp: 0.11, anchors: { offset: -96 * skala() } }) : null;
 
 // Three.js (~134 kB gzip) dan WebGL baru disiapkan saat pengunjung mulai berinteraksi
 // (scroll, gerak kursor, sentuh, keyboard). Sebelum itu gulungan CSS statis yang tampil,

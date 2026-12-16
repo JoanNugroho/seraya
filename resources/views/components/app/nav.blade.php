@@ -9,8 +9,9 @@
 
     $user = auth()->user();
     $icons = ['dashboard' => 'grid', 'provider.offers.index' => 'box', 'provider.requests.index' => 'inbox',
-        'buyer.needs.index' => 'clipboard', 'buyer.procurement.index' => 'inbox', 'marketplace.index' => 'box',
-        'admin.categories.index' => 'tag', 'admin.users.index' => 'users', 'admin.reports.index' => 'flag'];
+        'buyer.needs.index' => 'clipboard', 'buyer.plans.index' => 'clipboard', 'buyer.procurement.index' => 'inbox', 'marketplace.index' => 'box',
+        'admin.categories.index' => 'tag', 'admin.users.index' => 'users', 'admin.reports.index' => 'flag',
+        'provider.demand' => 'tag', 'admin.analytics' => 'grid'];
 
     // label => [nama route, pola route yang membuat menu ini aktif]
     $menu = ['Dashboard' => ['dashboard', ['provider.dashboard', 'buyer.dashboard', 'admin.dashboard']]];
@@ -18,8 +19,10 @@
     if ($user->isRole(UserRole::Provider)) {
         $menu['Penawaran saya'] = ['provider.offers.index', ['provider.offers.*']];
         $menu['Permintaan masuk'] = ['provider.requests.index', ['provider.requests.*']];
+        $menu['Pasar'] = ['provider.demand', ['provider.demand']];
     } elseif ($user->isRole(UserRole::Buyer)) {
         $menu['Kebutuhan saya'] = ['buyer.needs.index', ['buyer.needs.*', 'buyer.matching.*']];
+        $menu['Rencana'] = ['buyer.plans.index', ['buyer.plans.*']];
         $menu['Permintaan saya'] = ['buyer.procurement.index', ['buyer.procurement.*']];
     }
 
@@ -28,6 +31,7 @@
     if ($user->isAdmin()) {
         $menu['Kategori'] = ['admin.categories.index', ['admin.categories.*']];
         $menu['Pengguna'] = ['admin.users.index', ['admin.users.*']];
+        $menu['Analitik'] = ['admin.analytics', ['admin.analytics']];
         $menu['Laporan'] = ['admin.reports.index', ['admin.reports.*']];
     }
 @endphp

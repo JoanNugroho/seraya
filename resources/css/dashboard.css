@@ -16,7 +16,7 @@
     overflow-wrap: anywhere;
 }
 .db a { text-decoration: none; color: var(--color-teal); font-weight: 700 }
-.db a:hover { text-decoration: underline; text-underline-offset: 3px }
+.db a:hover { text-decoration: underline; text-underline-offset: 0.1875rem }
 .db svg { width: 1.1rem; height: 1.1rem }
 .db-heading, .db-notes, .db-category, .db-alert {
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
@@ -52,7 +52,7 @@
 .db-plot time,.db-plot b { position:absolute; white-space:nowrap; width:max-content; transform:translateX(-50%); font-size:.8rem; color:var(--color-abu) }
 .db-plot time { top:calc(100% + .48rem) }
 .db-plot b { color:var(--color-teal); padding-bottom:.6rem }
-.db-plot b::after { content:""; position:absolute; bottom:-5px; left:50%; transform:translateX(-50%); width:10px; height:10px; border:2px solid white; border-radius:50%; background:currentColor }
+.db-plot b::after { content:""; position:absolute; bottom:-0.3125rem; left:50%; transform:translateX(-50%); width:0.625rem; height:0.625rem; border:2px solid white; border-radius:50%; background:currentColor }
 .db-plot li:last-child b::after { background:var(--color-merah-tombol) }
 .db-row { display:grid; grid-template-columns:minmax(0,1fr) 7rem 6rem 1rem; align-items:center; gap: .85rem; padding:.65rem 0; font-size:.9rem }
 .db-row.db-columns { font-size:.8rem }
@@ -71,7 +71,7 @@
 .db-progress span:nth-child(2), .db-progress i { display:block; height:.6rem; border-radius:1rem; background:var(--color-biru-tipis) }
 .db-progress i { background:var(--color-teal) }
 .db-alert,.db-notes { padding:1rem 1.4rem; background:var(--color-biru-tipis); border-radius:1.3rem; flex-wrap:wrap }
-.db-alert { border-left:4px solid var(--color-merah) }
+.db-alert { border-left:0.25rem solid var(--color-merah) }
 .db-notes p { flex:1 1 26rem }
 body:has(.db-detail[open]) { overflow:hidden }
 
@@ -110,10 +110,10 @@ body:has(.db-detail[open]) { overflow:hidden }
 .db-ring { border-radius:50%; width:37%; max-width:6rem; aspect-ratio:1; display:grid; place-items:center; background:#ffffff70 }
 .db-ring strong { width:75%; height:75%; display:grid; place-items:center; border-radius:50%; color:#174049; background:#c5e8eb; font-size:1.6rem }
 .db-swatches { position:absolute; width:8rem; height:6.7rem; right:2%; bottom:0; transform:rotate(9deg) }
-.db-swatches i { position:absolute; width:3.9rem; height:6rem; border-radius:.4rem; bottom:-.1rem; left:1.6rem; transform-origin:50% 90%; transform:rotate(-44deg); background:repeating-linear-gradient(90deg,#f36850 0 6px,#ffd5ba 6px 9px); outline:1px dashed white; outline-offset:-5px; box-shadow:0 2px 6px #542f1c20 }
-.db-swatches i:nth-child(2) { background:radial-gradient(white 1px,transparent 2px) 0 0/9px 9px,#7356ab; transform:rotate(-17deg) }
+.db-swatches i { position:absolute; width:3.9rem; height:6rem; border-radius:.4rem; bottom:-.1rem; left:1.6rem; transform-origin:50% 90%; transform:rotate(-44deg); background:repeating-linear-gradient(90deg,#f36850 0 0.375rem,#ffd5ba 0.375rem 0.5625rem); outline:1px dashed white; outline-offset:-0.3125rem; box-shadow:0 2px 0.375rem #542f1c20 }
+.db-swatches i:nth-child(2) { background:radial-gradient(white 1px,transparent 2px) 0 0/0.5625rem 0.5625rem,#7356ab; transform:rotate(-17deg) }
 .db-swatches i:nth-child(3) { background:#5cabb0; transform:rotate(11deg) }
-.db-swatches i:last-child { transform:rotate(39deg); background:repeating-linear-gradient(0deg,#ffffff44 0 7px,transparent 7px 14px),repeating-linear-gradient(90deg,#ffffff44 0 7px,transparent 7px 14px),#165867 }
+.db-swatches i:last-child { transform:rotate(39deg); background:repeating-linear-gradient(0deg,#ffffff44 0 0.4375rem,transparent 0.4375rem 0.875rem),repeating-linear-gradient(90deg,#ffffff44 0 0.4375rem,transparent 0.4375rem 0.875rem),#165867 }
 .db-swatches i:last-child::after { content:""; position:absolute; width:.65rem; height:.65rem; bottom:.55rem; left:42%; border-radius:50%; background:#fff2c7; border:2px solid #c79137 }
 .db-state { display:block; width:56%; font-size:.82rem; font-weight:600 }
 .db-metric svg.db-seal { width:30%; height:auto; position:absolute; right:6%; bottom:10%; color:#db5344; transform:rotate(9deg) }
@@ -122,7 +122,7 @@ body:has(.db-detail[open]) { overflow:hidden }
 .db-week .db-plot { height:2.55rem; position:relative; margin:1.25rem .7rem 1.35rem }
 .db-week .db-plot time,.db-week .db-plot b { font-size:.66rem; color:#56467a }
 .db-week .db-plot b { padding-bottom:.3rem }
-.db-week .db-plot b::after { height:6px; width:6px; bottom:-3px; border-width:1px }
+.db-week .db-plot b::after { height:0.375rem; width:0.375rem; bottom:-0.1875rem; border-width:1px }
 .db-metric:nth-child(3) > strong { margin:.25rem 0 0; font-size:1.85rem; display:inline-block }
 .db-week small { position:absolute; top:3.64rem; right:1.2rem }
 .db-row { grid-template-columns:minmax(0,1fr) 6rem 5rem 1rem; gap:.5rem; font-size:.85rem; padding:.6rem 0 }

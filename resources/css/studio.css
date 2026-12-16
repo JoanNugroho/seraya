@@ -10,9 +10,9 @@
 .db-page > header > div:first-child { font-family:var(--font-sans) }
 .db-page > header::after {
     content:""; display:block; width:var(--lebar-studio); margin:.4rem auto 0; height:1px;
-    background:repeating-linear-gradient(90deg,var(--jahit) 0 7px,transparent 7px 13px);
+    background:repeating-linear-gradient(90deg,var(--jahit) 0 0.4375rem,transparent 0.4375rem 0.8125rem);
 }
-.db-page .db-avatar { outline:1px dashed var(--color-teal); outline-offset:-4px }
+.db-page .db-avatar { outline:1px dashed var(--color-teal); outline-offset:-0.25rem }
 .db-page main { padding-top:clamp(1.4rem,3vw,3.5rem) }
 .db-page main h1 {
     font:400 clamp(2.3rem,3.5vw,3.65rem)/1.13 var(--font-serif);
@@ -26,8 +26,8 @@
     margin-top:.65rem; font-size:clamp(1rem,1.2vw,1.125rem); color:#506569; line-height:1.55;
 }
 .db-page .db-metric,.db-page .db-panel,.db-page .db-details { border-radius:1.15rem }
-.db-page .db-metric { outline:1px dashed color-mix(in srgb,currentColor 30%,transparent); outline-offset:-7px; padding:1.4rem }
-.db-page .db-metric:hover { outline:1.5px dashed currentColor; outline-offset:-7px }
+.db-page .db-metric { outline:1px dashed color-mix(in srgb,currentColor 30%,transparent); outline-offset:-0.4375rem; padding:1.4rem }
+.db-page .db-metric:hover { outline:1.5px dashed currentColor; outline-offset:-0.4375rem }
 .db-page .db-metric > strong { font-family:var(--font-serif); font-weight:400 }
 .db-page .db-label { font-size:.98rem }
 .db-page .db-distribution ul,.db-page .db-row { font-size:.92rem }
@@ -65,7 +65,7 @@
 .pita-kain a:nth-child(odd) img { transform:rotate(7deg) }
 .alat-katalog { margin:1rem 0 1.25rem; flex-wrap:wrap; color:#465f64 }
 .alat-katalog p strong { color:var(--color-teal) }
-.buat-kebutuhan { font-weight:700; color:var(--color-merah-tombol); text-underline-offset:.25em }
+.buat-kebutuhan { display:inline-flex; align-items:center; min-height:3rem; font-weight:700; color:var(--color-merah-tombol); text-underline-offset:.25em }
 .kontrol-katalog { margin-left:auto; gap:.65rem }
 .kontrol-katalog button { display:none }
 .js .kontrol-katalog button { display:flex; gap:.55rem; align-items:center }
@@ -76,16 +76,16 @@
 .pilihan-filter { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:0 1rem }
 .etalase { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(1rem,1.55vw,1.8rem) }
 .koleksi .etalase .bahan {
-    padding:0; border-radius:1.35rem; background:var(--kertas); box-shadow:0 4px 16px #533d2309,0 0 0 1px #e9e6de;
+    padding:0; border-radius:1.35rem; background:var(--kertas); box-shadow:0 0.25rem 1rem #533d2309,0 0 0 1px #e9e6de;
 }
 .etalase .bahan .foto-kain { height:auto; aspect-ratio:1.23; flex:none; border-radius:1.35rem 1.35rem 0 0;
-    mask:linear-gradient(#000 0 0) top/100% calc(100% - 6px) no-repeat,
-        conic-gradient(from -45deg at 50% 100%,#000 90deg,transparent 0) bottom/12px 7px repeat-x }
+    mask:linear-gradient(#000 0 0) top/100% calc(100% - 0.375rem) no-repeat,
+        conic-gradient(from -45deg at 50% 100%,#000 90deg,transparent 0) bottom/0.75rem 0.4375rem repeat-x }
 .bahan .foto-kain .db-example { bottom:1.1rem; left:1rem }
 .stok-kain,.nomor-contoh {
     position:absolute; color:#163d44; background:#fffbef; padding:.5rem .9rem;
-    font-size:.91rem; font-weight:700; line-height:1.4; outline:1px dashed #6a8d90; outline-offset:-4px;
-    border-radius:.38rem; box-shadow:0 2px 6px #04232924;
+    font-size:.91rem; font-weight:700; line-height:1.4; outline:1px dashed #6a8d90; outline-offset:-0.25rem;
+    border-radius:.38rem; box-shadow:0 2px 0.375rem #04232924;
 }
 .stok-kain { top:1rem; right:1rem; transform:rotate(3deg) }
 .etalase .bahan .isi-kartu { padding:1.25rem; gap:.58rem }
@@ -103,7 +103,7 @@
 .bahan:is(:hover,:focus-visible) .buka-bahan svg { color:white }
 
 /* Kartu sampel kategori, akun, dan laporan */
-.koleksi .jenis .kartu { padding:1rem; border-radius:1.22rem; box-shadow:0 3px 0 #24414b12 }
+.koleksi .jenis .kartu { padding:1rem; border-radius:1.22rem; box-shadow:0 0.1875rem 0 #24414b12 }
 .jenis .carik { height:clamp(11rem,14vw,15rem) }
 .jenis .carik::before { left:auto; right:1rem; top:1rem; background:#665846; border-color:#fae3b2 }
 .nomor-contoh { top:.85rem; left:.85rem; transform:rotate(-4deg); z-index:1; font-family:var(--font-serif); font-weight:400; font-size:1.04rem; padding:.45rem .8rem }
@@ -112,16 +112,16 @@
 .jenis .bawah-kartu b { font-size:1.1rem }
 .koleksi .rak .isi-kartu svg { transform:none }
 .koleksi .rak .isi-kartu h2 svg { width:1.3rem; height:1.3rem }
-.koleksi .anggota .baris-anggota { outline:1px dashed color-mix(in srgb,var(--ink) 48%,transparent); outline-offset:-6px; padding:1.15rem }
+.koleksi .anggota .baris-anggota { outline:1px dashed color-mix(in srgb,var(--ink) 48%,transparent); outline-offset:-0.375rem; padding:1.15rem }
 .koleksi .anggota .isi-kartu h2 { color:#214b56 }
 .status-laporan a { border-radius:1.22rem; padding:1.55rem; font-size:1.13rem }
-.status-laporan a[aria-current] { outline:1.5px dashed currentColor; outline-offset:-7px; box-shadow:none }
+.status-laporan a[aria-current] { outline:1.5px dashed currentColor; outline-offset:-0.4375rem; box-shadow:none }
 .status-laporan b { font:400 2.8rem/1.2 var(--font-serif); margin-top:.4rem }
-.laporan-kosong { min-height:23rem; align-content:center; background:#fffefd; outline:1.5px dashed #abc7ca; outline-offset:-10px }
+.laporan-kosong { min-height:23rem; align-content:center; background:#fffefd; outline:1.5px dashed #abc7ca; outline-offset:-0.625rem }
 .laporan-ilustrasi { position:relative }
 .laporan-ilustrasi .benang-judul { position:absolute; width:8rem; right:85%; top:30%; transform:rotate(-20deg) }
 .laporan-ilustrasi span { position:absolute; display:grid; place-items:center; width:3.4rem; height:3.4rem; bottom:0; right:0;
-    background:#297369; color:white; border-radius:50%; outline:1px dashed white; outline-offset:-5px; transform:rotate(-10deg) }
+    background:#297369; color:white; border-radius:50%; outline:1px dashed white; outline-offset:-0.3125rem; transform:rotate(-10deg) }
 .koleksi .laporan-kosong h2 { font-size:1.55rem }
 
 /* Detail terbuka di tengah. Foto dan isi terpisah supaya tombol tetap terjangkau. */
@@ -130,7 +130,7 @@
     background:var(--kertas); border:0; border-radius:1.65rem; overflow:hidden;
     max-width:none; width:min(57rem,90vw); max-height:90dvh;
     font:400 1rem/1.5 var(--font-sans); overflow-wrap:anywhere;
-    box-shadow:0 16px 60px #0d353644;
+    box-shadow:0 1rem 3.75rem #0d353644;
 }
 .db-page .db-detail::backdrop { background:rgb(19 46 49 / 44%) }
 .db-detail article {
@@ -147,7 +147,7 @@
 .panel-visual .foto-kain .db-example { bottom:1.35rem; left:1.35rem; font-size:.82rem }
 .panel-isi { min-height:0; scrollbar-width:thin; scrollbar-color:#a3c6cb transparent }
 .panel-label { margin:.2rem 0 .9rem; background:#d9edef; font-size:.88rem; padding:.4rem .88rem; border-radius:.4rem;
-    outline:1px dashed #6f9ba2; outline-offset:-3px }
+    outline:1px dashed #6f9ba2; outline-offset:-0.1875rem }
 .db-page .db-detail .panel-isi h2 { font:400 clamp(1.55rem,2.1vw,2.1rem)/1.18 var(--font-serif); letter-spacing:-.015em; color:var(--color-teal) }
 .panel-isi p,.panel-isi dl { font-size:1rem }
 .panel-isi dl div { padding:.53rem 0 }
@@ -165,9 +165,9 @@
     .db-detail[open]::backdrop { animation:redup .25s ease both }
     @media (hover:hover) {
         .db-page :is([data-panel-kartu]:not(.db-row),.db-metric,.status-laporan a):hover:not(:active) {
-            transform:translateY(-4px); box-shadow:0 10px 22px #27494c18,0 0 0 1px #7ba8ae;
+            transform:translateY(-0.25rem); box-shadow:0 0.625rem 1.375rem #27494c18,0 0 0 1px #7ba8ae;
         }
-        .db-page .db-row:not(.db-columns):hover { transform:translateX(3px) }
+        .db-page .db-row:not(.db-columns):hover { transform:translateX(0.1875rem) }
     }
 }
 @keyframes redup { from { opacity:0 } }

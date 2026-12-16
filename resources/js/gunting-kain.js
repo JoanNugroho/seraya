@@ -4,7 +4,9 @@
  * jadi bekas guntingan krem dan posisi gunting selalu bertemu. Gerak dan buka-tutup bilahnya diatur CSS
  * (offset-distance dari --potong, lihat "Kain yang digunting" di app.css); skrip ini hanya menghitung ulang jalur saat ukuran kain berubah.
  */
-const RADIUS = 22; // sama dengan rx pada rect dan nilai round di CSS
+import { skala, kePx } from './skala.js';
+
+const RADIUS = 22; // px pada skala 100%; sama dengan rx .jalur-potong rect dan nilai round di CSS
 
 function jalurKotak(w, h, j, r) {
     const ka = w - j;
@@ -19,8 +21,8 @@ export function mulaiGuntingKain() {
         if (!gunting || !CSS.supports('offset-path', 'path("M 0 0 H 1")')) return;
 
         const atur = () => {
-            const j = parseFloat(getComputedStyle(wadah).getPropertyValue('--jarak-potong')) || 32;
-            gunting.style.offsetPath = `path("${jalurKotak(wadah.clientWidth, wadah.clientHeight, j, RADIUS)}")`;
+            const j = kePx(getComputedStyle(wadah).getPropertyValue('--jarak-potong'), 32 * skala());
+            gunting.style.offsetPath = `path("${jalurKotak(wadah.clientWidth, wadah.clientHeight, j, RADIUS * skala())}")`;
             gunting.dataset.jalur = '';
         };
         new ResizeObserver(atur).observe(wadah);

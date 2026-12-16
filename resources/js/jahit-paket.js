@@ -13,6 +13,8 @@
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const PENA = 0.85; // "jarum" berada di 85% tinggi layar, jadi jahitan sampai bawah selagi kotak total masih terlihat
 const AWAL_ATAS = 26; // benang mulai sekian px di atas daftar, sejajar label "Data contoh"
+import { skala } from './skala.js';
+
 const SKALA_JARUM = 1.5; // jarum dibuat 1,5 kali ukuran jarum di "Cara kerjanya"
 
 function pasang(wadah) {
@@ -42,9 +44,10 @@ function pasang(wadah) {
         });
         const k = akhir.getBoundingClientRect();
         const x0 = pusat[0].x;
-        const awalY = -AWAL_ATAS;
+        const sk = skala(); // angka px di bawah ini untuk skala 100%
+        const awalY = -AWAL_ATAS * sk;
         // Ujung benang: menembus kotak Total paket sampai dekat tepi bawahnya
-        const ujung = { x: x0, y: k.bottom - kotak.top - 6 };
+        const ujung = { x: x0, y: k.bottom - kotak.top - 6 * sk };
 
         // Jalur: lurus menembus kancing yang diambil, melengkung di sisi luar kancing yang ditolak
         let d = `M${x0.toFixed(1)} ${awalY.toFixed(1)}`;
@@ -52,11 +55,11 @@ function pasang(wadah) {
         baris.forEach((li, i) => {
             const p = pusat[i];
             if (li.dataset.kg === '0') {
-                const kiri = p.x - p.r - 12;
-                d += ` L${x0.toFixed(1)} ${(p.y - p.r - 18).toFixed(1)}`;
-                d += ` C${x0.toFixed(1)} ${(p.y - p.r - 4).toFixed(1)} ${kiri.toFixed(1)} ${(p.y - p.r).toFixed(1)} ${kiri.toFixed(1)} ${p.y.toFixed(1)}`;
+                const kiri = p.x - p.r - 12 * sk;
+                d += ` L${x0.toFixed(1)} ${(p.y - p.r - 18 * sk).toFixed(1)}`;
+                d += ` C${x0.toFixed(1)} ${(p.y - p.r - 4 * sk).toFixed(1)} ${kiri.toFixed(1)} ${(p.y - p.r).toFixed(1)} ${kiri.toFixed(1)} ${p.y.toFixed(1)}`;
                 potong.push(d);
-                d += ` C${kiri.toFixed(1)} ${(p.y + p.r).toFixed(1)} ${x0.toFixed(1)} ${(p.y + p.r + 4).toFixed(1)} ${x0.toFixed(1)} ${(p.y + p.r + 18).toFixed(1)}`;
+                d += ` C${kiri.toFixed(1)} ${(p.y + p.r).toFixed(1)} ${x0.toFixed(1)} ${(p.y + p.r + 4 * sk).toFixed(1)} ${x0.toFixed(1)} ${(p.y + p.r + 18 * sk).toFixed(1)}`;
             } else {
                 d += ` L${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
                 potong.push(d);
@@ -103,7 +106,7 @@ function pasang(wadah) {
         const p = isi.getPointAtLength(clamp(tampil, 0, total));
         const q = isi.getPointAtLength(clamp(tampil - 3, 0, total));
         const sudut = (Math.atan2(p.y - q.y, p.x - q.x) * 180) / Math.PI;
-        jarum.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${sudut.toFixed(1)}) scale(${SKALA_JARUM})`);
+        jarum.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${sudut.toFixed(1)}) scale(${(SKALA_JARUM * skala()).toFixed(3)})`);
         jarum.toggleAttribute('data-sembunyi', tampil < 2 || tampil > total - 2);
 
         let kg = 0;

@@ -2,7 +2,7 @@
 <style>
 .dasbor .db .meja-jahit .db-heading { margin:0 0 1.25rem; gap:.4rem .85rem }
 .dasbor .db .meja-jahit .db-heading a,.db .tindak-pesan a {
-    display:inline-flex; align-items:center; gap:.3rem; min-height:2.25rem;
+    display:inline-flex; align-items:center; gap:.3rem; min-height:3rem;
     font-size:1rem; color:#186952; font-weight:650;
 }
 .meja-jahit .db-heading svg,.meja-jahit .tindak-pesan svg { width:1rem; height:1rem; flex:none }

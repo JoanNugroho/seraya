@@ -8,16 +8,16 @@
 @php
     $nadaStatus = [
         'pending' => 'biru', 'open' => 'biru',
-        'accepted' => 'teal', 'active' => 'teal', 'resolved' => 'teal', 'fulfilled' => 'teal', 'partially_accepted' => 'teal',
+        'accepted' => 'teal', 'active' => 'teal', 'resolved' => 'teal', 'fulfilled' => 'teal', 'done' => 'teal', 'partially_accepted' => 'teal',
         'rejected' => 'merah', 'cancelled' => 'merah',
-        'inactive' => 'abu', 'closed' => 'abu', 'dismissed' => 'abu',
+        'inactive' => 'abu', 'draft' => 'abu', 'closed' => 'abu', 'dismissed' => 'abu',
     ];
     $nada ??= $status ? ($nadaStatus[$status->value] ?? 'biru') : 'biru';
     $gaya = [
         'biru' => 'bg-biru text-teal',
         'teal' => 'bg-teal text-white',
         'merah' => 'bg-merah-tombol/10 text-merah-tombol ring-1 ring-merah-tombol/30 ring-inset',
-        'abu' => 'bg-garis/70 text-abu',
+        'abu' => 'bg-garis/70 text-tinta',
     ];
 @endphp
 

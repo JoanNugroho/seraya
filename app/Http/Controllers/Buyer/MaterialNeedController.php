@@ -62,7 +62,7 @@ class MaterialNeedController extends Controller
         Gate::authorize('view', $need);
 
         return view('buyer.needs.show', [
-            'need' => $need->load(['category', 'matchingRuns' => fn ($q) => $q->withCount('bundles')->latest()->limit(10)]),
+            'need' => $need->load(['category', 'productionPlan', 'matchingRuns' => fn ($q) => $q->withCount('bundles')->latest()->limit(10)]),
             'criteria' => $need->criteria(),
         ]);
     }

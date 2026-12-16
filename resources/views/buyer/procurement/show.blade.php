@@ -90,7 +90,7 @@
         <ul class="divide-y divide-garis overflow-hidden rounded-3xl border border-garis bg-white">
             @foreach ($items as $item)
                 @php $status = $item->provider_status; @endphp
-                <li class="grid gap-x-8 gap-y-3 px-5 py-5 sm:px-7 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1.5fr)]">
+                <li id="item-{{ $item->id }}" class="grid gap-x-8 gap-y-3 px-5 py-5 sm:px-7 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1.5fr)]">
                     <div class="min-w-0">
                         <x-katalog.foto :offer="$item->offer" />
                         <p class="font-semibold text-tinta">{{ $item->provider->name }}</p>
@@ -120,6 +120,7 @@
                             @else
                                 <p class="mt-1 text-abu">Penyedia belum mengisi nomor telepon.</p>
                             @endif
+                            @include('impact._form', ['item' => $item])
                         @elseif ($status === ProviderItemStatus::Rejected)
                             @if ($item->provider_note)
                                 <p class="text-abu">Alasan penyedia:</p>

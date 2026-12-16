@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * Bagian permintaan untuk satu penawaran/penyedia. Stok dikurangi saat penyedia menerima.
@@ -51,5 +52,10 @@ class ProcurementRequestItem extends Model
     public function provider(): BelongsTo
     {
         return $this->belongsTo(User::class, 'provider_id');
+    }
+
+    public function impact(): HasOne
+    {
+        return $this->hasOne(ImpactRecord::class, 'request_item_id');
     }
 }

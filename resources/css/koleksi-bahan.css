@@ -10,7 +10,7 @@
     gap:1.35rem;
 }
 .rak-kebutuhan > li { width:100%; max-width:24.5rem }
-.rak-kebutuhan .kartu { border:1px solid #dbe5e3; padding:.8rem; box-shadow:0 5px 16px #3e454409 }
+.rak-kebutuhan .kartu { border:1px solid #dbe5e3; padding:.8rem; box-shadow:0 0.3125rem 1rem #3e454409 }
 .rak-kebutuhan .carik { height:auto; aspect-ratio:1.85; flex:none }
 .rak-kebutuhan .carik img { position:absolute; inset:0 }
 .rak-kebutuhan .kartu .isi-kartu { padding:.95rem .45rem .4rem; gap:.65rem }
@@ -30,15 +30,15 @@
     display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr);
     gap:clamp(1.6rem,3vw,3rem); padding:clamp(1.5rem,3vw,2.7rem);
     border:1px solid #d6e3e2; background:white; border-radius:1.65rem;
-    box-shadow:0 10px 30px #42311b08;
+    box-shadow:0 0.625rem 1.875rem #42311b08;
 }
 .alas-bahan {
     --swatch:#ad7b38;
     padding:1.2rem; background-color:#edf5f3; border-radius:1.15rem;
     background-image:linear-gradient(90deg,#79aeb520 50%,transparent 50%),linear-gradient(#79aeb520 50%,transparent 50%);
-    background-size:1.45rem 1.45rem; outline:1px dashed #84acb0; outline-offset:-7px;
+    background-size:1.45rem 1.45rem; outline:1px dashed #84acb0; outline-offset:-0.4375rem;
 }
-.alas-bahan .carik { display:block; aspect-ratio:1.12; height:auto; filter:drop-shadow(0 4px 3px #19354232) }
+.alas-bahan .carik { display:block; aspect-ratio:1.12; height:auto; filter:drop-shadow(0 0.25rem 0.1875rem #19354232) }
 .alas-bahan .carik img { position:absolute; inset:0 }
 .alas-bahan .db-example { bottom:1.15rem }
 .pilih-foto { display:flex; gap:.65rem; margin-top:.85rem; flex-wrap:wrap }

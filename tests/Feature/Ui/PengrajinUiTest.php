@@ -33,7 +33,8 @@ class PengrajinUiTest extends TestCase
         $this->actingAs($this->buyer)->get(route('buyer.dashboard'))
             ->assertSee('href="'.route('buyer.needs.index').'"', false)
             ->assertSee('href="'.route('buyer.procurement.index').'"', false)
-            ->assertSee('berbasis aturan');
+            ->assertSee('Pilih kebutuhan untuk melihat kain yang cocok');
+        // Penjelasan "berbasis aturan" ada di halaman hasil matching (lihat MatchingUiTest).
     }
 
     public function test_form_punya_sakelar_wajib(): void

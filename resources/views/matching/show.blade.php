@@ -88,7 +88,7 @@
                                 <tr>
                                     <th scope="row" data-label="Paket">
                                         <span class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                                            <a href="#paket-{{ $bundle->rank }}" class="font-semibold text-teal">Paket {{ $bundle->rank }}</a>
+                                            <a href="#paket-{{ $bundle->rank }}" class="inline-flex min-h-12 items-center font-semibold text-teal">Paket {{ $bundle->rank }}</a>
                                             @if ($loop->first)
                                                 <span class="text-[15px] font-semibold text-abu">Rekomendasi teratas</span>
                                             @endif

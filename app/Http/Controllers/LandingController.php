@@ -37,10 +37,13 @@ class LandingController extends Controller
             ],
 
             'paket' => [
-                ['nama' => 'Paket 1', 'total' => 10, 'isi' => ['Penyedia A' => 4, 'Penyedia B' => 3, 'Penyedia C' => 3], 'alasan' => 'Satu-satunya paket yang memenuhi seluruh kebutuhan. Semua material lolos syarat wajib.', 'utama' => true],
-                ['nama' => 'Paket 2', 'total' => 9, 'isi' => ['Penyedia C' => 5, 'Penyedia A' => 4], 'alasan' => 'Lebih sederhana, cukup 2 penyedia. Kurang 1 kg dari kebutuhan.'],
-                ['nama' => 'Paket 3', 'total' => 8, 'isi' => ['Penyedia C' => 5, 'Penyedia B' => 3], 'alasan' => 'Kedua penyedia berada di area yang sama. Kurang 2 kg dari kebutuhan.'],
+                ['nama' => 'Paket 1', 'total' => 10, 'skor' => 86, 'isi' => ['Penyedia A' => 4, 'Penyedia B' => 3, 'Penyedia C' => 3], 'utama' => true,
+                    'kenapa' => ['Memenuhi seluruh 10 kg kebutuhan.', 'Semua material lolos syarat wajib: jeans, tebal, warna seragam.', 'Sisa stok Penyedia C (2 kg) tetap bisa dijual ke pengrajin lain.']],
+                ['nama' => 'Paket 2', 'total' => 9, 'skor' => 78, 'isi' => ['Penyedia C' => 5, 'Penyedia A' => 4]],
+                ['nama' => 'Paket 3', 'total' => 8, 'skor' => 71, 'isi' => ['Penyedia C' => 5, 'Penyedia B' => 3]],
             ],
+            // Jalur penyaringan (Data contoh): 4 penawaran diperiksa, Penyedia D gugur karena jenis kain.
+            'matching' => ['diperiksa' => 4, 'lolos' => 3],
             'kebutuhanKg' => 10,
 
             'langkah' => [

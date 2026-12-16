@@ -7,7 +7,7 @@
 @php
     $base = 'inline-flex items-center justify-center gap-2.5 rounded-full font-semibold leading-none no-underline transition-colors';
     $sizes = [
-        'md' => 'min-h-[52px] px-6.5 text-[17px]',
+        'md' => 'min-h-[3.25rem] px-6.5 text-[1.0625rem]',
         'sm' => 'min-h-11 px-5 text-base',
     ];
     $variants = [

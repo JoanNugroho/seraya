@@ -37,4 +37,11 @@
             <x-ikon nama="panah" />
         </a>
     @endif
+    <a class="db-tindak" href="{{ route('buyer.impact.index') }}">
+        <span>
+            <strong>Dampak material</strong>
+            <small>Catat berapa kain yang diterima dan dimanfaatkan kembali</small>
+        </span>
+        <x-ikon nama="panah" />
+    </a>
 @endsection

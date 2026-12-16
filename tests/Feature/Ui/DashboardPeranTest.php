@@ -42,7 +42,8 @@ class DashboardPeranTest extends TestCase
     {
         $this->actingAs(User::factory()->provider()->create())
             ->get(route('provider.dashboard'))->assertOk()
-            ->assertSee('Ruang penyedia')
+            ->assertSee('Stok material')
+            ->assertSee('Permintaan masuk')
             ->assertSee('Aktivitas mingguan')
             ->assertSee(route('provider.offers.index', ['status' => 'available']))
             ->assertSee(route('provider.requests.index'))

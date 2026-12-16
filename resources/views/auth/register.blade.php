@@ -38,6 +38,6 @@
     </form>
 
     <x-slot:bawah>
-        Sudah punya akun? <a href="{{ route('login') }}">Masuk</a>
+        Sudah punya akun? <a href="{{ route('login') }}" class="inline-flex min-h-12 items-center">Masuk</a>
     </x-slot:bawah>
 </x-auth.kerangka>

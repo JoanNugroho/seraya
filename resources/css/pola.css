@@ -21,18 +21,18 @@
 }
 .pola nav [aria-current] { color:#913122 }
 .pola nav [aria-current] b,.pola nav .selesai b {
-    background:#b43228; border-color:transparent; color:white; outline:1px dashed #ffe7ca; outline-offset:-5px;
+    background:#b43228; border-color:transparent; color:white; outline:1px dashed #ffe7ca; outline-offset:-0.3125rem;
 }
 .pola nav .selesai b { background:#2f5e6b }
 .buku-pola { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(0,1fr); align-items:start; gap:clamp(1.35rem,3vw,3.25rem) }
 .halaman-pola {
     position:relative; background:#fffefa; border:1px solid #e4ded1; padding:clamp(1.5rem,2.5vw,2.65rem);
-    border-radius:.9rem; box-shadow:0 4px #f1ede3,0 5px #e8e1d2,0 15px 28px #60472208;
+    border-radius:.9rem; box-shadow:0 0.25rem #f1ede3,0 0.3125rem #e8e1d2,0 0.9375rem 1.75rem #60472208;
 }
 .halaman-pola::before {
     content:""; position:absolute; inset:0 1rem auto; height:.63rem;
-    background:repeating-linear-gradient(90deg,#a47c4e 0 1px,transparent 1px 40px),
-        repeating-linear-gradient(90deg,#c09c6d 0 1px,transparent 1px 8px) top left/100% 50% no-repeat;
+    background:repeating-linear-gradient(90deg,#a47c4e 0 1px,transparent 1px 2.5rem),
+        repeating-linear-gradient(90deg,#c09c6d 0 1px,transparent 1px 0.5rem) top left/100% 50% no-repeat;
     opacity:.72
 }
 .pola fieldset,.pola section,.pola input,.pola select { min-width:0 }
@@ -58,9 +58,9 @@
     min-height:3.25rem; background:white; color:#305660; border-radius:.7rem;
 }
 .unit-kain input:checked + span,.contoh-jenis input:checked + span {
-    background:#d9eeed; color:#174a4e; border-color:#286668; outline:1px dashed #619494; outline-offset:-5px;
+    background:#d9eeed; color:#174a4e; border-color:#286668; outline:1px dashed #619494; outline-offset:-0.3125rem;
 }
-.pola input:focus-visible + span { box-shadow:0 0 0 2px white,0 0 0 4px #ad342a }
+.pola input:focus-visible + span { box-shadow:0 0 0 2px white,0 0 0 0.25rem #ad342a }
 .unit-kain span:hover,.contoh-jenis label:hover span,.unit-kain label:hover span { border-color:#649194 }
 .contoh-jenis { grid-template-columns:repeat(4,minmax(0,1fr)); gap:.65rem }
 .contoh-jenis span { flex-direction:column; gap:.5rem; padding:.85rem .4rem; font-size:.87rem; line-height:1.3; text-align:center }
@@ -88,18 +88,18 @@
 .paket-pola label { font-weight:500 }
 .label-proyek {
     position:sticky; top:7.7rem; padding:1.1rem; background:#d4e9e7; border-radius:1.3rem;
-    outline:1.5px dashed #7aa9a8; outline-offset:-8px;
+    outline:1.5px dashed #7aa9a8; outline-offset:-0.5rem;
 }
 .alas-perca {
     display:grid; place-items:center; position:relative; height:clamp(12rem,16vw,15rem);
-    background:repeating-linear-gradient(90deg,#8abdc232 0 11px,transparent 11px 22px),
-    repeating-linear-gradient(0deg,#8abdc232 0 11px,transparent 11px 22px);
+    background:repeating-linear-gradient(90deg,#8abdc232 0 0.6875rem,transparent 0.6875rem 1.375rem),
+    repeating-linear-gradient(0deg,#8abdc232 0 0.6875rem,transparent 0.6875rem 1.375rem);
     border-radius:.8rem;
 }
-.alas-perca img { position:absolute; height:86%; width:85%; object-fit:contain; transform:rotate(-3deg); filter:drop-shadow(0 9px 5px #293f4326) }
+.alas-perca img { position:absolute; height:86%; width:85%; object-fit:contain; transform:rotate(-3deg); filter:drop-shadow(0 0.5625rem 0.3125rem #293f4326) }
 .alas-perca img.potongan { object-fit:cover; mask:var(--potongan); height:74%; width:74%; border-radius:.25rem }
 .alas-perca:has(.potongan)::after {
-    content:""; background:repeating-linear-gradient(90deg,#fae8b5de 0 6px,#ffe9c3de 6px 12px);
+    content:""; background:repeating-linear-gradient(90deg,#fae8b5de 0 0.375rem,#ffe9c3de 0.375rem 0.75rem);
     position:absolute; top:7%; width:34%; height:1.9rem; transform:rotate(4deg);
 }
 .alas-perca > span { position:absolute; bottom:.85rem; right:.75rem; font-size:.78rem; border-radius:.3rem; padding:.35rem .65rem; background:#fff9ed; transform:rotate(3deg); font-weight:650 }

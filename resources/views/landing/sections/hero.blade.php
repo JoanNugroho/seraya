@@ -37,15 +37,15 @@
     @endforeach
     </div>
 
-    <div class="mx-auto w-[min(1160px,100%-48px)]">
+    <div class="mx-auto w-[min(72.5rem,100%-3rem)]">
         <h1 data-stiker-mencar class="relative mx-auto w-fit max-w-full">
             {{-- Kecil lawan besar: stiker kecil menempel di sudut judul besar (desktop); di layar kecil bertumpuk --}}
-            <span data-arah="-1" class="stiker stiker-perca perca-merah muncul-stiker relative z-[1] text-[clamp(16px,2.5vw,28px)] [--putar:-5deg] lg:absolute lg:-top-[.75em] lg:-left-[.9em]"><x-kain-perca jenis="merah" bentuk="stiker" />Serat kecil</span>
-            <span class="muncul-naik mt-2 block text-[clamp(42px,13vw,144px)] leading-[.95] whitespace-nowrap lg:mt-0">Daya besar</span>
-            <span data-arah="1" class="stiker stiker-perca perca-denim muncul-stiker relative z-[1] mt-3 text-[clamp(16px,2.5vw,28px)] [--putar:3deg] [animation-delay:.55s] lg:absolute lg:-right-[.8em] lg:-bottom-[.5em] lg:mt-0"><x-kain-perca jenis="denim" bentuk="stiker" />bersama!</span>
+            <span data-arah="-1" class="stiker stiker-perca perca-merah muncul-stiker relative z-[1] text-[clamp(1rem,2.5vw,1.75rem)] [--putar:-5deg] lg:absolute lg:-top-[.75em] lg:-left-[.9em]"><x-kain-perca jenis="merah" bentuk="stiker" />Serat kecil</span>
+            <span class="muncul-naik mt-2 block text-[clamp(2.625rem,13vw,9rem)] leading-[.95] whitespace-nowrap lg:mt-0">Daya besar</span>
+            <span data-arah="1" class="stiker stiker-perca perca-denim muncul-stiker relative z-[1] mt-3 text-[clamp(1rem,2.5vw,1.75rem)] [--putar:3deg] [animation-delay:.55s] lg:absolute lg:-right-[.8em] lg:-bottom-[.5em] lg:mt-0"><x-kain-perca jenis="denim" bentuk="stiker" />bersama!</span>
         </h1>
 
-        <p class="muncul-naik mx-auto mt-6 max-w-[46ch] text-[19px] text-abu [animation-delay:.75s]">
+        <p class="muncul-naik mx-auto mt-6 max-w-[46ch] text-[1.1875rem] text-abu [animation-delay:.75s]">
             Satu serat mudah putus, banyak serat jadi kuat. SERAYA menyatukan stok kain dari banyak penyedia untuk usahamu.
         </p>
 
@@ -63,32 +63,32 @@
         </div>
 
         {{-- Potongan contoh kain (tanpa bingkai) yang dikipas di atas gulungan --}}
-        <div class="relative mx-auto mt-10 h-[190px] w-[min(640px,100%)] sm:h-[230px]">
+        <div class="relative mx-auto mt-10 h-[11.875rem] w-[min(40rem,100%)] sm:h-[14.375rem]">
             @foreach ([
-                ['kelas' => 'kain-denim', 'nama' => 'Jeans tebal', 'x' => '-150%', 'y' => '26px', 'r' => '-11deg'],
-                ['kelas' => 'kain-lurik', 'nama' => 'Lurik', 'x' => '-52%', 'y' => '4px', 'r' => '-3.5deg'],
-                ['kelas' => 'motif-kawung', 'nama' => 'Katun kawung', 'x' => '48%', 'y' => '6px', 'r' => '4deg'],
-                ['kelas' => 'kain-kanvas', 'nama' => 'Kanvas', 'x' => '146%', 'y' => '28px', 'r' => '11deg'],
+                ['kelas' => 'kain-denim', 'nama' => 'Jeans tebal', 'x' => '-150%', 'y' => '1.625rem', 'r' => '-11deg'],
+                ['kelas' => 'kain-lurik', 'nama' => 'Lurik', 'x' => '-52%', 'y' => '0.25rem', 'r' => '-3.5deg'],
+                ['kelas' => 'motif-kawung', 'nama' => 'Katun kawung', 'x' => '48%', 'y' => '0.375rem', 'r' => '4deg'],
+                ['kelas' => 'kain-kanvas', 'nama' => 'Kanvas', 'x' => '146%', 'y' => '1.75rem', 'r' => '11deg'],
             ] as $i => $k)
-                <figure class="kartu-kipas absolute bottom-0 left-1/2 w-[clamp(78px,21vw,138px)]"
+                <figure class="kartu-kipas absolute bottom-0 left-1/2 w-[clamp(4.875rem,21vw,8.625rem)]"
                         style="--x: {{ $k['x'] }}; --y: {{ $k['y'] }}; --r: {{ $k['r'] }}; animation-delay: {{ .95 + $i * .08 }}s">
                     <div class="potongan-kain {{ $k['kelas'] }} aspect-[4/5]"></div>
-                    <figcaption class="mt-2 text-[11px] font-semibold whitespace-nowrap text-teal sm:text-sm">{{ $k['nama'] }}</figcaption>
+                    <figcaption class="mt-2 text-[0.6875rem] font-semibold whitespace-nowrap text-teal sm:text-sm">{{ $k['nama'] }}</figcaption>
                 </figure>
             @endforeach
 
             <div class="penanda penanda-kiri muncul-naik absolute top-0 left-0 hidden -translate-x-[62%] items-end gap-1 lg:flex [animation-delay:1.35s]">
                 <span class="stiker-kecil -rotate-6">Stok sisa produksi</span>
-                <svg class="mb-[-22px] h-10 w-12 text-teal" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6c14 0 26 6 32 26"/><path d="m29 27 7 6 4-9"/></svg>
+                <svg class="mb-[-1.375rem] h-10 w-12 text-teal" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6c14 0 26 6 32 26"/><path d="m29 27 7 6 4-9"/></svg>
             </div>
             <div class="penanda penanda-kanan muncul-naik absolute right-0 bottom-14 hidden translate-x-[92%] flex-row-reverse items-start gap-1 lg:flex [animation-delay:1.45s]">
                 <span class="stiker-kecil rotate-3">Dari banyak penyedia</span>
-                <svg class="mt-[-26px] h-10 w-12 -scale-x-100 text-teal" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 34c14 0 26-6 32-26"/><path d="m29 13 7-6 4 9"/></svg>
+                <svg class="mt-[-1.625rem] h-10 w-12 -scale-x-100 text-teal" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 34c14 0 26-6 32-26"/><path d="m29 13 7-6 4 9"/></svg>
             </div>
         </div>
 
         {{-- Titik awal gulungan. Fallback statis (tanpa WebGL / reduced motion) digambar dengan CSS. --}}
-        <div data-kain-anchor class="relative mt-6 sm:mt-8 h-[var(--gulung-d)] [--gulung-d:96px] sm:[--gulung-d:120px]">
+        <div data-kain-anchor class="relative mt-6 sm:mt-8 h-[var(--gulung-d)] [--gulung-d:6rem] sm:[--gulung-d:7.5rem]">
             <div class="gulungan-statis absolute inset-y-0 left-1/2 w-[var(--kain-w)] -translate-x-1/2" aria-hidden="true"></div>
         </div>
     </div>

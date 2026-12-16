@@ -7,6 +7,7 @@ use App\Http\Controllers\Buyer;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\MarketplaceController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Provider;
 use App\Http\Controllers\ReportController;
@@ -29,6 +30,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profil', [ProfileController::class, 'update'])->name('profile.update');
 
+    // Notifikasi dalam aplikasi
+    Route::get('/notifikasi', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifikasi/baca-semua', [NotificationController::class, 'readAll'])->name('notifications.readAll');
+    Route::get('/notifikasi/{id}', [NotificationController::class, 'show'])->name('notifications.show');
+
     // Material Marketplace: semua peran yang sudah login
     Route::get('/katalog', [MarketplaceController::class, 'index'])->name('marketplace.index');
     Route::get('/katalog/{offer}', [MarketplaceController::class, 'show'])->name('marketplace.show');
@@ -49,6 +55,10 @@ Route::middleware('auth')->group(function () {
         Route::get('permintaan', [Provider\ProcurementItemController::class, 'index'])->name('requests.index');
         Route::post('permintaan/{item}/terima', [Provider\ProcurementItemController::class, 'accept'])->name('requests.accept');
         Route::post('permintaan/{item}/tolak', [Provider\ProcurementItemController::class, 'reject'])->name('requests.reject');
+
+        Route::get('dampak', [Provider\ImpactController::class, 'index'])->name('impact.index');
+
+        Route::get('kebutuhan-pasar', Provider\DemandController::class)->name('demand');
     });
 
     // Pengrajin / UMKM pembeli
@@ -59,9 +69,21 @@ Route::middleware('auth')->group(function () {
             ->parameters(['kebutuhan' => 'need'])
             ->names('needs');
 
+        // Production Material Planner
+        Route::resource('rencana', Buyer\ProductionPlanController::class)
+            ->parameters(['rencana' => 'plan'])
+            ->names('plans');
+        Route::post('rencana/{plan}/selesai', [Buyer\ProductionPlanController::class, 'complete'])->name('plans.complete');
+        Route::post('rencana/{plan}/baris/{index}/kebutuhan', [Buyer\ProductionPlanController::class, 'createNeed'])
+            ->whereNumber('index')->name('plans.needs.store');
+
         // Collective Fabric Matching
         Route::post('kebutuhan/{need}/matching', [Buyer\MatchingController::class, 'store'])->name('matching.store');
         Route::get('matching/{run}', [Buyer\MatchingController::class, 'show'])->name('matching.show');
+
+        // Circular Impact Tracker (di atas permintaan/{procurement} supaya 'item' tidak tertangkap binding itu)
+        Route::get('dampak', [Buyer\ImpactController::class, 'index'])->name('impact.index');
+        Route::post('permintaan/item/{item}/dampak', [Buyer\ImpactController::class, 'store'])->name('impact.store');
 
         // Permintaan pengadaan
         Route::get('permintaan', [Buyer\ProcurementController::class, 'index'])->name('procurement.index');
@@ -84,6 +106,8 @@ Route::middleware('auth')->group(function () {
         Route::get('pengguna', [Admin\UserController::class, 'index'])->name('users.index');
         Route::get('pengguna/{user}', [Admin\UserController::class, 'show'])->name('users.show');
         Route::patch('pengguna/{user}/status', [Admin\UserController::class, 'updateStatus'])->name('users.status');
+
+        Route::get('analitik', Admin\AnalyticsController::class)->name('analytics');
 
         Route::get('laporan', [Admin\ReportController::class, 'index'])->name('reports.index');
         Route::get('laporan/{report}', [Admin\ReportController::class, 'show'])->name('reports.show');

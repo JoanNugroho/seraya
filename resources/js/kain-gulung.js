@@ -32,6 +32,8 @@ import {
     WebGLRenderer,
 } from 'three';
 
+import { skala as skalaRem } from './skala.js';
+
 const WARNA = {
     biruTipis: '#E4F0F2',
     linen: '#F2F5F2', // krem 65% + biru tipis 35%, sama dengan --kain-warna di app.css
@@ -41,10 +43,10 @@ const WARNA = {
 };
 
 const FOV = 30;
-const UBIN = 128; // tinggi satu ubin tekstur tenunan (px)
+const UBIN = 128 * skalaRem(); // tinggi satu ubin tekstur tenunan (px, ikut ukuran dasar halaman)
 const KOLOM = 24;
 const BARIS = 90;
-const PUDAR = 48; // panjang bagian awal kain yang memudar ke latar (px)
+const PUDAR = 48 * skalaRem(); // panjang bagian awal kain yang memudar ke latar (px, ikut ukuran dasar halaman)
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const halus = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };

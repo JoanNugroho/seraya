@@ -2,8 +2,10 @@
 @props(['name', 'label', 'options' => [], 'value' => null, 'required' => false, 'placeholder' => 'Pilih...', 'hint' => null])
 
 @php
-    $id = $attributes->get('id', str_replace('.', '-', $name));
-    $adaError = $errors->has($name);
+    // "recipe[0][unit]" → kunci error/old "recipe.0.unit", id "recipe-0-unit"
+    $kunci = trim(str_replace(['[]', '[', ']'], ['', '.', ''], $name), '.');
+    $id = $attributes->get('id', str_replace('.', '-', $kunci));
+    $adaError = $errors->has($kunci);
     $describedby = collect([$hint ? $id.'-hint' : null, $adaError ? $id.'-error' : null])->filter()->join(' ');
 @endphp
 
@@ -23,7 +25,7 @@
             ]) }}>
             <option value="">{{ $placeholder }}</option>
             @foreach ($options as $optValue => $optLabel)
-                <option value="{{ $optValue }}" @selected((string) old($name, $value) === (string) $optValue)>{{ $optLabel }}</option>
+                <option value="{{ $optValue }}" @selected((string) old($kunci, $value) === (string) $optValue)>{{ $optLabel }}</option>
             @endforeach
         </select>
         <svg aria-hidden="true" class="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-teal" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 5 4 4 4-4"/></svg>
@@ -32,6 +34,6 @@
         <p id="{{ $id }}-hint" class="mt-1.5 text-base text-abu">{{ $hint }}</p>
     @endif
     @if ($adaError)
-        <p id="{{ $id }}-error" class="mt-1.5 text-base font-medium text-merah-tombol">{{ $errors->first($name) }}</p>
+        <p id="{{ $id }}-error" class="mt-1.5 text-base font-medium text-merah-tombol">{{ $errors->first($kunci) }}</p>
     @endif
 </div>
