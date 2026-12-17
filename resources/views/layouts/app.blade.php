@@ -37,6 +37,10 @@
             @if (request()->routeIs('provider.dashboard', 'provider.offers.index', 'provider.requests.index'))
                 <link rel="stylesheet" href="{{ asset('css/penyedia-v57.css') }}">
             @endif
+            @if (request()->routeIs('buyer.dashboard', 'buyer.needs.index', 'buyer.needs.show', 'buyer.matching.show', 'buyer.procurement.index', 'buyer.procurement.show', 'buyer.plans.*'))
+                <link rel="stylesheet" href="{{ asset('css/pengrajin-v60.css') }}">
+                <script defer src="{{ asset('js/pengrajin-v60.js') }}"></script>
+            @endif
         @endauth
     </head>
     <body data-seraya="v15" data-peran="{{ auth()->user()?->role->value }}" @class(['flex min-h-dvh flex-col', 'dasbor' => $dasbor, 'db-page' => $studio, 'koleksi' => request()->routeIs('admin.categories.*', 'admin.users.*', 'admin.reports.*', 'marketplace.*', 'buyer.needs.*', 'buyer.procurement.*', 'buyer.matching.*', 'provider.offers.*', 'provider.requests.*'), 'ruang' => request()->routeIs('buyer.*', 'provider.*')])>

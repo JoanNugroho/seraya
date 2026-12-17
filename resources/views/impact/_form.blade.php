@@ -52,7 +52,7 @@
         <div class="mt-4">
             <label for="catatan-{{ $item->id }}" class="mb-1.5 block font-semibold text-tinta">Catatan <span class="font-normal text-abu">(boleh kosong)</span></label>
             <textarea id="catatan-{{ $item->id }}" name="note" rows="2" maxlength="500"
-                class="block w-full rounded-xl border border-garis bg-white px-4 py-2.5 text-tinta focus:border-teal">{{ $nilai('note', $impact?->note) }}</textarea>
+                class="block w-full rounded-xl border border-garis bg-white px-4 py-2.5 text-tinta focus:border-teal">{{ $nilai('note', \App\Support\TampilanPengrajin::teks($impact?->note)) }}</textarea>
             @if ($galat('note') !== '')
                 <p class="mt-1.5 text-base font-medium text-merah-tombol">{{ $galat('note') }}</p>
             @endif
