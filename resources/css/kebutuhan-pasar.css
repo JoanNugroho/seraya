@@ -1,0 +1,327 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: brand · redesign: full
+ * paper: krem #FAF7F2 · accent: merah-tombol #C62828 · display: Young Serif · body: Plus Jakarta Sans
+ * nav: kept · signature: kategori sebagai potongan kain, panjangnya = kebutuhan terbuka, teal bila punya stok · states: full, empty
+ * axes: krem/serif/merah · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: P, the page argues one thing (where your stock meets demand), so the stock match leads the summary and colours every strip */
+
+:root {
+    --topeng-penuh: #000; /* warna mask: bagian kain yang tampak */
+    --topeng-kosong: #0000;
+}
+
+/* Kebutuhan pasar (penyedia). Hanya berlaku di dalam .pasar; token warna dari @theme di app.css. */
+.pasar {
+    --pasar-dur: 120ms;
+    --pasar-pinggir: 0.55rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.pasar h2 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    line-height: 1.15;
+    color: var(--color-teal);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+}
+
+.pasar-catatan {
+    max-width: 68ch;
+    margin-top: -1rem;
+    color: var(--color-abu);
+    font-size: 0.9375rem;
+    text-wrap: pretty;
+}
+
+.pasar-ket {
+    color: var(--color-abu);
+    font-size: 0.9375rem;
+    text-wrap: pretty;
+}
+
+.pasar-redup { color: var(--color-abu); }
+
+/* Ringkasan: tiga angka dipisah garis tipis, tanpa kartu */
+.pasar-ringkas {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+    border-top: 2px solid var(--color-teal);
+    border-bottom: 1px solid var(--color-garis);
+}
+.pasar-angka {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    padding: 1.5rem 1.5rem 1.75rem;
+    border-left: 1px solid var(--color-garis);
+}
+.pasar-angka-utama { padding-left: 0; border-left: 0; }
+.pasar-angka:last-child { padding-right: 0; }
+.pasar-label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-tinta);
+}
+.pasar-besar {
+    font-family: var(--font-serif);
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--color-teal);
+    margin-top: 0.25rem;
+}
+.pasar-angka-utama .pasar-besar { color: var(--color-merah-tombol); font-size: 4.5rem; }
+.pasar-dari {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    color: var(--color-abu);
+}
+.pasar-angka .pasar-ket { max-width: 30ch; }
+
+.pasar-satuan {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+}
+.pasar-satuan-besar {
+    flex-direction: column;
+    margin-top: 0.5rem;
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    line-height: 1.2;
+    color: var(--color-teal);
+}
+
+/* Kepala tiap bagian: judul kiri, keterangan/legenda kanan */
+.pasar-bagian { min-width: 0; }
+.pasar-kepala {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 1rem;
+}
+.pasar-legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    font-size: 0.9375rem;
+    color: var(--color-abu);
+}
+.pasar-legenda li,
+.pasar-status dt {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.pasar-contoh {
+    flex: none;
+    width: 1.25rem;
+    height: 0.75rem;
+    border-radius: 0.125rem;
+    background: var(--color-biru);
+}
+.pasar-contoh-stok { background: var(--color-teal); }
+
+/* Potongan kain: anyaman kepar tipis, ujung kanan digunting zigzag, jahitan putus-putus */
+.pasar-kain {
+    --kain: var(--color-biru);
+    --serat: color-mix(in oklab, var(--color-biru) 70%, var(--color-teal-logo));
+    --jahit: var(--color-teal);
+    position: relative;
+    display: block;
+    flex: none;
+    width: var(--isi, 50%);
+    height: 1.5rem;
+    background:
+        repeating-linear-gradient(135deg, transparent 0 3px, var(--serat) 3px 4px),
+        var(--kain);
+    border-radius: 0.1875rem 0 0 0.1875rem;
+    -webkit-mask: conic-gradient(from -45deg at right, var(--topeng-kosong) 90deg, var(--topeng-penuh) 0) 100% 50% / 51% var(--pasar-pinggir) repeat-y,
+        linear-gradient(var(--topeng-penuh) 0 0) left / calc(100% - var(--pasar-pinggir) / 2) 100% no-repeat;
+    mask: conic-gradient(from -45deg at right, var(--topeng-kosong) 90deg, var(--topeng-penuh) 0) 100% 50% / 51% var(--pasar-pinggir) repeat-y,
+        linear-gradient(var(--topeng-penuh) 0 0) left / calc(100% - var(--pasar-pinggir) / 2) 100% no-repeat;
+}
+.pasar-kain::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0.75rem auto 0.5rem;
+    border-top: 1.5px dashed var(--jahit);
+    opacity: 0.55;
+}
+.punya-stok .pasar-kain {
+    --kain: var(--color-teal);
+    --serat: color-mix(in oklab, var(--color-teal) 78%, var(--color-krem));
+    --jahit: var(--color-krem);
+}
+.pasar-kain-tipis { height: 0.875rem; }
+.pasar-kain-tipis::after { display: none; }
+
+/* Tabel kategori */
+.pasar-tabel {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+.pasar-tabel thead th {
+    padding: 0.75rem 1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-abu);
+    white-space: nowrap;
+    border-bottom: 1px solid var(--color-garis);
+}
+.pasar-tabel td,
+.pasar-tabel tbody th {
+    padding: 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--color-garis);
+}
+.pasar-tabel thead th:first-child,
+.pasar-tabel tbody th { padding-left: 0; }
+.pasar-tabel thead th:last-child,
+.pasar-tabel td:last-child { padding-right: 0; }
+.pasar-tabel tbody th {
+    font-weight: 700;
+    color: var(--color-tinta);
+}
+.pasar-tabel tbody tr { transition: background-color var(--pasar-dur) ease-out; }
+.pasar-tabel tbody tr:hover { background: color-mix(in oklab, var(--color-biru-tipis) 55%, transparent); }
+.pasar-tabel td:nth-child(2) { width: 34%; }
+.pasar-kanan { text-align: right; }
+
+.pasar-kain-baris {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.pasar-trek { flex: 1 1 auto; min-width: 0; }
+.pasar-kain-baris b {
+    min-width: 2ch;
+    font-weight: 700;
+    color: var(--color-teal);
+}
+
+.pasar-label-stok {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-krem);
+    background: var(--color-teal);
+}
+
+/* Dua kolom bawah */
+.pasar-dua {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-garis);
+}
+
+.pasar-peringkat { display: grid; gap: 1rem; }
+.pasar-peringkat li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+}
+.pasar-nomor {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--color-teal);
+}
+.pasar-nama { color: var(--color-tinta); font-weight: 600; min-width: 0; }
+.pasar-nilai { font-weight: 700; color: var(--color-teal); }
+.pasar-peringkat .pasar-kain { grid-column: 2 / -1; }
+.pasar-peringkat li:first-child .pasar-kain {
+    --kain: var(--color-teal);
+    --serat: color-mix(in oklab, var(--color-teal) 78%, var(--color-krem));
+}
+
+/* Pita status permintaan: satu pita dibagi sesuai jumlah, keterangan di bawah */
+.pasar-pita {
+    display: flex;
+    gap: 2px;
+    height: 1.5rem;
+    margin-bottom: 1.25rem;
+    border-radius: 0.1875rem;
+    overflow: hidden;
+}
+.pasar-pita > span { flex-basis: 0; min-width: 0.375rem; }
+.pasar-pita-menunggu { background: var(--color-biru); }
+.pasar-pita-sebagian { background: var(--color-teal-logo); }
+.pasar-pita-diterima { background: var(--color-teal); }
+.pasar-pita-ditolak { background: var(--color-merah-tombol); }
+.pasar-pita-batal { background: var(--color-garis); }
+
+.pasar-status { display: grid; }
+.pasar-status > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--color-garis);
+}
+.pasar-status > div:last-child { border-bottom: 0; }
+.pasar-status dt { color: var(--color-tinta); }
+.pasar-status dd { font-weight: 700; color: var(--color-teal); }
+
+@media (max-width: 59.99rem) {
+    .pasar-ringkas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pasar-angka-utama { grid-column: 1 / -1; padding-right: 0; border-bottom: 1px solid var(--color-garis); }
+    .pasar-angka:nth-child(2) { padding-left: 0; border-left: 0; }
+    .pasar-dua { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 39.99rem) {
+    .pasar { gap: 2.5rem; }
+    .pasar-ringkas { grid-template-columns: minmax(0, 1fr); }
+    .pasar-angka { padding: 1.25rem 0; border-left: 0; border-bottom: 1px solid var(--color-garis); }
+    .pasar-angka:last-child { border-bottom: 0; }
+    .pasar-angka-utama .pasar-besar { font-size: 3.5rem; }
+
+    .pasar-tabel thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .pasar-tabel,
+    .pasar-tabel tbody,
+    .pasar-tabel tr { display: block; }
+    .pasar-tabel tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.5rem 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--color-garis);
+    }
+    .pasar-tabel td,
+    .pasar-tabel tbody th { display: block; padding: 0; border-bottom: 0; }
+    .pasar-tabel tbody th { font-size: 1.125rem; }
+    .pasar-tabel td:nth-child(2) { grid-column: 1 / -1; width: auto; }
+    .pasar-tabel td:nth-child(3) { grid-column: 1 / -1; color: var(--color-abu); }
+    .pasar-tabel td:nth-child(4) { grid-row: 1; grid-column: 2; align-self: center; }
+    .pasar-tabel td:nth-child(4)::before { content: "baru "; color: var(--color-abu); font-size: 0.9375rem; }
+    .pasar-tabel td:nth-child(5) { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pasar-tabel tbody tr { transition: none; }
+}
+
+@media (max-width: 39.99rem) {
+    .pasar-kain-baris b::after { content: " terbuka"; font-weight: 400; color: var(--color-abu); }
+}
