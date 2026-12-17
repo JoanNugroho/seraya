@@ -8,5 +8,5 @@
         <x-slot:aksi><x-button :href="route('provider.offers.create')" variant="kedua">Tambah material</x-button></x-slot:aksi>
     </x-page-header>
 
-    @include('analytics._pasar-penyedia')
+    @include('analytics._pasar', ['untukPenyedia' => true])
 @endsection

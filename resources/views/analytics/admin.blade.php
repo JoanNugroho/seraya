@@ -6,9 +6,18 @@
     <x-page-header judul="Analitik" deskripsi="Permintaan material dan dampak di seluruh SERAYA."
         :kembali="route('admin.dashboard')" kembali-label="Kembali ke dashboard" />
 
-    <h2 class="mb-4 text-3xl">Permintaan material</h2>
-    @include('analytics._permintaan')
+    <nav class="analitik-loncat" aria-label="Bagian halaman">
+        <a href="#bagian-permintaan">Permintaan material</a>
+        <a href="#bagian-dampak">Dampak</a>
+    </nav>
 
-    <h2 class="mt-12 mb-4 text-3xl">Dampak</h2>
-    @include('impact._ringkasan', ['tanpaTautan' => true, 'kosong' => 'Belum ada konfirmasi dari pengrajin. Angka dampak muncul setelah pengrajin mengonfirmasi penerimaan.'])
+    <section id="bagian-permintaan" aria-labelledby="judul-permintaan" class="analitik-bab">
+        <h2 id="judul-permintaan" class="analitik-judul">Permintaan material</h2>
+        @include('analytics._pasar', ['judul' => 'h3'])
+    </section>
+
+    <section id="bagian-dampak" aria-labelledby="judul-dampak" class="analitik-bab">
+        <h2 id="judul-dampak" class="analitik-judul">Dampak</h2>
+        @include('analytics._dampak', ['kosong' => 'Belum ada konfirmasi dari pengrajin. Angka dampak muncul setelah pengrajin mengonfirmasi penerimaan.'])
+    </section>
 @endsection

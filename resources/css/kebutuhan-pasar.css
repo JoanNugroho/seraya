@@ -5,13 +5,13 @@
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: P, the page argues one thing (where your stock meets demand), so the stock match leads the summary and colours every strip */
 
 :root {
+    --pasar-dur: 120ms;
     --topeng-penuh: #000; /* warna mask: bagian kain yang tampak */
     --topeng-kosong: #0000;
 }
 
 /* Kebutuhan pasar (penyedia). Hanya berlaku di dalam .pasar; token warna dari @theme di app.css. */
 .pasar {
-    --pasar-dur: 120ms;
     --pasar-pinggir: 0.55rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -19,7 +19,7 @@
     font-variant-numeric: tabular-nums;
 }
 
-.pasar h2 {
+.pasar :is(h2, h3) {
     font-family: var(--font-serif);
     font-size: 1.5rem;
     line-height: 1.15;
@@ -153,7 +153,8 @@
     border-top: 1.5px dashed var(--jahit);
     opacity: 0.55;
 }
-.punya-stok .pasar-kain {
+.punya-stok .pasar-kain,
+.pasar-tabel:not(.pasar-tabel-stok) .pasar-kain {
     --kain: var(--color-teal);
     --serat: color-mix(in oklab, var(--color-teal) 78%, var(--color-krem));
     --jahit: var(--color-krem);
@@ -324,4 +325,109 @@
 
 @media (max-width: 39.99rem) {
     .pasar-kain-baris b::after { content: " terbuka"; font-weight: 400; color: var(--color-abu); }
+}
+
+/* Halaman Analitik admin: dua bab (Permintaan material, Dampak) dengan lompatan di atas */
+.analitik-loncat {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: -0.5rem 0 2.5rem;
+}
+.analitik-loncat a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 1px solid var(--color-garis);
+    border-radius: 999px;
+    font-weight: 600;
+    color: var(--color-teal);
+    text-decoration: none;
+    background: var(--color-krem);
+    transition: background-color var(--pasar-dur) ease-out, border-color var(--pasar-dur) ease-out;
+}
+.analitik-loncat a:hover { background: var(--color-biru-tipis); border-color: var(--color-teal-logo); }
+.analitik-loncat a:active { background: var(--color-biru); }
+.analitik-loncat a:focus-visible,
+.pasar a:focus-visible { outline: 3px solid var(--color-teal); outline-offset: 2px; }
+
+.analitik-bab + .analitik-bab { margin-top: 5rem; }
+.analitik-judul {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    font-family: var(--font-serif);
+    font-size: 2.25rem;
+    line-height: 1.1;
+    color: var(--color-teal);
+    overflow-wrap: break-word;
+    min-width: 0;
+}
+.analitik-judul::after {
+    content: "";
+    flex: 1 1 auto;
+    border-top: 2px dashed var(--color-teal-logo);
+}
+
+/* Dampak per satuan: baris lebar, angka kiri, kain bertumpuk kanan */
+.dampak-satuan {
+    display: grid;
+    border-top: 2px solid var(--color-teal);
+}
+.dampak-baris {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-areas: "nama angka kain" "nama angka persen";
+    align-items: center;
+    gap: 0.25rem 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--color-garis);
+}
+.dampak-nama {
+    grid-area: nama;
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    color: var(--color-teal);
+}
+.dampak-angka { grid-area: angka; display: grid; gap: 0.25rem; }
+.dampak-angka > div { display: flex; justify-content: space-between; gap: 1rem; }
+.dampak-angka dt { color: var(--color-tinta); }
+.dampak-angka dd { font-weight: 700; color: var(--color-teal); }
+.dampak-angka > div:last-child dt,
+.dampak-angka > div:last-child dd { color: var(--color-abu); font-weight: 400; }
+.dampak-kain { grid-area: kain; position: relative; height: 1.5rem; }
+.dampak-kain .pasar-kain { position: absolute; inset: 0 auto 0 0; }
+.dampak-kain .dampak-kain-pakai {
+    --kain: var(--color-teal);
+    --serat: color-mix(in oklab, var(--color-teal) 78%, var(--color-krem));
+    --jahit: var(--color-krem);
+}
+.dampak-persen { grid-area: persen; font-size: 0.9375rem; color: var(--color-abu); }
+
+.dampak-tabel td { white-space: nowrap; }
+.dampak-tabel td:nth-child(2) { white-space: normal; width: auto; }
+
+@media (max-width: 59.99rem) {
+    .dampak-baris {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "nama" "angka" "kain" "persen";
+        gap: 0.75rem;
+    }
+}
+
+@media (max-width: 39.99rem) {
+    .analitik-judul { font-size: 1.875rem; }
+    .analitik-bab + .analitik-bab { margin-top: 3.5rem; }
+    .dampak-tabel tr { grid-template-columns: minmax(0, 1fr); }
+    .dampak-tabel td,
+    .dampak-tabel td:nth-child(n) { grid-column: 1; grid-row: auto; text-align: left; white-space: normal; color: var(--color-tinta); }
+    .dampak-tabel td::before,
+    .dampak-tabel td:nth-child(4)::before { content: attr(data-label) " "; color: var(--color-abu); font-size: 0.9375rem; }
+    .dampak-tabel td { display: flex; justify-content: space-between; gap: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .analitik-loncat a { transition: none; }
 }
