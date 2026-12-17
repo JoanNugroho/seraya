@@ -35,3 +35,6 @@ desktop.ini
 /.phpunit.cache
 .phpunit.result.cache
 /auth.json
+
+.vercel
+.env.local

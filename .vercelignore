@@ -13,3 +13,6 @@
 /tests
 /.phpunit.cache
 .env
+/bootstrap/cache/*.php
+/public/index.php
+/public/.htaccess
