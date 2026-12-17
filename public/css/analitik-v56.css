@@ -379,3 +379,9 @@ body.db-page[data-peran] main#konten:has([data-analitik]) {padding-block:0}
 @media (max-width:23rem){
  .laporan .stat:not(.s1) strong {max-width:100%}
 }
+
+.laporan .bawah .jelaskan {
+    font-size: 1.125rem;
+    font-weight: 700;
+    min-height: 3rem;
+}
