@@ -10,5 +10,5 @@
     @include('analytics._permintaan')
 
     <h2 class="mt-12 mb-4 text-3xl">Dampak</h2>
-    @include('impact._ringkasan', ['kosong' => 'Belum ada konfirmasi dari pengrajin. Angka dampak muncul setelah pengrajin mengonfirmasi penerimaan.'])
+    @include('impact._ringkasan', ['tanpaTautan' => true, 'kosong' => 'Belum ada konfirmasi dari pengrajin. Angka dampak muncul setelah pengrajin mengonfirmasi penerimaan.'])
 @endsection

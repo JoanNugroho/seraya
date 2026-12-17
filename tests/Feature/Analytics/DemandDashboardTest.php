@@ -3,6 +3,7 @@
 namespace Tests\Feature\Analytics;
 
 use App\Enums\NeedStatus;
+use App\Models\ImpactRecord;
 use App\Models\MaterialCategory;
 use App\Models\MaterialNeed;
 use App\Models\MaterialOffer;
@@ -71,5 +72,16 @@ class DemandDashboardTest extends TestCase
             ->assertSee('Dihitung dari kebutuhan dan permintaan yang tercatat di SERAYA, bukan prediksi pasar.')
             ->assertSee('Dampak')
             ->assertSee('Belum ada konfirmasi');
+    }
+
+    public function test_admin_tidak_diberi_tautan_ke_halaman_khusus_pengrajin(): void
+    {
+        $rec = ImpactRecord::factory()->create();
+        $item = $rec->item;
+
+        $this->actingAs(User::factory()->admin()->create())->get(route('admin.analytics'))
+            ->assertOk()
+            ->assertSee($item->offer->title)
+            ->assertDontSee(route('buyer.procurement.show', $item->request_id));
     }
 }

@@ -2,6 +2,8 @@
 @php
     $fmt = fn ($v) => rtrim(rtrim(number_format((float) $v, 2, ',', '.'), '0'), ',');
     $untukPenyedia = $untukPenyedia ?? false;
+    // Admin tidak punya halaman detail permintaan; rute pengrajin akan 403.
+    $tanpaTautan = $tanpaTautan ?? false;
 @endphp
 
 <x-alert jenis="info" class="mb-8">
@@ -46,7 +48,11 @@
                     @foreach ($ringkasan['terbaru'] as $r)
                         <tr>
                             <th scope="row" data-label="Material" class="font-semibold text-tinta">
-                                <a href="{{ $untukPenyedia ? route('provider.requests.index') : route('buyer.procurement.show', $r->item->request_id) }}" class="text-teal">{{ $r->item->offer?->title ?? 'Material' }}</a>
+                                @if ($tanpaTautan)
+                                    {{ $r->item->offer?->title ?? 'Material' }}
+                                @else
+                                    <a href="{{ $untukPenyedia ? route('provider.requests.index') : route('buyer.procurement.show', $r->item->request_id) }}" class="text-teal">{{ $r->item->offer?->title ?? 'Material' }}</a>
+                                @endif
                             </th>
                             <td data-label="{{ $untukPenyedia ? 'Pengrajin' : 'Penyedia' }}">{{ $untukPenyedia ? $r->item->request->buyer->name : $r->item->provider->name }}</td>
                             <td data-label="Diterima">{{ $fmt($r->quantity_received) }} {{ $r->unit->label() }}</td>
