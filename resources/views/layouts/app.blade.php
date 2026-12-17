@@ -127,7 +127,7 @@
         <footer class="border-t border-garis py-6 text-sm text-abu">
             <div class="mx-auto flex w-[min(1180px,100%-32px)] flex-wrap justify-between gap-2">
                 <span>SERAYA · Every Fiber Holds Potential</span>
-                <span>Prototype Techcomfest 2027, JARtim UMS</span>
+                <span>Techcomfest 2027, JARtim UMS</span>
             </div>
         </footer>
 
