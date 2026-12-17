@@ -39,8 +39,10 @@
                     @auth
                         <x-button :href="route('dashboard')" size="sm" class="text-[1.1875rem] xl:text-[1.375rem]! px-6! tracking-[0.01em]"><span class="block [text-box:trim-both_cap_alphabetic]">Dashboard</span></x-button>
                     @else
+                        {{-- Mobile: tombol garis krem; sm ke atas: tautan teks --}}
+                        <x-button :href="route('login')" variant="kedua" size="sm" class="bg-krem! ring-teal! text-[1.1875rem] px-4! tracking-[0.01em] sm:hidden!"><span class="block [text-box:trim-both_cap_alphabetic]">Masuk</span></x-button>
                         <a href="{{ route('login') }}" class="hidden px-3 py-2.5 text-[1.1875rem] xl:text-[1.375rem] font-bold tracking-[0.01em] text-teal no-underline sm:block">Masuk</a>
-                        <x-button :href="route('register')" size="sm" class="text-[1.1875rem] xl:text-[1.375rem]! px-6! tracking-[0.01em]"><span class="block [text-box:trim-both_cap_alphabetic]">Daftar</span></x-button>
+                        <x-button :href="route('register')" size="sm" class="text-[1.1875rem] xl:text-[1.375rem]! px-4! sm:px-6! tracking-[0.01em]"><span class="block [text-box:trim-both_cap_alphabetic]">Daftar</span></x-button>
                     @endauth
                 </div>
             </div>
