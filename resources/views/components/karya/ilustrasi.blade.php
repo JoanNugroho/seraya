@@ -1,0 +1,2 @@
+@props(['gambar'])
+<div class="art"><svg viewBox="0 0 420 265" aria-hidden="true"><path d="M-10 214 C70 255 104 173 45 166 C-4 169 87 230 164 207 S256 69 335 116 S346 196 341 156 Q333 123 437 92" stroke="#b06041" stroke-width="2" fill="none" stroke-dasharray="5 6"/><path fill="#bd492b" d="M72 49q1 18 17 18-16 1-17 19-1-18-17-19 16-1 17-18"/><path fill="#dd922c" d="M97 37q1 11 10 11-10 0-10 11 0-11-10-11 10 0 10-11M341 199q2 14 14 15-13 1-14 15-1-14-14-15 13-1 14-15"/></svg><img src="{{ asset('images/dashboard/'.$gambar.'.webp') }}" alt=""></div>

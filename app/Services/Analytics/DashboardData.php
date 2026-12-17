@@ -74,7 +74,7 @@ class DashboardData
             'statuses' => $statuses,
             'materials' => $this->materials(MaterialOffer::available()),
             'weekly' => $this->weekly($user->procurementRequests()),
-            'recent' => $user->needs()->with('category')->latest()->orderByDesc('id')->limit(4)->get(),
+            'recent' => $user->needs()->with(['category', 'productionPlan'])->latest()->orderByDesc('id')->limit(4)->get(),
         ];
     }
 

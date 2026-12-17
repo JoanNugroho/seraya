@@ -18,10 +18,10 @@
             @foreach ($needs as $need)
                 <li>
                     <a class="kartu" href="{{ route('buyer.needs.show', $need) }}" data-panel-kartu="butuh-{{ $need->id }}">
-                        <div class="carik"><x-contoh-kain :kategori="$need->category?->name" :indeks="$need->id" /><span class="db-example">Contoh</span></div>
+                        <div class="carik"><img src="{{ \App\Support\TampilanPengrajin::foto($need) }}" alt="" loading="lazy"></div>
                         <div class="isi-kartu">
                             <div class="meta-rak">{{ $need->category?->name ?? 'Jenis bebas' }} <x-badge :status="$need->status" /></div>
-                            <h2>{{ $need->title }} <x-ikon nama="panah" /></h2>
+                            <h2>{{ \App\Support\TampilanPengrajin::teks($need->title) }} <x-ikon nama="panah" /></h2>
                             <div class="bawah-kartu">
                                 <strong>{{ rtrim(rtrim(number_format((float) $need->required_quantity, 2, ',', '.'), '0'), ',') }} {{ $need->unit->label() }}</strong>
                                 <time>{{ $need->created_at?->locale('id')->isoFormat('D MMM YYYY') }}</time>

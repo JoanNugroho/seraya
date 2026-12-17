@@ -25,21 +25,21 @@
                 @endphp
                 <li>
                     <a class="kartu" href="{{ $tujuan }}" data-panel-kartu="paket-{{ $r->id }}">
-                        <div class="carik"><x-contoh-kain :kategori="$r->need->category?->name" :indeks="$r->need_id" /><span class="db-example">Contoh</span></div>
+                        <div class="carik"><img src="{{ \App\Support\TampilanPengrajin::foto($r->need) }}" alt="" loading="lazy"></div>
                         <div class="isi-kartu">
                             <div class="meta-rak">Permintaan #{{ $r->id }} <x-badge :status="$r->status" /></div>
-                            <h2>{{ $r->need->title }} <x-ikon nama="panah" /></h2>
+                            <h2>{{ \App\Support\TampilanPengrajin::teks($r->need->title) }} <x-ikon nama="panah" /></h2>
                             <div class="bawah-kartu">
                                 <strong>{{ $diterima }}/{{ $jumlah }} penyedia menerima</strong>
                                 <time>{{ $tanggal }}</time>
                             </div>
                         </div>
                     </a>
-                    <x-panel-kartu :id="'paket-'.$r->id" :judul="$r->need->title" :label="$r->status->label()">
+                    <x-panel-kartu class="paket60" :id="'paket-'.$r->id" :judul="\App\Support\TampilanPengrajin::teks($r->need->title)" :label="$r->status->label()">
                         <x-slot:visual>
                             <div class="foto-kain">
-                                <x-contoh-kain :kategori="$r->need->category?->name" :indeks="$r->need_id" />
-                                <span class="db-example">Contoh</span>
+                                <img src="{{ \App\Support\TampilanPengrajin::foto($r->need) }}" alt="" loading="lazy">
+
                             </div>
                         </x-slot:visual>
                         <p>Permintaan #{{ $r->id }} · {{ $tanggal }}</p>
@@ -50,7 +50,7 @@
                         <dl>
                             @foreach ($r->items as $item)
                                 <div>
-                                    <dt>{{ $item->provider->name }}</dt>
+                                    <dt>{{ \App\Support\TampilanPenyedia::nama($item->provider) }}</dt>
                                     <dd>{{ $r->status === App\Enums\ProcurementStatus::Cancelled ? 'Dibatalkan' : $item->provider_status->label() }}</dd>
                                 </div>
                             @endforeach

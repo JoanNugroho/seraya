@@ -35,7 +35,7 @@
             <li class="flex min-w-0 items-center gap-2">
                 <span aria-hidden="true" class="size-3.5 flex-none rounded-[4px] {{ $swatch[$loop->index % 2] }}"></span>
                 <span class="min-w-0">
-                    <span class="font-semibold text-tinta">{{ $item->offer->provider->name }}</span>
+                    <span class="font-semibold text-tinta">{{ \App\Support\TampilanPenyedia::nama($item->offer->provider) }}</span>
                     <span class="font-sans whitespace-nowrap text-abu">{{ $angka($item->allocated_quantity) }} {{ $satuan }}</span>
                 </span>
             </li>

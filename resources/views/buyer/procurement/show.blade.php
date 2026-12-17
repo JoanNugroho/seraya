@@ -19,97 +19,121 @@
     $jumlahTerima = $hitung(ProviderItemStatus::Accepted);
     $jumlahTunggu = $hitung(ProviderItemStatus::Pending);
     $jumlahTolak = $hitung(ProviderItemStatus::Rejected);
-    $rincian = collect([
-        $jumlahTunggu > 0 ? $jumlahTunggu.' masih menunggu' : null,
-        $jumlahTolak > 0 ? $jumlahTolak.' menolak' : null,
-    ])->filter()->join(', ');
     $telepon = fn (?string $nomor) => preg_replace('/[^0-9+]/', '', (string) $nomor);
+    $target = (float) $procurement->need->required_quantity;
+    $setuju = $items->where('provider_status', ProviderItemStatus::Accepted)->sum('requested_quantity');
+    $tunggu = $items->where('provider_status', ProviderItemStatus::Pending)->sum('requested_quantity');
+    $persen = fn ($jumlah) => min(100, round($jumlah * 100 / max(0.01, $target), 3));
+    $warna = match ($procurement->status) {
+        ProcurementStatus::Pending => 'honey',
+        ProcurementStatus::Rejected, ProcurementStatus::Cancelled => 'red',
+        default => 'green'
+    };
 @endphp
+@use('App\Support\TampilanPengrajin', 'Karya')
+@use('App\Support\TampilanPenyedia', 'Toko')
 
 @section('content')
-    <x-page-header judul="Permintaan" :nomor="$procurement->id" :kembali="route('buyer.procurement.index')" kembali-label="Kembali ke daftar permintaan" class="mb-6">
-        <x-slot:aksi><x-badge :status="$procurement->status" /></x-slot:aksi>
-    </x-page-header>
-
-    <p class="-mt-3 mb-8 max-w-[70ch] text-abu">
-        Untuk kebutuhan <a href="{{ route('buyer.needs.show', $procurement->need) }}" class="font-semibold text-teal">{{ $procurement->need->title }}</a>,
-        <span class="font-sans font-semibold text-tinta">{{ $angka($procurement->need->required_quantity) }} {{ $satuan }}</span>.
-        Dikirim <span class="font-sans">{{ $procurement->created_at->format('d/m/Y') }}</span>.
-    </p>
-
-    @error('procurement')
-        <x-alert jenis="error" class="mb-8">{{ $message }}</x-alert>
-    @enderror
-
-    {{-- Progres: siapa yang sudah menerima, apa yang masih menunggu, dan berapa yang belum diminta --}}
-    <section aria-labelledby="judul-progres" class="mb-8 rounded-3xl border border-garis bg-white p-5 sm:p-8">
-        @if ($dibatalkan)
-            <h2 id="judul-progres" class="text-2xl">Permintaan ini dibatalkan</h2>
-            <p class="mt-2 max-w-[62ch] text-tinta">Penyedia yang belum menjawab tidak bisa menerima bagiannya lagi. Kalau masih butuh material, jalankan matching lagi dari halaman kebutuhan.</p>
-        @else
-            <h2 id="judul-progres" class="text-2xl">
-                <span class="font-sans font-bold">{{ $jumlahTerima }}</span> dari <span class="font-sans font-bold">{{ $items->count() }}</span> penyedia sudah menerima
-            </h2>
-            @if ($rincian !== '')
-                <p class="mt-1 text-abu">{{ ucfirst($rincian) }}.</p>
-            @endif
-
-            <x-pengadaan.bar-progres class="mt-6" :items="$items" :dibutuhkan="$procurement->need->required_quantity" :sisa="$remaining" :satuan="$satuan" />
-
-            @if ($remaining > 0)
-                <div class="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-2xl bg-biru px-5 py-5 sm:px-6">
-                    <div class="min-w-0 max-w-[52ch]">
-                        <p class="text-lg font-semibold text-teal">
-                            Sisa kebutuhan yang belum diminta: <span class="font-sans font-bold whitespace-nowrap">{{ $angka($remaining) }} {{ $satuan }}</span>
-                        </p>
-                        <p class="mt-1 text-base text-tinta">
-                            @if ($bisaCariPengganti)
-                                Bagian yang ditolak bisa dicarikan dari penyedia lain. Penawaran yang sudah ada di permintaan ini tidak diikutkan.
-                            @else
-                                Pencarian pengganti hanya bisa dijalankan selama kebutuhan masih terbuka.
-                            @endif
-                        </p>
+    <div class="karya60">
+        <x-karya.kembali :href="route('buyer.procurement.index')" label="daftar permintaan" />
+        <div class="row heading">
+            <x-karya.judul :teks="'Permintaan #'.$procurement->id" />
+            <span class="pill {{ $warna }}"><x-karya.ikon :nama="$warna === 'green' ? 'ok' : ($warna === 'red' ? 'x' : 'time')" />{{ $procurement->status->label() }}</span>
+        </div>
+        @error('procurement') <x-alert jenis="error">{{ $message }}</x-alert> @enderror
+        <div class="request-top">
+            <section class="card pad">
+                <a class="lineitem" href="{{ route('buyer.needs.show', $procurement->need) }}">
+                    <img src="{{ Karya::foto($procurement->need) }}" alt="">
+                    <div><h2>{{ Karya::teks($procurement->need->title) }}</h2>
+                        <p>Dikirim {{ $procurement->created_at->locale('id')->isoFormat('D MMM YYYY') }} · {{ $items->count() }} penyedia</p>
                     </div>
+                </a>
+                @unless ($dibatalkan)
+                    <div class="row fulfilled"><b>{{ $angka($setuju) }} dari {{ $angka($target) }} {{ $satuan }} disetujui</b><strong>{{ $angka($persen($setuju)) }}%</strong></div>
+                    <div class="bar meter" aria-hidden="true">
+                        <i style="width:{{ $persen($setuju) }}%"></i><i style="width:{{ $persen($tunggu) }}%"></i>
+                    </div>
+                    <div class="key">
+                        <div><span>Disetujui</span><b>{{ $angka($setuju) }} {{ $satuan }}</b></div>
+                        <div><span>Menunggu</span><b>{{ $angka($tunggu) }} {{ $satuan }}</b></div>
+                        <div><span>Masih dicari</span><b>{{ $angka($remaining) }} {{ $satuan }}</b></div>
+                    </div>
+                @endunless
+            </section>
+            <aside class="sew remaining">
+                <img src="{{ asset('images/dashboard/'.(Str::contains(mb_strtolower($procurement->need->category?->name ?? ''), ['jeans','denim']) ? 'denim-v58' : 'gulung').'.webp') }}" alt="">
+                @if ($dibatalkan)
+                    <h3>Permintaan ini dibatalkan</h3>
+                    <p>Kalau masih butuh material, cari paket lagi dari halaman kebutuhan.</p>
+                    <a class="btn cream" href="{{ route('buyer.needs.show', $procurement->need) }}">Lihat kebutuhan</a>
+                @elseif ($remaining > 0)
+                    <h3>Masih dicari</h3>
+                    <strong aria-label="Sisa kebutuhan yang belum diminta">{{ $angka($remaining) }} {{ $satuan }}</strong>
                     @if ($bisaCariPengganti)
+                        <p>@if ($jumlahTolak){{ $jumlahTolak }} penyedia menolak. @endif Cari pengganti untuk sisa kain ini.</p>
                         <form method="POST" action="{{ route('buyer.procurement.rematch', $procurement) }}">
                             @csrf
-                            <x-button type="submit" class="py-3 leading-snug!">Cari pengganti untuk sisa {{ $angka($remaining) }} {{ $satuan }}</x-button>
+                            <button class="btn cream" aria-label="Cari pengganti untuk sisa {{ $angka($remaining) }} {{ $satuan }}"><x-karya.ikon nama="search" />Cari pengganti</button>
                         </form>
+                    @else
+                        <p>Pencarian pengganti tersedia saat kebutuhan dan permintaan masih terbuka.</p>
                     @endif
-                </div>
-            @else
-                <p class="mt-5 text-base text-tinta">Semua jumlah kebutuhan sudah diminta ke penyedia. Sisa kebutuhan yang belum diminta: <span class="font-sans font-semibold">0 {{ $satuan }}</span>.</p>
-            @endif
-        @endif
-    </section>
-
-    <section aria-labelledby="judul-penyedia" class="mb-8">
-        <h2 id="judul-penyedia" class="mb-1 text-2xl">Jawaban penyedia</h2>
-        <p class="mb-4 max-w-[70ch] text-base text-abu">Harga, pengiriman, dan serah terima disepakati langsung dengan penyedia. Nomor telepon muncul setelah penyedia menerima.</p>
-
-        <ul class="divide-y divide-garis overflow-hidden rounded-3xl border border-garis bg-white">
+                @else
+                    <h3>{{ $jumlahTunggu ? 'Menunggu jawaban' : 'Kebutuhan terpenuhi' }}</h3>
+                    <p>{{ $jumlahTunggu ? $jumlahTunggu.' penyedia belum menjawab permintaanmu.' : 'Hubungi penyedia untuk menyepakati serah terima kain.' }}</p>
+                @endif
+            </aside>
+        </div>
+        <div class="row sectiontitle">
+            <h2>Jawaban penyedia</h2>
+            @unless ($dibatalkan)
+                <span>{{ $jumlahTerima + $jumlahTolak }} dari {{ $items->count() }} sudah menjawab</span>
+            @endunless
+        </div>
+        @unless ($dibatalkan)
+            <p class="sr-only">{{ $jumlahTerima }} dari {{ $items->count() }} penyedia sudah menerima</p>
+        @endunless
+        <section class="card answer">
             @foreach ($items as $item)
-                @php $status = $item->provider_status; @endphp
-                <li id="item-{{ $item->id }}" class="grid gap-x-8 gap-y-3 px-5 py-5 sm:px-7 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1.5fr)]">
-                    <div class="min-w-0">
-                        <x-katalog.foto :offer="$item->offer" />
-                        <p class="font-semibold text-tinta">{{ $item->provider->name }}</p>
-                        <p class="text-base text-abu">{{ $item->offer->title }}</p>
-                        <p class="mt-2 flex flex-wrap items-center gap-3">
-                            <span class="font-sans text-lg font-bold text-tinta">{{ $angka($item->requested_quantity) }} {{ $satuan }}</span>
-                            @if ($dibatalkan && $status === ProviderItemStatus::Pending)
-                                <x-badge nada="abu">Tidak dijawab</x-badge>
+                @php
+                    $status = $item->provider_status;
+                    $terima = $status === ProviderItemStatus::Accepted;
+                    $tolak = $status === ProviderItemStatus::Rejected;
+                    $bahan = Toko::material($item->offer, $item->provider);
+                    $alasan = $item->provider_note;
+                    if (auth()->user()->email === 'pengrajin@contoh.seraya.test' && $alasan === 'Data contoh: stok sudah terpakai.') {
+                        $alasan = 'Stok sudah dipakai untuk pesanan lain.';
+                    }
+                @endphp
+                <div id="item-{{ $item->id }}" class="jawaban">
+                    <div class="supplier">
+                        <div class="lineitem">
+                            <x-karya.bahan :offer="$item->offer" :provider="$item->provider" />
+                            <div><h3>{{ Toko::nama($item->provider) }}</h3>
+                                <small>{{ $bahan->judul }} · {{ $angka($item->requested_quantity) }} {{ $satuan }}</small>
+                            </div>
+                        </div>
+                        <div><span class="pill {{ $terima ? 'green' : ($tolak ? 'red' : 'honey') }}">
+                            <x-karya.ikon :nama="$terima ? 'ok' : ($tolak ? 'x' : 'time')" />
+                            {{ $dibatalkan && !$terima && !$tolak ? 'Tidak dijawab' : $status->label() }}
+                        </span></div>
+                        <p>
+                            @if ($terima)
+                                {{ $item->agreed_price !== null ? $rupiah($item->agreed_price).'/'.$satuan.' disepakati.' : 'Sepakati harga dengan penyedia.' }}
+                            @elseif ($tolak)
+                                {{ $alasan ?: 'Penyedia tidak menulis alasan.' }}
                             @else
-                                <x-badge :status="$status" />
+                                {{ $dibatalkan ? 'Dibatalkan sebelum dijawab.' : 'Menunggu konfirmasi stok.' }}
                             @endif
                         </p>
+                        <button type="button" class="link" data-buka-jawaban hidden aria-controls="jawaban-{{ $item->id }}">{{ $terima ? 'Lihat penerimaan' : 'Rincian' }} <x-karya.ikon nama="right" /></button>
                     </div>
-
-                    <div class="min-w-0 text-base text-tinta md:pt-0.5">
-                        @if ($status === ProviderItemStatus::Accepted)
-                            @if ($item->agreed_price !== null)
-                                <p>Harga disepakati <span class="font-sans font-semibold">{{ $rupiah($item->agreed_price) }}/{{ $satuan }}</span></p>
-                            @endif
+                    <div id="jawaban-{{ $item->id }}" class="rincian60" @if ($errors->has('impact_'.$item->id) || (string) old('_item') === (string) $item->id) data-galat @endif>
+                        <p><b>{{ $bahan->judul }}</b> · {{ $item->offer->location }}</p>
+                        @if ($bahan->deskripsi)<p>{{ $bahan->deskripsi }}</p>@endif
+                        @if ($terima)
+                            <p>Sepakati pengiriman dan serah terima langsung dengan penyedia.</p>
                             @if ($item->provider->phone)
                                 <p class="mt-1">Hubungi untuk serah terima:</p>
                                 <a href="tel:{{ $telepon($item->provider->phone) }}"
@@ -121,31 +145,15 @@
                                 <p class="mt-1 text-abu">Penyedia belum mengisi nomor telepon.</p>
                             @endif
                             @include('impact._form', ['item' => $item])
-                        @elseif ($status === ProviderItemStatus::Rejected)
-                            @if ($item->provider_note)
-                                <p class="text-abu">Alasan penyedia:</p>
-                                <p class="mt-1 border-l-2 border-garis pl-3">{{ $item->provider_note }}</p>
-                            @else
-                                <p class="text-abu">Penyedia tidak menulis alasan.</p>
-                            @endif
-                        @elseif ($dibatalkan)
-                            <p class="text-abu">Dibatalkan sebelum penyedia menjawab.</p>
-                        @else
-                            <p class="text-abu">Menunggu jawaban penyedia.</p>
+
                         @endif
                     </div>
-                </li>
+                </div>
             @endforeach
-        </ul>
-    </section>
-
-    @if ($procurement->note)
-        <section aria-labelledby="judul-catatan" class="mb-8 max-w-3xl">
-            <h2 id="judul-catatan" class="mb-2 text-xl">Catatanmu untuk penyedia</h2>
-            <p class="rounded-2xl bg-white px-5 py-4 text-tinta ring-1 ring-garis ring-inset">{{ $procurement->note }}</p>
         </section>
-    @endif
-
+        @if (filled($procurement->note))
+            <aside class="note"><x-karya.ikon nama="note" /><div><b>Catatan untuk penyedia</b><p>{{ Karya::teks($procurement->note) }}</p></div></aside>
+        @endif
     @if ($bisaBatal)
         <form method="POST" action="{{ route('buyer.procurement.cancel', $procurement) }}"
             data-konfirmasi="Batalkan permintaan #{{ $procurement->id }}? Penyedia yang belum menjawab tidak bisa menerimanya lagi."
@@ -155,4 +163,5 @@
             <p class="text-base text-abu">Hanya bisa selama belum ada penyedia yang menerima.</p>
         </form>
     @endif
+    </div>
 @endsection

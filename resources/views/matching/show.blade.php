@@ -17,32 +17,26 @@
 @endphp
 
 @section('content')
-    <x-page-header judul="Hasil Collective Fabric Matching" :kembali="route('buyer.needs.show', $need)" kembali-label="Kembali ke kebutuhan" class="mb-6" />
-
-    {{-- Ringkasan kebutuhan dan jalur penyaringan --}}
-    <section aria-labelledby="judul-kebutuhan" class="mb-8 grid gap-6 rounded-3xl border border-garis bg-white p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-10">
-        <div class="min-w-0">
-            <h2 id="judul-kebutuhan" class="text-2xl sm:text-[28px]">{{ $need->title }}</h2>
-            <p class="mt-2 text-abu">
-                <span class="font-sans font-bold text-tinta">{{ $angka($need->required_quantity) }} {{ $satuan }}</span>
-                · {{ $need->category?->name ?? 'Jenis bebas' }}
-                · Dijalankan <span class="font-sans">{{ $run->created_at->format('d/m/Y H:i') }}</span>
-            </p>
-            <p class="mt-4 max-w-[62ch] text-base text-tinta">
-                {{ $kandidat }} dari {{ $diperiksa }} penawaran lolos syarat wajib.
-                Rekomendasi disusun dengan algoritma berbasis aturan, bukan AI.
-            </p>
-        </div>
-        <ol class="grid grid-cols-3 gap-2 sm:gap-3">
-            @foreach ([[$diperiksa, 'penawaran diperiksa'], [$kandidat, 'lolos syarat wajib'], [$paket->count(), 'paket disusun']] as [$nilai, $keterangan])
-                <li class="rounded-2xl bg-biru-tipis px-3 py-3 sm:min-w-32 sm:px-4">
-                    <span class="block font-sans text-[28px] leading-none font-bold text-teal">{{ $nilai }}</span>
-                    <span class="mt-1.5 block text-[15px] leading-snug text-tinta">{{ $keterangan }}</span>
-                </li>
-            @endforeach
-        </ol>
-    </section>
-
+    @use('App\Support\TampilanPengrajin', 'Karya')
+    @use('App\Support\TampilanPenyedia', 'Toko')
+    <div class="karya60">
+        <x-karya.kembali :href="route('buyer.needs.show', $need)" label="kebutuhan" />
+        <div class="row heading"><x-karya.judul teks="Hasil Collective Fabric Matching" :benang="false" /></div>
+        <section class="card run">
+            <div class="lineitem">
+                <img src="{{ Karya::foto($need) }}" alt="">
+                <div>
+                    <h2>{{ Karya::teks($need->title) }}</h2>
+                    <p>{{ $angka($dibutuhkan) }} {{ $satuan }} · {{ $need->category?->name ?? 'Jenis bebas' }}</p>
+                    <small>{{ $run->created_at->locale('id')->isoFormat('D MMM YYYY, HH.mm') }}</small>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="tile sky"><strong>{{ $diperiksa }}</strong>Penawaran diperiksa</div>
+                <div class="tile honey"><strong>{{ $kandidat }}</strong>Lolos syarat wajib</div>
+                <div class="tile mint"><strong>{{ $paket->count() }}</strong>Paket tersedia</div>
+            </div>
+        </section>
     @if ($rematchRequest)
         <div class="mb-8 rounded-3xl bg-biru px-6 py-5 sm:px-8">
             <p class="text-lg font-semibold text-teal">
@@ -67,196 +61,139 @@
             @endif
         </x-empty-state>
     @else
-        {{-- Baris perbandingan: angka yang sama untuk semua paket, sejajar --}}
-        @if ($paket->count() > 1)
-            <section aria-labelledby="judul-banding" class="mb-10">
-                <h2 id="judul-banding" class="mb-3 text-2xl">Bandingkan paket</h2>
-                <x-card class="p-0! sm:p-0!">
-                    <table class="tabel-responsif">
-                        <caption class="sr-only">Perbandingan paket hasil matching</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col">Paket</th>
-                                <th scope="col">Pemenuhan</th>
-                                <th scope="col">Estimasi biaya</th>
-                                <th scope="col">Penyedia</th>
-                                <th scope="col">Skor akhir</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($paket as $bundle)
-                                <tr>
-                                    <th scope="row" data-label="Paket">
-                                        <span class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                                            <a href="#paket-{{ $bundle->rank }}" class="inline-flex min-h-12 items-center font-semibold text-teal">Paket {{ $bundle->rank }}</a>
-                                            @if ($loop->first)
-                                                <span class="text-[15px] font-semibold text-abu">Rekomendasi teratas</span>
-                                            @endif
-                                        </span>
-                                    </th>
-                                    <td data-label="Pemenuhan" class="font-sans">
-                                        <span>{{ $angka($bundle->total_quantity) }} dari {{ $angka($dibutuhkan) }} {{ $satuan }} <span class="text-abu">({{ (int) round($bundle->fulfillment_ratio * 100) }}%)</span></span>
-                                    </td>
-                                    <td data-label="Estimasi biaya" class="font-sans">
-                                        {{ $bundle->estimated_total_cost !== null ? $rupiah($bundle->estimated_total_cost) : 'Harga belum lengkap' }}
-                                    </td>
-                                    <td data-label="Penyedia" class="font-sans">{{ $bundle->provider_count }}</td>
-                                    <td data-label="Skor akhir" class="font-sans"><span><span class="font-bold text-teal">{{ $angka($bundle->final_score) }}</span><span class="text-abu"> / 100</span></span></td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </x-card>
-            </section>
-        @endif
+
+        <div class="row sectiontitle">
+            <h2>{{ $paket->count() > 1 ? 'Bandingkan paket' : 'Paket tersedia' }}</h2>
+            <details class="score-help"><summary>Cara membaca skor</summary>
+                <p>Rekomendasi berbasis aturan. Skor akhir adalah rata-rata berbobot dari komponen kecocokan. Lihat bobot dan rincian skor di paket yang kamu pilih. Persentase menunjukkan bagian kebutuhan yang bisa dipenuhi.</p>
+            </details>
+        </div>
+        <div class="packages">
+            @foreach ($paket as $bundle)
+                @php $persen = (int) round($bundle->fulfillment_ratio * 100); @endphp
+                <a class="card pack" data-pilih-paket href="#paket-{{ $bundle->rank }}" aria-label="Paket {{ $bundle->rank }}, lihat rincian">
+                    <div class="collage">
+                        @foreach ($bundle->items as $item)
+                            <x-karya.bahan :offer="$item->offer" />
+                        @endforeach
+                        @if ($loop->first)<span class="pill honey"><x-karya.ikon nama="star" />Rekomendasi teratas</span>@endif
+                    </div>
+                    <div class="inside">
+                        <div class="row"><h3>Paket {{ $bundle->rank }}</h3><span class="score">Skor <b>{{ $angka($bundle->final_score) }}</b> / 100</span></div>
+                        <div class="row fulfillment"><span><b>{{ $angka($bundle->total_quantity) }} dari {{ $angka($dibutuhkan) }} {{ $satuan }}</b> terpenuhi</span><b>{{ $persen }}%</b></div>
+                        <div class="bar"><i style="width:{{ min(100, max(0, $persen)) }}%"></i></div>
+                        <div class="row cost"><strong>{{ $bundle->estimated_total_cost !== null ? $rupiah($bundle->estimated_total_cost) : 'Harga belum lengkap' }}</strong><span>{{ $bundle->provider_count }} penyedia</span></div>
+                        <span class="btn outline lihat">Lihat rincian <x-karya.ikon nama="right" /></span>
+                        <span class="btn dipilih"><x-karya.ikon nama="ok" /> Paket dipilih</span>
+                    </div>
+                </a>
+            @endforeach
+        </div>
 
         @foreach ($paket as $bundle)
-            <article id="paket-{{ $bundle->rank }}" aria-labelledby="judul-paket-{{ $bundle->rank }}"
-                @class(['mb-8 scroll-mt-24 rounded-3xl border bg-white p-5 sm:p-8', 'border-teal-logo ring-1 ring-teal-logo' => $loop->first, 'border-garis' => ! $loop->first])>
-                <header class="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
-                    <div class="min-w-0">
-                        <div class="flex flex-wrap items-center gap-3">
-                            <h2 id="judul-paket-{{ $bundle->rank }}" class="text-[30px] leading-tight">Paket <span class="font-sans font-bold">{{ $bundle->rank }}</span></h2>
-                            @if ($loop->first)
-                                <x-badge nada="teal">Rekomendasi teratas</x-badge>
-                            @endif
+            <article id="paket-{{ $bundle->rank }}" class="card pad breakdown" tabindex="-1" data-isi-paket>
+                <div>
+                    <div class="row"><h2>Isi Paket {{ $bundle->rank }}</h2><span>{{ $bundle->provider_count }} penyedia</span></div>
+                    @foreach ($bundle->items as $item)
+                        @php
+                            $offer = $item->offer;
+                            $bahan = Toko::material($offer, $offer->provider);
+                        @endphp
+                        <div class="row piece">
+                            <div class="lineitem">
+                                <x-karya.bahan :offer="$offer" />
+                                <div><a href="{{ route('marketplace.show', $offer) }}"><b>{{ $bahan->judul }}</b></a>
+                                    <small>{{ Toko::nama($offer->provider) }}</small>
+                                </div>
+                            </div>
+                            <div><b>{{ $angka($item->allocated_quantity) }} {{ $satuan }}</b>
+                                <small>{{ $offer->price !== null ? $rupiah($offer->price * $item->allocated_quantity) : 'Harga belum tersedia' }}</small>
+                            </div>
                         </div>
-                        <p class="mt-2 text-lg font-semibold text-tinta">{{ $bundle->explanation['ringkasan'] }}</p>
-                    </div>
-                    <p class="text-left sm:text-right">
-                        <span class="font-sans text-[32px] leading-none font-bold text-teal">{{ $angka($bundle->final_score) }}</span>
-                        <span class="block text-[15px] text-abu">skor akhir dari 100</span>
-                    </p>
-                </header>
-
-                <x-matching.bar-pemenuhan class="mt-6" :items="$bundle->items" :dibutuhkan="$dibutuhkan" :satuan="$satuan" />
-
-                @foreach ($bundle->explanation['peringatan'] as $peringatan)
-                    <p class="mt-4 flex gap-3 rounded-r-2xl border-l-4 border-merah bg-krem px-4 py-3 text-base text-tinta">
-                        <svg aria-hidden="true" class="mt-0.5 flex-none text-merah-tombol" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 2 17h16L10 3Z"/><path d="M10 8.5v3.5M10 14.5v.01"/></svg>
-                        <span>{{ $peringatan }}</span>
-                    </p>
-                @endforeach
-
-                <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,380px)]">
-                    <section aria-labelledby="alasan-{{ $bundle->rank }}">
-                        <h3 id="alasan-{{ $bundle->rank }}" class="text-xl">Kenapa paket ini</h3>
-                        <ul class="mt-3 grid gap-2.5">
-                            @foreach ($bundle->explanation['alasan'] as $alasan)
-                                <li class="flex gap-3">
-                                    <svg aria-hidden="true" class="mt-1 flex-none text-teal" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 9.5 3.5 3.5 7.5-8"/></svg>
-                                    <span>{{ $alasan }}</span>
-                                </li>
-                            @endforeach
-                        </ul>
-                    </section>
-
-                    <div class="self-start rounded-2xl bg-biru-tipis p-5">
-                        @if ($rematchRequest)
-                            <form method="POST" action="{{ route('buyer.procurement.append', [$rematchRequest, $bundle]) }}"
-                                data-konfirmasi="Tambahkan Paket {{ $bundle->rank }} ke permintaan #{{ $rematchRequest->id }}?">
-                                @csrf
-                                <p class="mb-4 text-base text-tinta">Bagian dari paket ini dikirim ke {{ $bundle->provider_count }} penyedia sebagai tambahan untuk permintaan #{{ $rematchRequest->id }}.</p>
-                                <x-button type="submit" class="w-full py-3 leading-snug!">Tambahkan ke permintaan #{{ $rematchRequest->id }}</x-button>
-                            </form>
-                        @elseif ($activeRequest)
-                            <p class="text-base text-tinta">
-                                Kebutuhan ini sudah punya
-                                <a href="{{ route('buyer.procurement.show', $activeRequest) }}" class="font-semibold text-teal">permintaan yang sedang berjalan</a>.
-                                Pantau jawaban penyedia dari sana.
-                            </p>
-                        @elseif ($need->status === \App\Enums\NeedStatus::Open)
-                            <form method="POST" action="{{ route('buyer.procurement.store', $bundle) }}"
-                                data-konfirmasi="Kirim permintaan Paket {{ $bundle->rank }} ke {{ $bundle->provider_count }} penyedia?">
-                                @csrf
-                                <p class="text-base text-tinta">Permintaan dikirim ke {{ $bundle->provider_count }} penyedia. Tiap penyedia menerima atau menolak bagiannya sendiri.</p>
-                                <details class="group mt-3" @if ($errors->has('note')) open @endif>
-                                    <summary class="flex min-h-12 cursor-pointer list-none items-center gap-2 font-semibold text-teal">
-                                        <svg aria-hidden="true" class="flex-none transition-transform group-open:rotate-45" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>
-                                        Tambah catatan untuk penyedia
-                                    </summary>
-                                    <x-form.textarea name="note" id="note-{{ $bundle->id }}" label="Catatan untuk penyedia (opsional)" rows="3" maxlength="1000"
-                                        hint="Misalnya jadwal ambil atau permintaan potongan. Maksimal 1.000 karakter." class="mt-1" />
-                                </details>
-                                <x-button type="submit" class="mt-2 w-full py-3 leading-snug!">Ajukan permintaan untuk paket ini</x-button>
-                            </form>
-                        @else
-                            <p class="text-base text-tinta">Kebutuhan ini berstatus {{ $need->status->label() }}, jadi paket tidak bisa diajukan.</p>
-                        @endif
-                    </div>
-                </div>
-
-                <section aria-labelledby="rincian-{{ $bundle->rank }}" class="mt-8">
-                    <h3 id="rincian-{{ $bundle->rank }}" class="mb-3 text-xl">Rincian per penyedia</h3>
-                    <div class="overflow-hidden rounded-2xl border border-garis">
-                        <table class="tabel-responsif">
-                            <caption class="sr-only">Rincian penyedia Paket {{ $bundle->rank }}</caption>
-                            <thead class="bg-krem">
-                                <tr>
-                                    <th scope="col">Penyedia</th>
-                                    <th scope="col">Material</th>
-                                    <th scope="col">Diambil</th>
-                                    <th scope="col">Stok</th>
-                                    <th scope="col">Skor item</th>
-                                    <th scope="col">Lokasi</th>
-                                    <th scope="col">Harga</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($bundle->items as $item)
-                                    <tr>
-                                        <th scope="row" data-label="Penyedia" class="font-semibold">{{ $item->offer->provider->name }}</th>
-                                        <td data-label="Material">
-                                            <span>
-                                                <x-katalog.foto :offer="$item->offer" />
-                                                <a href="{{ route('marketplace.show', $item->offer) }}" class="font-semibold text-teal">{{ $item->offer->title }}</a>
-                                                @if (! empty($item->score_breakdown['catatan']))
-                                                    <span class="mt-0.5 block text-[15px] text-abu">{{ implode(', ', $item->score_breakdown['catatan']) }}</span>
-                                                @endif
-                                            </span>
-                                        </td>
-                                        <td data-label="Diambil" class="font-sans font-bold whitespace-nowrap">{{ $angka($item->allocated_quantity) }} {{ $satuan }}</td>
-                                        <td data-label="Stok" class="font-sans whitespace-nowrap">{{ $angka($item->offer->quantity_available) }} {{ $satuan }}</td>
-                                        <td data-label="Skor item" class="font-sans">{{ $angka($item->item_score) }}</td>
-                                        <td data-label="Lokasi">{{ $item->offer->location }}</td>
-                                        <td data-label="Harga" class="font-sans whitespace-nowrap">{{ $item->offer->price !== null ? $rupiah($item->offer->price).'/'.$satuan : 'Belum dicantumkan' }}</td>
-                                    </tr>
+                    @endforeach
+                    <details>
+                        <summary>Rincian per penyedia</summary>
+                        <x-matching.bar-pemenuhan :items="$bundle->items" :dibutuhkan="$dibutuhkan" :satuan="$satuan" />
+                        @foreach ($bundle->items as $item)
+                            <div class="piece">
+                                <b>{{ Toko::nama($item->offer->provider) }}</b> · {{ $item->offer->location }}
+                                <small>Stok {{ $angka($item->offer->quantity_available) }} {{ $satuan }} · Skor item {{ $angka($item->item_score) }} · {{ $item->offer->price !== null ? $rupiah($item->offer->price).'/'.$satuan : 'Harga belum dicantumkan' }}</small>
+                                @if (!empty($item->score_breakdown['catatan']))<small>{{ implode(', ', $item->score_breakdown['catatan']) }}</small>@endif
+                            </div>
+                        @endforeach
+                    </details>
+                    <details class="group mt-6 rounded-2xl border border-garis">
+                        <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5 font-semibold text-teal">
+                            Rincian skor (akhir {{ $angka($bundle->final_score) }} dari 100)
+                            <svg aria-hidden="true" class="flex-none transition-transform group-open:rotate-180" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>
+                        </summary>
+                        <div class="px-5 pb-5">
+                            <p class="text-base text-abu">Skor akhir adalah rata-rata berbobot dari komponen di bawah. Setiap komponen bernilai 0–100.</p>
+                            <ul class="mt-4 grid gap-4">
+                                {{-- Urutan tetap mengikuti $labels; MySQL tidak menjaga urutan kunci JSON. --}}
+                                @foreach ($labels as $key => $label)
+                                    @isset($bundle->score_breakdown['komponen'][$key])
+                                        @php($komponen = $bundle->score_breakdown['komponen'][$key])
+                                        <li>
+                                            <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                                                <span class="font-semibold text-tinta">{{ $label }}</span>
+                                                <span class="font-sans text-base text-abu"><span class="font-bold text-tinta">{{ $angka($komponen['nilai']) }}</span> · bobot {{ $komponen['bobot'] }}%</span>
+                                            </div>
+                                            <div aria-hidden="true" class="mt-1.5 h-2 overflow-hidden rounded-full bg-biru-tipis">
+                                                <div class="h-full rounded-full bg-teal" style="width: {{ max(0, min(100, (float) $komponen['nilai'])) }}%"></div>
+                                            </div>
+                                        </li>
+                                    @endisset
                                 @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
+                            </ul>
+                        </div>
+                    </details>
 
-                <details class="group mt-6 rounded-2xl border border-garis">
-                    <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5 font-semibold text-teal">
-                        Rincian skor (akhir {{ $angka($bundle->final_score) }} dari 100)
-                        <svg aria-hidden="true" class="flex-none transition-transform group-open:rotate-180" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>
-                    </summary>
-                    <div class="px-5 pb-5">
-                        <p class="text-base text-abu">Skor akhir adalah rata-rata berbobot dari komponen di bawah. Setiap komponen bernilai 0–100.</p>
-                        <ul class="mt-4 grid gap-4">
-                            {{-- Urutan tetap mengikuti $labels; MySQL tidak menjaga urutan kunci JSON. --}}
-                            @foreach ($labels as $key => $label)
-                                @isset($bundle->score_breakdown['komponen'][$key])
-                                    @php($komponen = $bundle->score_breakdown['komponen'][$key])
-                                    <li>
-                                        <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-                                            <span class="font-semibold text-tinta">{{ $label }}</span>
-                                            <span class="font-sans text-base text-abu"><span class="font-bold text-tinta">{{ $angka($komponen['nilai']) }}</span> · bobot {{ $komponen['bobot'] }}%</span>
-                                        </div>
-                                        <div aria-hidden="true" class="mt-1.5 h-2 overflow-hidden rounded-full bg-biru-tipis">
-                                            <div class="h-full rounded-full bg-teal" style="width: {{ max(0, min(100, (float) $komponen['nilai'])) }}%"></div>
-                                        </div>
-                                    </li>
-                                @endisset
-                            @endforeach
-                        </ul>
-                    </div>
-                </details>
+                </div>
+                <aside class="soft">
+                    <h3>Kenapa paket ini?</h3>
+                    <p>{{ $bundle->explanation['ringkasan'] }}</p>
+                    @foreach ($bundle->explanation['peringatan'] as $peringatan)
+                        <p class="tile honey">{{ $peringatan }}</p>
+                    @endforeach
+                    <details><summary>Alasan kecocokan</summary>
+                        @foreach ($bundle->explanation['alasan'] as $alasan)<p>✓ {{ $alasan }}</p>@endforeach
+                    </details>
+                    @if ($rematchRequest)
+                        <form method="POST" action="{{ route('buyer.procurement.append', [$rematchRequest, $bundle]) }}"
+                            data-konfirmasi="Tambahkan Paket {{ $bundle->rank }} ke permintaan #{{ $rematchRequest->id }}?">
+                            @csrf
+                            <p class="mb-4 text-base text-tinta">Bagian dari paket ini dikirim ke {{ $bundle->provider_count }} penyedia sebagai tambahan untuk permintaan #{{ $rematchRequest->id }}.</p>
+                            <x-button type="submit" class="w-full py-3 leading-snug!">Tambahkan ke permintaan #{{ $rematchRequest->id }}</x-button>
+                        </form>
+                    @elseif ($activeRequest)
+                        <p class="text-base text-tinta">
+                            Kebutuhan ini sudah punya
+                            <a href="{{ route('buyer.procurement.show', $activeRequest) }}" class="font-semibold text-teal">permintaan yang sedang berjalan</a>.
+                            Pantau jawaban penyedia dari sana.
+                        </p>
+                    @elseif ($need->status === \App\Enums\NeedStatus::Open)
+                        <form method="POST" action="{{ route('buyer.procurement.store', $bundle) }}"
+                            data-konfirmasi="Kirim permintaan Paket {{ $bundle->rank }} ke {{ $bundle->provider_count }} penyedia?">
+                            @csrf
+                            <p class="text-base text-tinta">Permintaan dikirim ke {{ $bundle->provider_count }} penyedia. Tiap penyedia menerima atau menolak bagiannya sendiri.</p>
+                            <details class="group mt-3" @if ($errors->has('note')) open @endif>
+                                <summary class="flex min-h-12 cursor-pointer list-none items-center gap-2 font-semibold text-teal">
+                                    <svg aria-hidden="true" class="flex-none transition-transform group-open:rotate-45" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>
+                                    Tambah catatan untuk penyedia
+                                </summary>
+                                <x-form.textarea name="note" id="note-{{ $bundle->id }}" label="Catatan untuk penyedia (opsional)" rows="3" maxlength="1000"
+                                    hint="Misalnya jadwal ambil atau permintaan potongan. Maksimal 1.000 karakter." class="mt-1" />
+                            </details>
+                            <button type="submit" class="btn" aria-label="Ajukan permintaan untuk paket ini">Ajukan permintaan <x-karya.ikon nama="arrow" /></button>
+                        </form>
+                    @else
+                        <p class="text-base text-tinta">Kebutuhan ini berstatus {{ $need->status->label() }}, jadi paket tidak bisa diajukan.</p>
+                    @endif
+                </aside>
             </article>
         @endforeach
     @endif
-
     {{-- Transparansi aturan: penawaran yang gugur di syarat wajib. Dirender server, tidak dimuat lewat JS. --}}
     @if (! empty($ditolak))
         <details{{ $paket->isEmpty() ? ' open' : '' }} class="group mt-10 rounded-3xl border border-garis bg-white">
@@ -288,4 +225,5 @@
             </div>
         </details>
     @endif
+    </div>
 @endsection

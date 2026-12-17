@@ -16,8 +16,8 @@
 @section('rows')
     @forelse ($recent as $need)
         <a class="baris-proyek" data-panel-kartu="butuh-{{ $need->id }}" href="{{ route('buyer.needs.show', $need) }}">
-            <x-contoh-kain :kategori="$need->category?->name" :indeks="$need->id" />
-            <span>{{ $need->title }}<small>{{ (float) $need->required_quantity }} {{ $need->unit->label() }} · {{ $need->created_at?->locale('id')->isoFormat('D MMM YYYY') }}</small></span>
+            <img src="{{ \App\Support\TampilanPengrajin::foto($need) }}" alt="" loading="lazy">
+            <span>{{ \App\Support\TampilanPengrajin::teks($need->title) }}<small>{{ (float) $need->required_quantity }} {{ $need->unit->label() }} · {{ $need->created_at?->locale('id')->isoFormat('D MMM YYYY') }}</small></span>
             <span class="db-pill" data-status="{{ $need->status->value }}">{{ $need->status->label() }}</span>
             <x-ikon nama="panah" />
         </a>

@@ -41,7 +41,7 @@ class ProcurementController extends Controller
     {
         Gate::authorize('view', $procurement);
 
-        $procurement->load(['need', 'items.offer.images', 'items.offer.category', 'items.provider', 'items.impact']);
+        $procurement->load(['need.category', 'items.offer.images', 'items.offer.category', 'items.provider', 'items.impact']);
 
         return view('buyer.procurement.show', [
             'procurement' => $procurement,

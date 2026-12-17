@@ -32,7 +32,7 @@ class MaterialNeedController extends Controller
         return view('buyer.needs.index', [
             'filters' => $filters,
             'status' => $status,
-            'needs' => $request->user()->needs()->with('category')
+            'needs' => $request->user()->needs()->with(['category', 'productionPlan'])
                 ->when($status, fn ($q) => $q->where('status', $status))
                 ->latest()->orderByDesc('id')->paginate(15)->withQueryString(),
         ]);

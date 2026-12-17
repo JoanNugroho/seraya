@@ -10,44 +10,48 @@
     }
     $batal = $edit ? route('buyer.plans.show', $plan) : route('buyer.plans.index');
 @endphp
-<div class="meja-form">
-    <x-card class="lembar-form">
-        <form method="POST" action="{{ $edit ? route('buyer.plans.update', $plan) : route('buyer.plans.store') }}" novalidate
-              data-resep data-maks-baris="{{ $maks }}">
-            @csrf
-            @if ($edit) @method('PUT') @endif
-
-            @if ($errors->has('recipe'))
-                <x-alert jenis="error" class="mb-6">{{ $errors->first('recipe') }}</x-alert>
-            @endif
-
-            <x-form.bagian nomor="1" judul="Produk dan target">
-                <x-form.field name="product_name" label="Nama produk" :value="$plan->product_name" required maxlength="150" placeholder="Mis. Tas selempang" />
-                <x-form.field name="target_quantity" label="Target jumlah produk" type="number" step="1" min="1" max="1000000" inputmode="numeric"
-                    :value="$plan->target_quantity" required akhiran="buah" />
-                <x-form.textarea name="note" label="Catatan" :value="$plan->note" hint="Opsional. Mis. untuk pesanan bazar bulan depan." />
-            </x-form.bagian>
-
-            <x-form.bagian nomor="2" judul="Bahan per produk"
-                deskripsi="Isi bahan yang dipakai untuk satu produk. Baris yang dibiarkan kosong diabaikan. Maksimal {{ $maks }} baris.">
-                @if ($edit)
-                    <p class="mb-5 rounded-2xl bg-biru-muda px-4 py-3">Mengubah resep tidak mengubah kebutuhan yang sudah dibuat dari rencana ini. Ubah kebutuhannya langsung di halaman kebutuhan.</p>
-                @endif
+@use('App\Support\TampilanPengrajin', 'Karya')
+<div class="karya60">
+    <x-karya.kembali :href="$batal" label="rencana produksi" />
+    <div class="row heading"><x-karya.judul :teks="$edit ? 'Ubah rencana produksi' : 'Buat rencana produksi'" /></div>
+    <form class="production" method="POST" action="{{ $edit ? route('buyer.plans.update', $plan) : route('buyer.plans.store') }}"
+          data-resep data-maks-baris="{{ $maks }}" novalidate>
+        @csrf
+        @if ($edit) @method('PUT') @endif
+        <div class="fields">
+            <section class="card pad">
+                <h2><span class="step">1</span> Produk dan target</h2>
+                <div class="productrow">
+                    <x-form.field name="product_name" label="Nama produk" :value="Karya::teks($plan->product_name)" required maxlength="150" placeholder="Mis. Tas selempang" />
+                    <x-form.field name="target_quantity" label="Target produksi (buah)" type="number" step="1" min="1" max="1000000" inputmode="numeric" required :value="$plan->target_quantity" placeholder="25" />
+                </div>
+                <x-form.textarea name="note" label="Catatan (opsional)" :value="Karya::teks($plan->note)" maxlength="1000" rows="2" placeholder="Mis. Untuk pesanan bazar bulan depan" />
+            </section>
+            <section class="card pad materials">
+                <h2><span class="step honey">2</span> Bahan per produk</h2>
+                @error('recipe') <x-alert jenis="error">{{ $message }}</x-alert> @enderror
+                @if ($edit)<p class="mt-4">Mengubah resep tidak mengubah kebutuhan yang sudah dibuat dari rencana ini.</p>@endif
                 <div data-daftar-baris>
                     @foreach ($baris as $i => $row)
-                        @include('production._baris', ['i' => $i, 'row' => is_array($row) ? $row : []])
+                        @include('production._baris', ['i'=>$i, 'row'=>is_array($row) ? $row : []])
                     @endforeach
                 </div>
-                <template data-baris-baru>
-                    @include('production._baris', ['i' => '__INDEKS__', 'row' => []])
-                </template>
-                <button type="button" data-tambah-baris hidden class="mb-2 inline-flex min-h-12 items-center rounded-full px-5 font-semibold text-teal ring-[1.5px] ring-garis ring-inset hover:ring-teal-logo">＋ Tambah baris material</button>
-            </x-form.bagian>
-
-            <div class="mt-4 flex flex-wrap items-center gap-3 border-t border-garis pt-6">
-                <x-button type="submit">{{ $edit ? 'Simpan perubahan' : 'Simpan rencana' }}</x-button>
-                <a href="{{ $batal }}" class="inline-flex min-h-12 items-center px-3 font-semibold text-teal">Batal</a>
+                <template data-baris-baru>@include('production._baris', ['i'=>'__INDEKS__','row'=>[]])</template>
+                <button type="button" data-tambah-baris hidden class="link"><x-karya.ikon nama="plus" /> Tambah bahan</button>
+            </section>
+        </div>
+        <aside class="card recap">
+            <div class="sew"><h2>Ringkasan rencana</h2><img src="{{ asset('images/dashboard/perca.webp') }}" alt=""></div>
+            <div class="inside">
+                <div data-ringkasan60 aria-live="polite">Kebutuhan bahan dihitung dari target, pemakaian per produk dan cadangan.</div>
+                @unless ($edit)
+                    <button type="button" hidden class="link copyplan" data-isian60>Gunakan isian Tas jeans <x-karya.ikon nama="arrow" /></button>
+                @endunless
+                <div class="formacts">
+                    <button class="btn" type="submit"><x-karya.ikon nama="ok" /> {{ $edit ? 'Simpan perubahan' : 'Simpan rencana' }}</button>
+                    <a class="link" href="{{ $batal }}">Batal</a>
+                </div>
             </div>
-        </form>
-    </x-card>
+        </aside>
+    </form>
 </div>
