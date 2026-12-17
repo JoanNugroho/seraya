@@ -16,12 +16,16 @@
     @else
         <ul class="rak inventaris">
             @foreach ($offers as $offer)
+                @php($bahan = App\Support\TampilanPenyedia::material($offer, auth()->user()))
                 <li>
                     <a class="kartu" data-panel-kartu="kain-{{ $offer->id }}" href="{{ route('provider.offers.edit', $offer) }}">
-                        <x-katalog.foto :offer="$offer" />
+                        <div class="foto-kain"><x-penyedia.foto :bahan="$bahan" /></div>
                         <div class="isi-kartu">
                             <div class="meta-rak">{{ $offer->category->name }} <x-badge :status="$offer->status" /></div>
-                            <h2>{{ $offer->title }} <x-ikon nama="panah" /></h2>
+                            <h2>{{ $bahan->judul }} <x-ikon nama="panah" /></h2>
+                            @if (filled($bahan->deskripsi))
+                                <small class="ringkas">{{ Str::limit($bahan->deskripsi, 180) }}</small>
+                            @endif
                             <div class="bawah-kartu">
                                 @if ((float) $offer->quantity_available <= 0)
                                     <x-badge nada="merah">Stok habis</x-badge>
@@ -32,12 +36,12 @@
                             </div>
                         </div>
                     </a>
-                    <x-katalog.panel :offer="$offer" :kelola="true" />
+                    <x-penyedia.panel :offer="$offer" :bahan="$bahan" />
                     <form id="hapus-{{ $offer->id }}" method="POST" action="{{ route('provider.offers.destroy', $offer) }}"
                         data-konfirmasi="Hapus penawaran ini? Jika sudah dipakai dalam paket atau permintaan, penawaran akan dinonaktifkan.">
                         @csrf
                         @method('DELETE')
-                        <noscript><button type="submit">Hapus {{ $offer->title }}</button></noscript>
+                        <noscript><button type="submit">Hapus {{ $bahan->judul }}</button></noscript>
                     </form>
                 </li>
             @endforeach

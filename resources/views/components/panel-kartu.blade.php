@@ -1,6 +1,6 @@
 @props(['id', 'judul', 'label', 'rincian' => [], 'sampel' => false])
 
-<dialog @class(['db-detail', 'buku-sampel' => $sampel]) id="{{ $id }}" aria-labelledby="judul-{{ $id }}">
+<dialog {{ $attributes->class(['db-detail', 'buku-sampel' => $sampel]) }} id="{{ $id }}" aria-labelledby="judul-{{ $id }}">
     <article>
         <div class="panel-atas">
             <button type="button" data-arah="-1" aria-label="Sebelumnya"><x-ikon nama="panah" class="rotate-180" /></button>

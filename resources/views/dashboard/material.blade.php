@@ -22,12 +22,15 @@
         @foreach ($materials as $offer)
             @php
                 $photo = $offer->images->first();
+                $bahan = $provider ? App\Support\TampilanPenyedia::material($offer, auth()->user()) : null;
                 $detail = route($provider ? 'provider.offers.edit' : 'marketplace.show', $offer);
                 $stock = rtrim(rtrim(number_format((float) $offer->quantity_available, 2, ',', '.'), '0'), ',').' '.$offer->unit->label();
             @endphp
             <a class="db-item" data-panel-kartu="kain-{{ $offer->id }}" href="{{ $detail }}">
                 <div class="db-art">
-                    @if ($photo)
+                    @if ($provider)
+                        <x-penyedia.foto :bahan="$bahan" />
+                    @elseif ($photo)
                         <img src="{{ $photo->url() }}" alt="" loading="lazy" decoding="async">
                     @else
                         @include('dashboard.fabric')
@@ -37,7 +40,10 @@
                     @if ($provider)
                         <span class="jenis-contoh">{{ $offer->category?->name }}</span>
                     @endif
-                    <strong>{{ $offer->title }}</strong>
+                    <strong>{{ $bahan->judul ?? $offer->title }}</strong>
+                    @if ($provider && filled($bahan->deskripsi))
+                        <p class="ringkas">{{ Str::limit($bahan->deskripsi, 180) }}</p>
+                    @endif
                     @if ($provider)
                         <span class="keadaan-kain">{{ $offer->status === \App\Enums\OfferStatus::Active && $offer->quantity_available <= 0 ? 'Stok habis' : $offer->status->label() }}</span>
                         <b class="harga-contoh">{{ $offer->price === null ? 'Harga belum dicantumkan' : 'Rp'.number_format((float) $offer->price, 0, ',', '.').' / '.$offer->unit->label() }} <x-ikon nama="panah" /></b>
@@ -52,7 +58,11 @@
                     <span class="label-stok">{{ $stock }}</span>
                 @endunless
             </a>
-            <x-katalog.panel :offer="$offer" :kelola="$provider" />
+            @if ($provider)
+                <x-penyedia.panel :offer="$offer" :bahan="$bahan" />
+            @else
+                <x-katalog.panel :offer="$offer" />
+            @endif
         @endforeach
         @if ($materials->isEmpty())
             @if ($provider)

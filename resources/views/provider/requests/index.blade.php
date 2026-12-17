@@ -27,26 +27,27 @@
                     <h2 class="mb-4">{{ $judul }}</h2>
                     <ul class="rak inventaris">
                         @foreach ($daftar as $item)
+                            @php($teks = App\Support\TampilanPenyedia::permintaan($item, auth()->user()))
                             <li>
                                 <a class="kartu" href="#masuk-{{ $item->id }}" data-panel-kartu="jawab-{{ $item->id }}">
-                                    <x-katalog.foto :offer="$item->offer" />
+                                    <div class="foto-kain"><x-penyedia.foto :bahan="$teks->bahan" /></div>
                                     <div class="isi-kartu">
-                                        <div class="meta-rak">{{ $item->request->buyer->name }}
+                                        <div class="meta-rak">{{ $teks->pengrajin }}
                                             @if ($item->request->status === ProcurementStatus::Cancelled)
                                                 <x-badge nada="abu">Dibatalkan</x-badge>
                                             @else
                                                 <x-badge :status="$item->provider_status" />
                                             @endif
                                         </div>
-                                        <h2>{{ $item->offer->title }} <x-ikon nama="panah" /></h2>
-                                        <small>{{ $item->request->need->title }}</small>
+                                        <h2>{{ $teks->bahan->judul }} <x-ikon nama="panah" /></h2>
+                                        <small>{{ $teks->kebutuhan }}</small>
                                         <div class="bawah-kartu">
                                             <strong>{{ rtrim(rtrim(number_format((float) $item->requested_quantity, 2, ',', '.'), '0'), ',') }} {{ $item->unit->label() }}</strong>
                                             <time>{{ $item->created_at->locale('id')->isoFormat('D MMM YYYY') }}</time>
                                         </div>
                                     </div>
                                 </a>
-                                <x-masuk-panel :item="$item" />
+                                <x-masuk-panel :item="$item" :teks="$teks" />
                             </li>
                         @endforeach
                     </ul>

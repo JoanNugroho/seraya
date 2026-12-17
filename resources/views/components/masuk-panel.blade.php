@@ -1,4 +1,4 @@
-@props(['item'])
+@props(['item', 'teks'])
 @use('App\Enums\ProviderItemStatus')
 @use('App\Enums\ProcurementStatus')
 @php
@@ -11,17 +11,17 @@
     $menunggu = !$batal && $item->provider_status === ProviderItemStatus::Pending;
     $galat = $errors->has('provider_note') && (int) old('item') === $item->id;
 @endphp
-<x-panel-kartu :id="'jawab-'.$item->id" :judul="$item->offer->title"
+<x-panel-kartu :class="! $batal && $item->provider_status === ProviderItemStatus::Rejected ? 'detail-masuk ditolak' : 'detail-masuk'" :id="'jawab-'.$item->id" :judul="$teks->bahan->judul"
     :label="$batal ? 'Permintaan dibatalkan pengrajin' : $item->provider_status->label()">
-    <x-slot:visual><x-katalog.foto :offer="$item->offer" /></x-slot:visual>
-    <p>{{ $pengrajin->name }} · {{ $item->created_at->format('d/m/Y') }}</p>
-    <p>{{ $item->request->need->title }}</p>
+    <x-slot:visual><div class="foto-kain"><x-penyedia.foto :bahan="$teks->bahan" /></div></x-slot:visual>
+    <p>{{ $teks->pengrajin }} · {{ $item->created_at->format('d/m/Y') }}</p>
+    <p>{{ $teks->kebutuhan }}</p>
     <div class="panel-angka">
         <div>Diminta<b>{{ $angka($diminta) }} {{ $satuan }}</b></div>
         <div>Stok sekarang<b>{{ $angka($stok) }} {{ $satuan }}</b></div>
     </div>
-    @if ($item->request->note)
-        <blockquote class="mb-4 border-l-2 border-teal-logo pl-3">{{ $item->request->note }}</blockquote>
+    @if ($teks->pesan)
+        <blockquote class="mb-4 border-l-2 border-teal-logo pl-3">{{ $teks->pesan }}</blockquote>
     @endif
 </x-panel-kartu>
 {{-- Tanpa dukungan dialog, jawaban tetap bisa dikirim dari daftar. --}}
@@ -34,7 +34,7 @@
         @endif
         <div class="aksi-jawaban">
             <form method="POST" action="{{ route('provider.requests.accept', $item) }}"
-                data-konfirmasi="Terima {{ $angka($diminta) }} {{ $satuan }} {{ $item->offer->title }} untuk {{ $pengrajin->name }}? Stok langsung berkurang.">
+                data-konfirmasi="Terima {{ $angka($diminta) }} {{ $satuan }} {{ $teks->bahan->judul }} untuk {{ $teks->pengrajin }}? Stok langsung berkurang.">
                 @csrf
                 <x-button type="submit" :disabled="$stok < $diminta" class="disabled:cursor-not-allowed disabled:opacity-50">Terima permintaan</x-button>
             </form>
@@ -64,6 +64,10 @@
             <p>Pengrajin belum mengisi nomor telepon.</p>
         @endif
     @else
-        <p>{{ $item->provider_note ? 'Alasanmu: '.$item->provider_note : 'Kamu menolak tanpa menulis alasan.' }}</p>
+        @if ($teks->balasan)
+            <p><strong>Balasanmu</strong><br>{{ $teks->balasan }}</p>
+        @else
+            <p>Kamu menolak tanpa menulis alasan.</p>
+        @endif
     @endif
 </div>

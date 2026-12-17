@@ -34,12 +34,16 @@
             @else
                 <script defer src="{{ asset('js/rak-v23.js') }}"></script>
             @endif
+            @if (request()->routeIs('provider.dashboard', 'provider.offers.index', 'provider.requests.index'))
+                <link rel="stylesheet" href="{{ asset('css/penyedia-v57.css') }}">
+            @endif
         @endauth
     </head>
     <body data-seraya="v15" data-peran="{{ auth()->user()?->role->value }}" @class(['flex min-h-dvh flex-col', 'dasbor' => $dasbor, 'db-page' => $studio, 'koleksi' => request()->routeIs('admin.categories.*', 'admin.users.*', 'admin.reports.*', 'marketplace.*', 'buyer.needs.*', 'buyer.procurement.*', 'buyer.matching.*', 'provider.offers.*', 'provider.requests.*'), 'ruang' => request()->routeIs('buyer.*', 'provider.*')])>
         <a href="#konten" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-semibold">Langsung ke konten</a>
 
         @auth
+            @php($namaMenu = request()->routeIs('provider.*') ? App\Support\TampilanPenyedia::nama(auth()->user()) : auth()->user()->name)
             @php($belumDibaca = auth()->user()->unreadNotifications()->count())
             @php($labelLonceng = "Notifikasi, {$belumDibaca} belum dibaca")
             @php($lonceng = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>')
@@ -61,12 +65,12 @@
                             {!! $lonceng !!}
                             @if ($belumDibaca > 0)<span aria-hidden="true" class="absolute top-1 right-0.5 min-w-5 rounded-full bg-merah-tombol px-1 text-center text-xs leading-5 font-bold text-white">{{ $belumDibaca > 99 ? '99+' : $belumDibaca }}</span>@endif
                         </a>
-                        <a href="{{ route('profile.edit') }}" @if ($studio) aria-label="Profil {{ auth()->user()->name }}, {{ auth()->user()->role->label() }}" @endif @if ($profil) aria-current="page" @endif
+                        <a href="{{ route('profile.edit') }}" @if ($studio) aria-label="Profil {{ $namaMenu }}, {{ auth()->user()->role->label() }}" @endif @if ($profil) aria-current="page" @endif
                            class="nav-app flex min-h-12 flex-col justify-center rounded-2xl px-2 xl:px-4 text-right leading-tight no-underline">
                             @if ($studio)
-                                <span class="db-avatar" title="{{ auth()->user()->name }}">{{ mb_strtoupper(mb_substr(preg_replace('/^Data contoh – /u', '', auth()->user()->name),0,1)) }}</span>
+                                <span class="db-avatar" title="{{ $namaMenu }}">{{ mb_strtoupper(mb_substr(preg_replace('/^Data contoh – /u', '', $namaMenu),0,1)) }}</span>
                             @else
-                            <span class="max-w-32 xl:max-w-64 truncate text-base font-bold text-tinta">{{ auth()->user()->name }}</span>
+                            <span class="max-w-32 xl:max-w-64 truncate text-base font-bold text-tinta">{{ $namaMenu }}</span>
                             <span class="font-sans text-sm text-abu">{{ auth()->user()->role->label() }} · Profil</span>
                             @endif
                         </a>
@@ -107,7 +111,7 @@
                         </a>
                         <div class="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-garis pt-3">
                             <a href="{{ route('profile.edit') }}" @if ($profil) aria-current="page" @endif class="flex min-h-12 flex-col justify-center no-underline">
-                                <span class="font-bold text-tinta">{{ auth()->user()->name }}</span>
+                                <span class="font-bold text-tinta">{{ $namaMenu }}</span>
                                 <span class="font-sans text-sm text-abu">{{ auth()->user()->role->label() }} · Profil</span>
                             </a>
                             <form method="POST" action="{{ route('logout') }}">

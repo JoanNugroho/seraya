@@ -1,4 +1,5 @@
 @include('dashboard.gaya-penyedia')
+@php($name = App\Support\TampilanPenyedia::nama(auth()->user()))
 <div class="meja-jahit">
     <header class="salam-toko">
         <div @class(["toko-panjang" => mb_strlen($name) > 16])>
@@ -48,7 +49,7 @@
                 @endif
                 <a href="{{ route('provider.requests.index', ['status' => 'history']) }}">Riwayat <x-ikon nama="panah" /></a>
                 <a href="{{ route('provider.impact.index') }}">Dampak <x-ikon nama="panah" /></a>
-                <a href="{{ route('provider.demand') }}">Kebutuhan pasar <x-ikon nama="panah" /></a>
+                <a class="ke-pasar" href="{{ route('provider.demand') }}"><x-ikon nama="tag" /> Kebutuhan pasar <x-ikon nama="panah" /></a>
             </div>
             @if ($recent->isNotEmpty())
                 @yield('rows')
