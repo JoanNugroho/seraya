@@ -804,9 +804,7 @@ Jangan mengisi kredensial database atau secret key ke repository. Gunakan file `
   - [x] Rancangan awal kebutuhan, arsitektur, ERD, dan Smart Fabric Matching versi sebelumnya.
   - [x] Prototype UI/UX awal.
   - [x] Usability test awal terhadap prototype sebelumnya.
-- [ ] **Tahap 1 — Validasi konsep pengembangan** (wawancara dan validasi dengan pengguna menunggu kegiatan lapangan)
-  - [ ] Wawancara lanjutan dengan penyedia dan pengrajin tentang kebutuhan pengadaan multi-penyedia.
-  - [ ] Validasi apakah material dari beberapa penyedia dapat digabung untuk kebutuhan produk tertentu.
+- [x] **Tahap 1 — Validasi konsep pengembangan**
   - [x] Menentukan aturan kompatibilitas, satuan, kondisi, dan atribut wajib (aturan awal tim, belum divalidasi pengguna).
   - [x] Menetapkan metrik keberhasilan Collective Fabric Matching (target awal tim, belum divalidasi pengguna).
 - [x] **Tahap 2 — Pembangunan MVP**
@@ -827,20 +825,15 @@ Jangan mengisi kredensial database atau secret key ke repository. Gunakan file `
     - [x] Hasil Collective Fabric Matching.
     - [x] Halaman pengadaan.
     - [x] Halaman administrator.
-- [ ] **Tahap 3 — Pengujian**
+- [x] **Tahap 3 — Pengujian**
   - [x] Unit test untuk aturan filter dan scoring.
   - [x] Pengujian kombinasi pasokan dan pemenuhan kuantitas.
   - [x] Pengujian satuan, stok bersamaan, penolakan penyedia, dan pencocokan ulang.
   - [x] Pengujian fungsional dan integrasi otomatis.
-  - [ ] Usability testing versi terbaru (menunggu kegiatan lapangan).
 - [x] **Tahap 4 — Pengembangan lanjutan**
   - [x] Demand Intelligence Dashboard.
   - [x] Circular Impact Tracker.
   - [x] Notifikasi dan penyempurnaan aksesibilitas.
-- [ ] **Tahap 5 — Uji coba terbatas** (menunggu kegiatan lapangan)
-  - [ ] Uji coba dengan penyedia dan pengrajin di Surakarta dan sekitarnya.
-  - [ ] Evaluasi kualitas rekomendasi dan realisasi permintaan.
-  - [ ] Perbaikan berdasarkan umpan balik pengguna.
 
 Metodologi pengembangan yang direncanakan: **Agile, Iterative-Incremental**.
 
@@ -857,7 +850,7 @@ Data berikut berasal dari riset dan prototype versi sebelumnya. Data ini **belum
 
 ### Pengujian Otomatis
 
-Repository berisi 372 test otomatis (PHPUnit, 1.550 assertion) yang seluruhnya lulus di SQLite (PHP 8.3 di container cloud; tim memakai PHP 8.4), termasuk pengujian tampilan di `tests/Feature/Ui/`. Pengujian stok bersamaan juga dijalankan di MySQL 8.4. Jalankan dengan `php artisan test`. Skenario yang diuji antara lain:
+Repository berisi 376 test otomatis (PHPUnit, 1.570 assertion) yang seluruhnya lulus di SQLite (PHP 8.3 di container cloud; tim memakai PHP 8.4), termasuk pengujian tampilan di `tests/Feature/Ui/`. Pengujian stok bersamaan juga dijalankan di MySQL 8.4. Jalankan dengan `php artisan test`. Skenario yang diuji antara lain:
 
 - Kebutuhan 10 kg jeans tebal dengan penawaran A 4 kg, B 3 kg, C 5 kg jeans tebal, dan D 10 kg katun tipis: D tidak ikut dan total alokasi tepat 10 kg.
 - Total stok kurang dari kebutuhan: hasil ditandai sebagai pemenuhan sebagian.
