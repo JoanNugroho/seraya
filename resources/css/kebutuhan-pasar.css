@@ -281,16 +281,36 @@
 @media (max-width: 59.99rem) {
     .pasar-ringkas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .pasar-angka-utama { grid-column: 1 / -1; padding-right: 0; border-bottom: 1px solid var(--color-garis); }
-    .pasar-angka:nth-child(2) { padding-left: 0; border-left: 0; }
+    .pasar-angka-utama + .pasar-angka { padding-left: 0; border-left: 0; }
     .pasar-dua { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 39.99rem) {
-    .pasar { gap: 2.5rem; }
-    .pasar-ringkas { grid-template-columns: minmax(0, 1fr); }
-    .pasar-angka { padding: 1.25rem 0; border-left: 0; border-bottom: 1px solid var(--color-garis); }
-    .pasar-angka:last-child { border-bottom: 0; }
-    .pasar-angka-utama .pasar-besar { font-size: 3.5rem; }
+    .pasar { gap: 2.25rem; }
+    .pasar-catatan { margin-top: -0.5rem; font-size: 0.875rem; }
+
+    /* Ringkasan ponsel: angka utama selebar layar (angka kiri, keterangan kanan), dua angka lain berdampingan */
+    .pasar-ringkas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pasar-angka { padding: 1rem 0 1.25rem 1rem; }
+    .pasar-angka-utama + .pasar-angka { padding-left: 0; padding-right: 1rem; }
+    .pasar-angka-utama {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: 0.25rem 1rem;
+        padding: 1rem 0;
+    }
+    .pasar-angka-utama .pasar-label { grid-column: 1 / -1; }
+    .pasar-angka-utama .pasar-besar { font-size: 3.5rem; margin-top: 0; }
+    .pasar-angka-utama .pasar-ket { max-width: none; }
+    .pasar-besar { font-size: 2.5rem; }
+    .pasar-satuan-besar { font-size: 1.5rem; margin-top: 0.25rem; }
+    .pasar-label,
+    .pasar-angka .pasar-ket { font-size: 0.875rem; }
+    .pasar-dari { font-size: 1rem; }
+
+    .pasar-kepala { margin-bottom: 0.5rem; }
+    .pasar :is(h2, h3) { font-size: 1.375rem; }
+    .pasar-legenda { font-size: 0.875rem; }
 
     .pasar-tabel thead {
         position: absolute;
@@ -317,6 +337,14 @@
     .pasar-tabel td:nth-child(4) { grid-row: 1; grid-column: 2; align-self: center; }
     .pasar-tabel td:nth-child(4)::before { content: "baru "; color: var(--color-abu); font-size: 0.9375rem; }
     .pasar-tabel td:nth-child(5) { grid-column: 1 / -1; }
+    .pasar-tabel tbody tr:last-child { border-bottom: 0; padding-bottom: 0; }
+    .pasar-tabel tbody tr:hover { background: none; }
+
+    .pasar-dua { gap: 2.25rem; padding-top: 1.75rem; }
+    .pasar-peringkat li { grid-template-columns: 1.5rem minmax(0, 1fr) auto; }
+
+    .pasar-pita { margin-bottom: 0.75rem; }
+    .pasar-status > div { padding: 0.375rem 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
