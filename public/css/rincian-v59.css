@@ -1,0 +1,173 @@
+/* Dashboard admin SERAYA. Gunakan lapisan tipografi yang sama dengan label-admin-v41. */
+@layer huruf-admin {
+    body.dasbor .db .buku-admin #rincian.rincian-v59 {
+        --isi: "Plus Jakarta Sans", Figtree, sans-serif;
+        --judul: "Bricolage Admin", "Bricolage Grotesque", sans-serif;
+    }
+    body.dasbor .db .buku-admin #rincian.rincian-v59 :is(h2,h3,.progress,.donut strong,.legend b,summary>span:first-of-type) {
+        font-family:var(--judul) !important;
+        font-weight:700 !important;
+    }
+    body.dasbor .db .buku-admin #rincian.rincian-v59 summary>span:first-of-type {
+        font-size:inherit !important;
+        line-height:inherit !important;
+        letter-spacing:inherit !important;
+    }
+    body.dasbor .db .buku-admin #rincian.rincian-v59 h2 {
+        font-size:clamp(22px,1.9vw,26px) !important;
+        line-height:1.25 !important;
+    }
+    @media (max-width:680px) {
+        body.dasbor .db .buku-admin #rincian.rincian-v59 h2 {font-size:21px !important}
+    }
+}
+
+body.dasbor .db .buku-ringkas #rincian.rincian-v59 {
+    --ink:#163f4b;
+    --line:#b6d2d1;
+    --stripe:repeating-linear-gradient(55deg,#ffffff13 0 1px,transparent 1px 3px);
+    --gap:clamp(22px,2.4vw,34px);
+    padding:0;
+    margin:0;
+    order:0;
+    color:var(--ink);
+    text-align:left;
+    font:500 16px/1.5 var(--isi);
+    border:1px solid #cddfdf;
+    border-radius:22px;
+    box-shadow:0 5px 20px #1f545f06;
+}
+#rincian.rincian-v59 summary{outline:none;display:flex;align-items:center;gap:15px;cursor:pointer;list-style:none;position:relative;border-radius:22px;isolation:isolate;padding:19px 30px;color:white;background:var(--stripe),linear-gradient(90deg,#0a394330 50%,transparent 50%),linear-gradient(#0a394326 50%,transparent 50%),#235f6b;background-size:auto,28px 28px,28px 28px,auto;font:700 clamp(24px,2.2vw,30px)/1.18 var(--judul);letter-spacing:-.025em}
+#rincian.rincian-v59 summary::-webkit-details-marker{display:none}
+#rincian.rincian-v59 summary:before, #rincian.rincian-v59 .cloth:before{content:"";position:absolute;inset:7px;border:1px dashed #c6e2dfbd;border-radius:16px;pointer-events:none}
+#rincian.rincian-v59[open] summary{border-radius:22px 22px 0 0}
+#rincian.rincian-v59[open] summary:before{border-radius:16px 16px 2px 2px}
+#rincian.rincian-v59 svg{stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#rincian.rincian-v59 summary .thread{position:absolute;pointer-events:none;width:22%;right:17%;height:80%;z-index:-1;opacity:.94}
+#rincian.rincian-v59 summary .clip{width:26px;height:26px;color:#d5f4ef}
+#rincian.rincian-v59 .toggle{margin-left:auto;font:700 15px/1.4 var(--isi);letter-spacing:0;display:flex;align-items:center;gap:9px;padding:7px 14px;border-radius:99px;background:#ffffff12;border:1px solid #ffffff52;transition:background .2s}
+#rincian.rincian-v59 summary:hover .toggle{background:#ffffff2e}
+#rincian.rincian-v59[open] .toggle svg{transform:rotate(180deg)}
+#rincian.rincian-v59[open] .open, #rincian.rincian-v59:not([open]) .close{display:none}
+#rincian.rincian-v59 .panels{display:grid;grid-template-columns:1fr 1fr;padding:27px 0 30px}
+#rincian.rincian-v59 section{padding-inline:var(--gap);min-width:0;display:flex;flex-direction:column}
+#rincian.rincian-v59 section+section{border-left:1px dashed var(--line)}
+#rincian.rincian-v59 h2, #rincian.rincian-v59 h3, #rincian.rincian-v59 p{margin:0}
+#rincian.rincian-v59 h2{color:var(--ink);font:700 clamp(22px,1.9vw,26px)/1.25 var(--judul);letter-spacing:-.028em}
+#rincian.rincian-v59 .category, #rincian.rincian-v59 .requests{flex:1;display:grid;align-items:center;gap:clamp(16px,2.3vw,34px);margin-top:20px}
+#rincian.rincian-v59 .category{grid-template-columns:46% 1fr}
+#rincian.rincian-v59 .cloth{position:relative;isolation:isolate;background:linear-gradient(90deg,#6a99ac13 50%,transparent 50%),linear-gradient(#6a99ac13 50%,transparent 50%),#edf4f8;background-size:22px 22px;border-radius:16px;overflow:hidden;height:100%;max-height:208px;min-height:184px;display:grid;place-items:center}
+#rincian.rincian-v59 .cloth:before{border-color:#7fa7b5;border-radius:11px}
+#rincian.rincian-v59 .cloth svg{height:auto;position:absolute;width:100%;z-index:-1}
+#rincian.rincian-v59 .cloth img{position:absolute;width:93%;height:91%;object-fit:contain;filter:drop-shadow(0 6px 4px #18384736);transform:translateY(5%) rotate(-5deg);transition:transform .34s ease}
+#rincian.rincian-v59 .category:hover img{transform:translateY(2%) rotate(-1deg) scale(1.04)}
+#rincian.rincian-v59 h3{font:700 clamp(25px,2.25vw,32px)/1.15 var(--judul);color:#183e59;letter-spacing:-.033em}
+#rincian.rincian-v59 p{color:#42616d;margin:8px 0 9px;font-size:clamp(14px,1.25vw,17px)}
+#rincian.rincian-v59 b{color:var(--ink)}
+#rincian.rincian-v59 .progress{display:flex;align-items:center;gap:13px;font:700 18px var(--judul);color:#1f5a69}
+#rincian.rincian-v59 .progress span{height:12px;flex:1;border-radius:4px;overflow:hidden;background:#e3efef}
+#rincian.rincian-v59 .progress span:before{content:"";display:block;width:var(--isi-bar);height:100%;background:var(--stripe),repeating-linear-gradient(-50deg,#fff1 0 2px,transparent 2px 4px),#276679}
+#rincian.rincian-v59 a{align-self:flex-start;display:inline-flex;align-items:center;gap:11px;font:bold 15px var(--isi);border-radius:99px;background:#eaf5f4;color:#1a5563;padding:10px 17px;text-decoration:none;margin-top:23px;transition:background .2s,color .2s}
+#rincian.rincian-v59 a:hover{background:#205665;color:white}
+#rincian.rincian-v59 .requests{grid-template-columns:37% 1fr;gap:clamp(18px,2.6vw,40px)}
+#rincian.rincian-v59 .donut{position:relative;display:grid;place-items:center;text-align:center}
+#rincian.rincian-v59 .donut svg{height:auto;width:100%;max-width:212px;transition:opacity .2s}
+#rincian.rincian-v59 .donut div{position:absolute;display:grid;justify-items:center;gap:4px;width:64%}
+#rincian.rincian-v59 .donut strong{letter-spacing:-.04em;font:700 clamp(32px,3.1vw,46px)/1 var(--judul)}
+#rincian.rincian-v59 .donut span{font-size:clamp(12px,1.08vw,15px);line-height:1.25;color:#42616d}
+#rincian.rincian-v59 .donut.active strong{font-size:clamp(24px,2.25vw,32px)}
+#rincian.rincian-v59 .legend{display:grid;gap:3px}
+#rincian.rincian-v59 button{width:100%;border:0;background:none;padding:8px 13px;display:flex;align-items:center;gap:12px;font:inherit;color:inherit;font-size:clamp(14px,1.22vw,17px);border-radius:9px;cursor:pointer;text-align:left;min-height:40px;transition:background .18s}
+#rincian.rincian-v59 button i{background:var(--c);width:13px;height:13px;border-radius:4px;flex:none}
+#rincian.rincian-v59 button b{margin-left:auto;font:700 19px var(--judul)}
+#rincian.rincian-v59 button.has{color:#1b625f;background:#e5f4f1;font-weight:700}
+#rincian.rincian-v59 button.hover{background:#eff6f6;outline:1px dashed #5c9497;outline-offset:-3px}
+#rincian.rincian-v59 button.has.hover{background:#d6efeb}
+#rincian.rincian-v59 :focus-visible{outline:3px solid #d98235;outline-offset:3px}
+@media(max-width:1070px){
+    #rincian.rincian-v59 summary .thread{width:20%;right:19%}
+    #rincian.rincian-v59 .requests{gap:13px}
+    #rincian.rincian-v59 button{padding:8px;gap:8px}
+}
+@media(max-width:960px){
+    #rincian.rincian-v59 .panels{grid-template-columns:1fr;padding:0 var(--gap)}
+    #rincian.rincian-v59 section{padding:23px 0}
+    #rincian.rincian-v59 section+section{border:0;border-top:1px dashed var(--line)}
+    #rincian.rincian-v59 .category, #rincian.rincian-v59 .requests{margin-top:16px;gap:5%;grid-template-columns:42% 1fr}
+    #rincian.rincian-v59 summary .thread{display:none}
+    #rincian.rincian-v59 .cloth{height:clamp(175px,26vw,208px)}
+    #rincian.rincian-v59 button, #rincian.rincian-v59 p{font-size:16px}
+    #rincian.rincian-v59 .donut span{font-size:14px}
+}
+@media(max-width:680px){
+    #rincian.rincian-v59 summary{padding:18px 19px;gap:10px;font-size:21px}
+    #rincian.rincian-v59 .toggle{border:none;padding:6px}
+    #rincian.rincian-v59 .toggle span{display:none}
+    #rincian.rincian-v59 summary .clip{width:21px;height:21px}
+    #rincian.rincian-v59 .category, #rincian.rincian-v59 .requests{gap:14px}
+    #rincian.rincian-v59 .panels{padding:0 18px}
+    #rincian.rincian-v59 h2{font-size:21px}
+    #rincian.rincian-v59 h3{font-size:clamp(19px,5vw,25px)}
+    #rincian.rincian-v59 p{font-size:14px;line-height:1.5}
+    #rincian.rincian-v59 .progress{font-size:15px;gap:9px}
+    #rincian.rincian-v59 .progress span{height:9px}
+    #rincian.rincian-v59 a{padding:9px 13px;gap:7px;font-size:13px;margin-top:16px}
+    #rincian.rincian-v59 .cloth{height:100%;min-height:154px;max-height:166px}
+    #rincian.rincian-v59 .cloth img{width:98%}
+    #rincian.rincian-v59 .requests{grid-template-columns:37% 1fr;gap:10px}
+    #rincian.rincian-v59 button{padding:7px;gap:7px;font-size:clamp(12px,3.1vw,15px);min-height:36px}
+    #rincian.rincian-v59 button b{font-size:16px}
+    #rincian.rincian-v59 button i{width:10px;height:10px;border-radius:3px}
+    #rincian.rincian-v59 .donut span{font-size:clamp(10px,2.7vw,14px)}
+    #rincian.rincian-v59 .donut strong{font-size:29px}
+    #rincian.rincian-v59 .donut.active strong{font-size:21px}
+    #rincian.rincian-v59 .legend{gap:2px}
+}
+@media(max-width:375px){
+    #rincian.rincian-v59 summary .clip{display:none}
+    #rincian.rincian-v59 .panels{padding:0 15px}
+    #rincian.rincian-v59 .requests{grid-template-columns:1fr}
+    #rincian.rincian-v59 .donut svg{max-width:135px}
+    #rincian.rincian-v59 button{font-size:14px}
+    #rincian.rincian-v59 a{padding:9px 11px}
+    #rincian.rincian-v59 .category{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){#rincian.rincian-v59 *{transition:none!important}}
+
+#rincian.rincian-v59 .donut .redup{opacity:.24}
+#rincian.rincian-v59 .donut circle{transition:opacity .18s}
+#rincian.rincian-v59 .legend button:disabled{cursor:default;opacity:1}
+#rincian.rincian-v59 .legend:has(.hover) button:not(.hover){background:none;color:var(--ink);font-weight:500}
+#rincian.rincian-v59 .copy, #rincian.rincian-v59 h3, #rincian.rincian-v59 .legend, #rincian.rincian-v59 .donut div{min-width:0;overflow-wrap:anywhere}
+#rincian.rincian-v59 .cloth img:not([src*="denim-v58"]){border-radius:12px;width:84%;height:80%;object-fit:cover;transform:rotate(-4deg)}
+#rincian.rincian-v59 .kosong{margin-block:auto;padding-block:1rem}
+#rincian.rincian-v59 .banyak .category{flex:none;grid-template-columns:75px minmax(0,1fr);gap:18px;margin-top:14px}
+#rincian.rincian-v59 .banyak .cloth{min-height:0;height:68px;border-radius:10px}
+#rincian.rincian-v59 .banyak .cloth:before{inset:3px;border-radius:7px}
+#rincian.rincian-v59 .banyak .cloth svg{display:none}
+#rincian.rincian-v59 .banyak h3{font-size:19px}
+#rincian.rincian-v59 .banyak p{font-size:14px;margin:3px 0}
+#rincian.rincian-v59 .banyak .progress{font-size:15px}
+#rincian.rincian-v59 .banyak .progress span{height:8px}
+#rincian.rincian-v59 .legend{align-content:center}
+#rincian.rincian-v59 .panels:has(.banyak) .requests{flex:none}
+@media (max-width:450px){
+    #rincian.rincian-v59 .banyak .category{grid-template-columns:56px minmax(0,1fr);gap:11px}
+    #rincian.rincian-v59 .banyak .cloth{height:56px}
+}
+@media (min-width:376px) and (max-width:430px) {
+    #rincian.rincian-v59 .category{gap:12px;grid-template-columns:41% minmax(0,1fr)}
+    #rincian.rincian-v59 .copy p{font-size:13px}
+}
+/* Imbangi tinggi daftar saat ada empat atau lima kategori. */
+@media (min-width:961px) {
+    #rincian.rincian-v59 .panels:has(.category:nth-of-type(4)) .requests {
+        grid-template-columns:1fr;
+        justify-items:center;
+        gap:14px;
+        flex:1;
+    }
+    #rincian.rincian-v59 .panels:has(.category:nth-of-type(4)) .donut{width:172px}
+    #rincian.rincian-v59 .panels:has(.category:nth-of-type(5)) .donut{width:205px}
+    #rincian.rincian-v59 .panels:has(.category:nth-of-type(4)) .legend{width:min(100%,26rem)}
+}

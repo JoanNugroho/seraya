@@ -1,5 +1,8 @@
+@fonts
 <link rel="stylesheet" href="{{ asset('css/studio-v25.css') }}">
 <link rel="stylesheet" href="{{ asset('css/label-admin-v41.css') }}">
+<link rel="stylesheet" href="{{ asset('css/rincian-v59.css') }}">
+<script defer src="{{ asset('js/rincian-v59.js') }}"></script>
 <header class="kepala-admin">
     <div>
         <p class="cap-peran"><b>Administrator</b> <time datetime="{{ today()->toDateString() }}">{{ $tanggal }}</time></p>
@@ -59,13 +62,14 @@
         @include('dashboard.material')
         <p><span>{{ $summary['penawaran_aktif'] }}</span> material tersedia di katalog</p>
     </div>
-    <details open class="db-details analisis-admin" id="rincian">
+    <details open class="db-details analisis-admin rincian-v59" id="rincian">
         <summary>
-            <x-ikon nama="clipboard" />
+            <svg class="clip" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="17" rx="2"/><rect x="8.5" y="2" width="7" height="5" rx="1.5" fill="#205665"/><path d="M9 12h6m-6 4h4"/></svg>
             <span>Rincian kebutuhan dan pengadaan</span>
-            <span class="lipat"> <x-ikon nama="panah" /></span>
+            <svg class="thread" viewBox="0 0 284 54" aria-hidden="true"><path d="M0 35c34-15 58 14 98 6 48-10 15-42-2-19-13 17 59 46 135-1" stroke="#ffda9a" stroke-width="1.7" stroke-dasharray="5 5"/><path fill="#daeeeb" stroke="none" fill-rule="evenodd" d="M232 18 278 2l-43 22c-7 4-11-3-3-6m1 2c-4 2-3 4 1 2l8-4z"/><path fill="#ffc16c" stroke="none" d="M186 1q0 10 10 11-10 1-10 12-1-11-11-12 10-1 11-11M170 16q0 6 6 6-6 1-6 7-1-6-7-7 6 0 7-6"/></svg>
+            <span class="toggle"><span class="close">Ringkas</span><span class="open">Tampilkan</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
         </summary>
-        <div class="db-breakdown">@yield('more')</div>
+        <div class="panels">@yield('more')</div>
     </details>
 </div>
 
@@ -130,19 +134,6 @@ body.dasbor .db .kepala-admin h1 {font-size:clamp(1.8rem,3.35vw,3rem);line-heigh
 .db .buku-admin .rak-admin .db-gallery {margin:0 0 1rem}
 .db .buku-admin .daftar-admin .peran-admin {margin-bottom:.5rem;gap:.35rem;flex-wrap:wrap}
 .db .buku-admin .daftar-admin .db-row:last-of-type {margin-bottom:1rem}
-body.dasbor .db .buku-admin #rincian {padding:0;margin:0;order:0;border-color:#d0e1df}
-.db .buku-admin #rincian summary {
-    background:#e2f1ef;color:#184e57;outline:none;border-radius:0;
-    padding:.85rem var(--ruang);font-size:1.19rem;
-}
-.db .buku-admin #rincian summary:hover {background:#d3eae7}
-.db .buku-admin #rincian summary:focus-visible {outline:2px solid #196861;outline-offset:-4px}
-.db .buku-admin #rincian summary :is(svg,.lipat) {color:#196065}
-.db .buku-admin #rincian .db-breakdown {padding:1rem var(--ruang);gap:1.25rem;border:0;grid-template-columns:minmax(0,1fr)}
-.db #rincian .db-breakdown section+section {border:0;padding:0}
-.db #rincian .db-heading {margin:0 0 .45rem}
-.db #rincian .db-category {font-size:.94rem;padding:.45rem 0}
-.db #rincian .db-progress {margin:.3rem 0;font-size:.92rem}
 @media(min-width:40rem) {
     .db .buku-admin.buku-ringkas .arus-admin {grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
     .db .buku-admin .arus-admin .jumlah-admin {flex-direction:column;align-items:flex-start;justify-content:center;gap:.75rem}
@@ -152,15 +143,12 @@ body.dasbor .db .buku-admin #rincian {padding:0;margin:0;order:0;border-color:#d
 }
 @media(min-width:64rem) {
     .db .buku-admin.buku-ringkas {grid-template-columns:minmax(0,1.28fr) minmax(0,1fr)}
-    .db .buku-admin #rincian .db-breakdown {grid-template-columns:minmax(0,1.28fr) minmax(0,1fr)}
-    .db #rincian .db-breakdown section+section {border-left:1px dashed #c0d6d5;padding-left:var(--ruang)}
 
 }
 @media(max-width:39.99rem) {
     .db .buku-admin.buku-ringkas .arus-admin {padding:1.25rem;gap:.6rem}
     .db .buku-admin .arus-admin .minggu-admin span {font-size:.8rem}
     .db .buku-admin .arus-admin h2 {font-size:1.06rem}
-    .db .buku-admin #rincian .lipat::before {content:none}
 }
 @media(min-width:40rem) {
     .db .buku-admin.buku-ringkas .daftar-admin a.db-row {grid-template-columns:minmax(0,1fr) auto auto 1rem}
@@ -169,7 +157,6 @@ body.dasbor .db .buku-admin #rincian {padding:0;margin:0;order:0;border-color:#d
     .db .buku-admin .daftar-admin .db-person b {display:grid}
 }
 @media(min-width:40rem) and (max-width:63.99rem) {
-    .db .buku-admin #rincian .db-breakdown {grid-template-columns:repeat(2,minmax(0,1fr))}
     body.dasbor .db .buku-admin .rak-admin .db-cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 }
 @media(max-width:39.99rem) {
