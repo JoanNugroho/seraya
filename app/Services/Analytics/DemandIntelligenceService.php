@@ -5,12 +5,12 @@ namespace App\Services\Analytics;
 use App\Enums\NeedStatus;
 use App\Enums\OfferStatus;
 use App\Enums\ProcurementStatus;
+use App\Enums\ProviderItemStatus;
 use App\Enums\Unit;
 use App\Models\MaterialNeed;
 use App\Models\MaterialOffer;
 use App\Models\ProcurementRequest;
 use App\Models\User;
-use App\Services\Procurement\ProcurementService;
 
 /**
  * Ringkasan permintaan material dari data SERAYA sendiri (bukan prediksi pasar).
@@ -22,11 +22,9 @@ class DemandIntelligenceService
 
     private const ACTIVE = [ProcurementStatus::Pending, ProcurementStatus::PartiallyAccepted];
 
-    public function __construct(private readonly ProcurementService $procurement) {}
-
     /**
      * @return array{
-     *     per_kategori: list<array{kategori: string, terbuka: int, jumlah: array<string, float>, baru: int, punya_stok?: bool}>,
+     *     per_kategori: list<array{kategori: string, terbuka: int, jumlah: array<string, float>, baru: int, disetujui?: array<string, float>, menunggu?: array<string, float>, sisa?: array<string, float>, punya_stok?: bool}>,
      *     belum_terpenuhi: array{jumlah: int, sisa: array<string, float>},
      *     paling_dicari: list<array{kategori: string, jumlah: int}>,
      *     permintaan_per_status: array<string, int>,
@@ -36,7 +34,18 @@ class DemandIntelligenceService
     public function summary(?User $provider = null, int $days = 90): array
     {
         $since = now()->subDays($days);
-        $needs = MaterialNeed::query()->with('category:id,name')->get();
+        // Hitung jumlah per permintaan sekaligus agar tidak membaca item satu per satu.
+        $needs = MaterialNeed::query()->with([
+            'category:id,name',
+            'procurementRequests' => fn ($q) => $q
+                ->whereIn('status', [...self::ACTIVE, ProcurementStatus::Accepted])
+                ->withSum(['items as disetujui' => fn ($items) => $items
+                    ->where('provider_status', ProviderItemStatus::Accepted)], 'requested_quantity')
+                ->withSum(['items as menunggu' => fn ($items) => $items
+                    ->where('provider_status', ProviderItemStatus::Pending)], 'requested_quantity'),
+        ])->get();
+
+        $belum = ['jumlah' => 0, 'sisa' => []];
 
         $rows = [];
         foreach ($needs as $need) {
@@ -44,7 +53,27 @@ class DemandIntelligenceService
             $rows[$nama] ??= ['kategori' => $nama, 'terbuka' => 0, 'jumlah' => [], 'baru' => 0, 'category_id' => $need->category_id];
             if ($need->status === NeedStatus::Open) {
                 $rows[$nama]['terbuka']++;
-                $this->tambah($rows[$nama]['jumlah'], $need->unit, (float) $need->required_quantity);
+                $awal = (float) $need->required_quantity;
+                $this->tambah($rows[$nama]['jumlah'], $need->unit, $awal);
+
+                // Seperti ProcurementService::remainingQuantity, bagian yang sedang
+                // menunggu respons belum bisa dicari lagi. Pisahkan dari persetujuan.
+                $selesai = $need->procurementRequests->contains('status', ProcurementStatus::Accepted);
+                $aktif = $need->procurementRequests->first();
+                $disetujui = $selesai ? $awal : min($awal, (float) $aktif?->disetujui);
+                $menunggu = $selesai ? 0.0 : min($awal - $disetujui, (float) $aktif?->menunggu);
+                $sisa = max(0.0, round($awal - $disetujui - $menunggu, 2));
+                if (! $selesai) {
+                    $belum['jumlah']++;
+                    $this->tambah($belum['sisa'], $need->unit, $sisa);
+                }
+
+                if (! $provider) {
+                    foreach (['disetujui' => $disetujui, 'menunggu' => $menunggu, 'sisa' => $sisa] as $key => $nilai) {
+                        $rows[$nama][$key] ??= [];
+                        $this->tambah($rows[$nama][$key], $need->unit, $nilai);
+                    }
+                }
             }
             if ($need->created_at >= $since) {
                 $rows[$nama]['baru']++;
@@ -73,31 +102,11 @@ class DemandIntelligenceService
 
         return [
             'per_kategori' => $perKategori,
-            'belum_terpenuhi' => $this->belumTerpenuhi(),
+            'belum_terpenuhi' => $belum,
             'paling_dicari' => $palingDicari,
             'permintaan_per_status' => $this->permintaanPerStatus($since),
             'hari' => $days,
         ];
-    }
-
-    /** @return array{jumlah: int, sisa: array<string, float>} */
-    private function belumTerpenuhi(): array
-    {
-        $needs = MaterialNeed::query()
-            ->where('status', NeedStatus::Open)
-            ->whereDoesntHave('procurementRequests', fn ($q) => $q->where('status', ProcurementStatus::Accepted))
-            ->with(['procurementRequests' => fn ($q) => $q->whereIn('status', self::ACTIVE)->with('need')])
-            ->get();
-
-        $sisa = [];
-        foreach ($needs as $need) {
-            $aktif = $need->procurementRequests->first();
-            $this->tambah($sisa, $need->unit, $aktif
-                ? $this->procurement->remainingQuantity($aktif)
-                : (float) $need->required_quantity);
-        }
-
-        return ['jumlah' => $needs->count(), 'sisa' => $sisa];
     }
 
     /** @return array<string, int> */

@@ -59,12 +59,19 @@
             </thead>
             <tbody>
                 @foreach ($ringkasan['terbaru'] as $r)
-                    @php $nama = $r->item->offer?->title ?? 'Material'; @endphp
+                    @php
+                        $penyedia = $r->item->provider;
+                        $offer = $r->item->offer;
+                        $nama = $offer?->title ?? 'Material';
+                        if ($offer && $penyedia && str_ends_with($penyedia->email, '@contoh.seraya.test')) {
+                            $nama = App\Support\TampilanPenyedia::material($offer, $penyedia)->judul;
+                        }
+                    @endphp
                     <tr>
                         <th scope="row">
-                            <div class="item"><span class="sampel"><img alt="" loading="lazy" src="{{ $contohKain($nama) }}"></span><span>{{ $nama }}</span></div>
+                            <div class="item"><span class="mini"><img alt="" loading="lazy" src="{{ $contohKain($nama) }}"></span><span>{{ $nama }}</span></div>
                         </th>
-                        <td data-label="Penyedia">{{ $r->item->provider->name }}</td>
+                        <td data-label="Penyedia">{{ $penyedia ? App\Support\TampilanPenyedia::nama($penyedia) : '—' }}</td>
                         <td data-label="Diterima">{{ $fmt($r->quantity_received) }} {{ $r->unit->label() }}</td>
                         <td data-label="Dimanfaatkan kembali">{{ $fmt($r->quantity_reused) }} {{ $r->unit->label() }}</td>
                         <td data-label="Dikonfirmasi"><time datetime="{{ $r->confirmed_at->toDateString() }}">{{ $r->confirmed_at->locale('id')->isoFormat('D MMM YYYY') }}</time></td>

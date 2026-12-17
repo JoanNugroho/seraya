@@ -1,8 +1,11 @@
 @php
     $fmt = fn ($v) => rtrim(rtrim(number_format((float) $v, 2, ',', '.'), '0'), ',');
     $hari = $demand['hari'];
-    $contohKain = static function ($nama) {
+    $contohKain = static function ($nama) use ($untukPenyedia) {
         $nama = mb_strtolower($nama);
+        if (! $untukPenyedia && (str_contains($nama, 'denim') || str_contains($nama, 'jeans'))) {
+            return asset('images/dashboard/denim-v58.webp');
+        }
         $pola = ['denim' => 'kain-1', 'jeans' => 'kain-1', 'katun' => 'kain-3',
             'kanvas' => 'jenis-2', 'linen' => 'jenis-3', 'flanel' => 'jenis-1'];
         foreach ($pola as $kata => $gambar) {
@@ -14,6 +17,9 @@
     };
 @endphp
 <link rel="stylesheet" href="{{ asset('css/analitik-v56.css') }}">
+@unless ($untukPenyedia)
+    <link rel="stylesheet" href="{{ asset('css/analitik-v58.css') }}">
+@endunless
 <script defer src="{{ asset('js/analitik-v56.js') }}"></script>
 <div class="laporan" data-analitik>
     <div class="atas">
@@ -24,7 +30,7 @@
     <div class="mast">
         <div>
             @include('dashboard.judul', ['judul' => $untukPenyedia ? 'Kebutuhan pasar' : 'Analitik', 'denganBenang' => true])
-            <p>{{ $untukPenyedia ? 'Temukan kebutuhan pengrajin yang sesuai dengan stokmu.' : 'Pantau kebutuhan kain dan pemanfaatannya di SERAYA.' }}</p>
+            <p>{{ $untukPenyedia ? 'Temukan kebutuhan pengrajin yang sesuai dengan stokmu.' : 'Pantau kebutuhan kain, status pengadaan, dan pemanfaatan material.' }}</p>
         </div>
         @if ($untukPenyedia)
             <x-aksi-kain :href="route('provider.offers.create')"><span aria-hidden="true">＋</span> Tambah material</x-aksi-kain>
@@ -40,7 +46,7 @@
         @endif
     </div>
     <section id="bagian-permintaan" class="isi-laporan" aria-label="Permintaan material">
-        @include('analytics._pasar')
+        @include($untukPenyedia ? 'analytics._pasar' : 'analytics._permintaan-admin')
     </section>
     @unless ($untukPenyedia)
         <section id="bagian-dampak" class="isi-laporan" aria-label="Dampak">
