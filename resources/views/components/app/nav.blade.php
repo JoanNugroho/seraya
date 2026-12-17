@@ -2,7 +2,7 @@
     Menu aplikasi sesuai peran. Dipakai di header desktop dan panel menu ponsel.
     Menu aktif ditandai aria-current="page" (bukan hanya warna).
 --}}
-@props(['ponsel' => false])
+@props(['ponsel' => false, 'studio' => false])
 
 @php
     use App\Enums\UserRole;
@@ -46,7 +46,7 @@
                    'text-[17px]' => ! $ponsel,
                    'text-lg' => $ponsel,
                ])>
-                @if (request()->routeIs('buyer.*', 'provider.*', 'admin.*', 'marketplace.*'))
+                @if ($studio)
                     <x-ikon :nama="$icons[$route]" ukuran="size-4" />
                 @endif
                 {{ $label }}

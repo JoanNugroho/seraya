@@ -12,6 +12,8 @@
         <script>document.documentElement.classList.add('js');</script>
 
         @php($dasbor = request()->routeIs('admin.dashboard', 'provider.dashboard', 'buyer.dashboard'))
+        @php($profil = request()->routeIs('profile.edit'))
+        @php($studio = $profil || request()->routeIs('buyer.*', 'provider.*', 'admin.*', 'marketplace.*'))
         @unless ($dasbor)
             @fonts
             {{-- Cabinet Grotesk (Fontshare, lisensi gratis ITF) untuk header, sama seperti landing --}}
@@ -24,6 +26,9 @@
         @auth
             <link rel="stylesheet" href="{{ asset('css/rak-v23.css') }}">
             <link rel="stylesheet" href="{{ asset('css/menu-v29.css') }}">
+            @if ($profil)
+                <link rel="stylesheet" href="{{ asset('css/profil.css') }}">
+            @endif
             @if ($dasbor)
                 <link rel="stylesheet" href="{{ asset('css/kartu-v27.css') }}">
             @else
@@ -31,7 +36,7 @@
             @endif
         @endauth
     </head>
-    <body data-seraya="v15" data-peran="{{ auth()->user()?->role->value }}" @class(['flex min-h-dvh flex-col', 'dasbor' => $dasbor, 'db-page' => request()->routeIs('buyer.*', 'provider.*', 'admin.*', 'marketplace.*'), 'koleksi' => request()->routeIs('admin.categories.*', 'admin.users.*', 'admin.reports.*', 'marketplace.*', 'buyer.needs.*', 'buyer.procurement.*', 'buyer.matching.*', 'provider.offers.*', 'provider.requests.*'), 'ruang' => request()->routeIs('buyer.*', 'provider.*')])>
+    <body data-seraya="v15" data-peran="{{ auth()->user()?->role->value }}" @class(['flex min-h-dvh flex-col', 'dasbor' => $dasbor, 'db-page' => $studio, 'koleksi' => request()->routeIs('admin.categories.*', 'admin.users.*', 'admin.reports.*', 'marketplace.*', 'buyer.needs.*', 'buyer.procurement.*', 'buyer.matching.*', 'provider.offers.*', 'provider.requests.*'), 'ruang' => request()->routeIs('buyer.*', 'provider.*')])>
         <a href="#konten" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-semibold">Langsung ke konten</a>
 
         @auth
@@ -47,7 +52,7 @@
 
                 @auth
                     <nav aria-label="Menu aplikasi" class="hidden flex-1 lg:block">
-                        <x-app.nav />
+                        <x-app.nav :studio="$studio" />
                     </nav>
 
                     <div class="ml-auto hidden items-center gap-2 lg:flex">
@@ -56,10 +61,9 @@
                             {!! $lonceng !!}
                             @if ($belumDibaca > 0)<span aria-hidden="true" class="absolute top-1 right-0.5 min-w-5 rounded-full bg-merah-tombol px-1 text-center text-xs leading-5 font-bold text-white">{{ $belumDibaca > 99 ? '99+' : $belumDibaca }}</span>@endif
                         </a>
-                        @php($avatar = request()->routeIs('buyer.*', 'provider.*', 'admin.*', 'marketplace.*'))
-                        <a href="{{ route('profile.edit') }}" @if ($avatar) aria-label="Profil {{ auth()->user()->name }}, {{ auth()->user()->role->label() }}" @endif @if (request()->routeIs('profile.*')) aria-current="page" @endif
+                        <a href="{{ route('profile.edit') }}" @if ($studio) aria-label="Profil {{ auth()->user()->name }}, {{ auth()->user()->role->label() }}" @endif @if ($profil) aria-current="page" @endif
                            class="nav-app flex min-h-12 flex-col justify-center rounded-2xl px-2 xl:px-4 text-right leading-tight no-underline">
-                            @if ($avatar)
+                            @if ($studio)
                                 <span class="db-avatar" title="{{ auth()->user()->name }}">{{ mb_strtoupper(mb_substr(preg_replace('/^Data contoh – /u', '', auth()->user()->name),0,1)) }}</span>
                             @else
                             <span class="max-w-32 xl:max-w-64 truncate text-base font-bold text-tinta">{{ auth()->user()->name }}</span>
@@ -94,7 +98,7 @@
             @auth
                 <div id="menu-ponsel" hidden class="border-t border-garis bg-white lg:hidden">
                     <nav aria-label="Menu aplikasi" class="mx-auto w-[min(1180px,100%-32px)] py-3 font-nav">
-                        <x-app.nav ponsel />
+                        <x-app.nav ponsel :studio="$studio" />
                         <a href="{{ route('notifications.index') }}" aria-label="{{ $labelLonceng }}" @if (request()->routeIs('notifications.*')) aria-current="page" @endif
                            class="nav-app mt-1 flex min-h-12 items-center gap-3 rounded-full px-4 text-lg font-bold no-underline">
                             {!! $lonceng !!}
@@ -102,7 +106,7 @@
                             @if ($belumDibaca > 0)<span aria-hidden="true" class="min-w-6 rounded-full bg-merah-tombol px-1.5 text-center text-sm leading-6 font-bold text-white">{{ $belumDibaca > 99 ? '99+' : $belumDibaca }}</span>@endif
                         </a>
                         <div class="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-garis pt-3">
-                            <a href="{{ route('profile.edit') }}" class="flex min-h-12 flex-col justify-center no-underline">
+                            <a href="{{ route('profile.edit') }}" @if ($profil) aria-current="page" @endif class="flex min-h-12 flex-col justify-center no-underline">
                                 <span class="font-bold text-tinta">{{ auth()->user()->name }}</span>
                                 <span class="font-sans text-sm text-abu">{{ auth()->user()->role->label() }} · Profil</span>
                             </a>

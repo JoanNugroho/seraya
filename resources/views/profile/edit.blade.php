@@ -3,34 +3,61 @@
 @section('title', 'Profil')
 
 @section('content')
-    <x-page-header judul="Profil" deskripsi="Data ini dipakai untuk pencocokan lokasi dan kontak serah terima." />
+    @php
+        $pengrajin = $user->isRole(\App\Enums\UserRole::Buyer);
+        $nama = preg_replace('/^Data contoh – /u', '', $user->name) ?: $user->name;
+    @endphp
+    <div class="profil">
+        @include('dashboard.judul', ['judul' => 'Profil saya', 'denganBenang' => true])
 
-    <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,640px)_minmax(0,1fr)]">
-        <x-card>
-            <form method="POST" action="{{ route('profile.update') }}" novalidate>
+        <div class="profil-grid">
+            <section class="profil-akun" aria-labelledby="nama-profil">
+                @include('profile.perca')
+                <div class="profil-identitas">
+                    <span class="profil-inisial" aria-hidden="true">{{ Str::upper(Str::substr($nama, 0, 1)) }}</span>
+                    <h2 id="nama-profil">{{ $user->name }}</h2>
+                    <p class="profil-peran"><span class="sr-only">Peran </span>{{ $user->role->label() }}</p>
+                </div>
+                <div class="profil-kontak">
+                    <p class="profil-email">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                            <rect x="2" y="4" width="20" height="16" rx="4"/><path d="m3 6 8 6a2 2 0 0 0 2 0l8-6"/>
+                        </svg>
+                        <span><span class="sr-only">Email </span>{{ $user->email }}</span>
+                    </p>
+                    <p class="profil-kunci"><x-ikon nama="kunci" ukuran="size-4" /> Email dan peran tidak dapat diubah di sini.</p>
+                </div>
+            </section>
+
+            <form class="profil-form" method="POST" action="{{ route('profile.update') }}" aria-labelledby="judul-form" novalidate>
                 @csrf
                 @method('PATCH')
-                <x-form.field name="name" label="Nama" :value="$user->name" required autocomplete="name" />
-                <x-form.field name="location" label="Lokasi (kota/kecamatan)" :value="$user->location" required autocomplete="address-level2" hint="Dipakai untuk mencari penyedia terdekat." />
-                <x-form.field name="phone" label="Nomor telepon" type="tel" :value="$user->phone" autocomplete="tel" inputmode="tel" hint="Opsional. Ditampilkan ke pengrajin/penyedia setelah permintaan diterima, untuk serah terima." />
-
-                <x-button type="submit" class="mt-2">Simpan</x-button>
+                <h2 id="judul-form">Informasi pribadi</h2>
+                <x-form.field name="name" label="Nama" :value="$user->name" required autocomplete="name">
+                    <x-slot:awalan><x-ikon nama="user" ukuran="size-5" /></x-slot:awalan>
+                </x-form.field>
+                <x-form.field name="location" label="Kota atau kecamatan" :value="$user->location" required autocomplete="address-level2"
+                    :hint="$pengrajin ? 'Dipakai untuk mencari penyedia terdekat.' : null">
+                    <x-slot:awalan>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+                        </svg>
+                    </x-slot:awalan>
+                </x-form.field>
+                <x-form.field name="phone" label="Nomor telepon (opsional)" type="tel" :value="$user->phone"
+                    autocomplete="tel" inputmode="tel" placeholder="Contoh 0812 3456 7890"
+                    :hint="$user->isAdmin() ? null : 'Kontak dibagikan untuk serah terima setelah permintaan diterima.'">
+                    <x-slot:awalan>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 3H4a2 2 0 0 0-2 2c.7 8.9 8.1 16.3 17 17a2 2 0 0 0 2-2v-3.5l-5.2-2.1-2.2 2.2a16 16 0 0 1-6.2-6.2l2.2-2.2L7 3Z"/>
+                        </svg>
+                    </x-slot:awalan>
+                </x-form.field>
+                <button type="submit" class="profil-simpan lilit-benang">
+                    <x-ikon nama="check" ukuran="size-5" /> Simpan perubahan
+                    <x-benang-lilit />
+                </button>
             </form>
-        </x-card>
-
-        <x-card nada="biru" as="section" aria-labelledby="akun-judul">
-            <h2 id="akun-judul" class="text-2xl">Akun</h2>
-            <dl class="mt-4 grid gap-3">
-                <div>
-                    <dt class="text-base text-abu">Email</dt>
-                    <dd class="font-semibold break-all">{{ $user->email }}</dd>
-                </div>
-                <div>
-                    <dt class="text-base text-abu">Peran</dt>
-                    <dd class="font-semibold">{{ $user->role->label() }}</dd>
-                </div>
-            </dl>
-            <p class="mt-4 text-base text-tinta">Email dan peran tidak bisa diubah dari halaman ini.</p>
-        </x-card>
+        </div>
     </div>
 @endsection

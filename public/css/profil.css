@@ -1,0 +1,165 @@
+/* Halaman profil menggunakan warna dan navigasi studio dari tiap peran. */
+.db-page > header .nav-app[aria-current] .db-avatar {
+    color:white;
+    background:var(--aksen);
+    outline-color:var(--label);
+}
+/* Beri ruang untuk enam menu admin sebelum beralih ke menu ponsel. */
+@media (64rem <= width < 80rem) {
+    body.db-page[data-peran] > header > div:first-child { gap:.55rem }
+    body.db-page[data-peran] > header nav[aria-label] a.nav-app {
+        font-size:1rem;
+        padding-inline:clamp(.4rem,calc(4vw - 2.2rem),1rem);
+        gap:.35rem;
+        white-space:nowrap;
+    }
+    .db-page > header nav + div { gap:.25rem }
+    .db-page > header nav + div button { padding-inline:1rem }
+}
+@media (width < 22rem), (64rem <= width < 68rem) {
+    .db-page > header > div:first-child > a img { width:6.25rem; height:auto }
+    .db-page > header > div:first-child { gap:.5rem }
+    .db-page > header [data-menu-tombol] { padding-inline:.8rem }
+}
+#menu-ponsel [aria-current] { color:var(--aksen); overflow-wrap:anywhere; max-width:100% }
+.profil {
+    --batas:color-mix(in srgb,var(--aksen) 18%,white);
+    --jahitan:color-mix(in srgb,var(--aksen) 38%,white);
+    --gutter:clamp(1.4rem,2.5vw,2.25rem);
+    max-width:71rem;
+    margin-inline:auto;
+}
+.profil .judul-perca {
+    display:flex;
+    align-items:center;
+    margin-bottom:clamp(1.2rem,2vw,1.85rem);
+}
+.profil-grid {
+    display:grid;
+    grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);
+    gap:clamp(1.2rem,2vw,2rem);
+    align-items:stretch;
+}
+.profil-akun,.profil-form {
+    border:1px solid var(--batas);
+    border-radius:1.5rem;
+    background:white;
+    box-shadow:0 .35rem 1.4rem #32231305;
+}
+.profil h2 {
+    font:670 clamp(1.45rem,2.2vw,1.85rem)/1.22 'Bricolage Grotesque',var(--font-sans);
+    letter-spacing:-.025em;
+    color:var(--aksen);
+    overflow-wrap:anywhere;
+}
+.profil-akun {
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    text-align:center;
+    --diameter:6.35rem;
+}
+.profil-perca { flex:1 0 auto; max-height:13rem; display:block; width:100%; height:clamp(8rem,12vw,10rem) }
+.profil-identitas { padding:0 1.2rem; margin-bottom:auto }
+.profil-inisial {
+    position:relative;
+    display:grid;
+    place-items:center;
+    width:var(--diameter);
+    height:var(--diameter);
+    margin:calc(var(--diameter) / -2) auto 1rem;
+    background:repeating-linear-gradient(125deg,#ffffff0c 0 1px,transparent 1px 3px),var(--aksen);
+    color:white;
+    border:.32rem solid white;
+    border-radius:50%;
+    outline:1.5px dashed var(--label);
+    outline-offset:-.68rem;
+    font:600 calc(var(--diameter) * .44)/1 'Fraunces',serif;
+    box-shadow:0 .18rem .5rem #39240617;
+}
+.profil-peran {
+    display:inline-block;
+    padding:.35rem 1rem;
+    margin-top:.75rem;
+    background:color-mix(in srgb,var(--label) 68%,white);
+    color:var(--aksen);
+    border-radius:2rem;
+    font-size:.96rem;
+    font-weight:700;
+}
+.profil-kontak {
+    margin:1.8rem var(--gutter) 0;
+    padding:1.8rem 0 2rem;
+    border-top:1px dashed var(--jahitan);
+}
+.profil-email,.profil-kunci {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.55rem;
+    overflow-wrap:anywhere;
+    font-size:1rem;
+    font-weight:600;
+}
+.profil-email svg,.profil-kunci svg { flex:none; color:var(--aksen) }
+.profil-kunci { margin-top:.75rem; color:var(--color-abu); font-size:.92rem; font-weight:400 }
+.profil-form { display:flex; flex-direction:column; padding:var(--gutter); font-size:1.0625rem }
+.profil-form h2 { margin-bottom:1.4rem }
+.profil-form label > span,.profil-form p { font-size:.94rem; line-height:1.5 }
+.profil-form input { min-height:3.2rem; font-size:1.025rem; padding-left:3rem }
+.profil-form input:not([aria-invalid]) { border-color:color-mix(in srgb,var(--aksen) 28%,white) }
+.profil-form input::placeholder { color:#657473 }
+.profil-form input:focus-visible { outline:2px solid var(--aksen); outline-offset:2px }
+.profil-form .relative span { color:var(--aksen) }
+.profil-simpan {
+    isolation:isolate;
+    align-self:flex-end;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:.6rem;
+    margin-top:.5rem;
+    min-height:3.4rem;
+    padding:.8rem 1.65rem;
+    font-weight:700;
+    color:white;
+    filter:drop-shadow(0 2px 1px #143a4030);
+}
+.profil-simpan::before,.profil-simpan::after {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    border-radius:.28rem;
+}
+.profil-simpan::before {
+    inset:0;
+    background:
+        repeating-linear-gradient(125deg,#ffffff0d 0 1px,transparent 1px 3px),
+        repeating-linear-gradient(0deg,#ffffff10 0 7px,transparent 7px 14px),
+        repeating-linear-gradient(90deg,#ffffff10 0 7px,transparent 7px 14px),
+        var(--aksen);
+    mask:linear-gradient(black 0 0) center / calc(100% - 8px) 100% no-repeat,
+         conic-gradient(from 45deg at left center,black 90deg,transparent 0) left / 5px 8px repeat-y,
+         conic-gradient(from 225deg at right center,black 90deg,transparent 0) right / 5px 8px repeat-y;
+}
+.profil-simpan::after { inset:5px 8px; border:1px dashed var(--label) }
+.profil-simpan:not(:hover,:focus-visible,:active) .benang-lilit { visibility:hidden }
+.profil-simpan:focus-visible { outline:3px solid var(--aksen); outline-offset:5px }
+@media (max-width:55rem) {
+    .profil { max-width:40rem; --gutter:1.3rem }
+    .profil-grid { grid-template-columns:minmax(0,1fr) }
+    .profil-akun { --diameter:4.5rem }
+    .profil-perca { flex:none; height:5.6rem }
+    .profil-inisial { margin-bottom:.5rem }
+    .profil-peran { margin-top:.5rem; font-size:.9rem }
+    .profil-kontak { margin-top:1rem; padding:1rem 0 }
+    .profil-kunci { margin-top:.5rem }
+    .profil-form h2 { margin-bottom:1rem }
+    .profil-simpan { align-self:stretch; font-size:1rem; padding-inline:.95rem }
+}
+@media (max-width:30rem) {
+    .profil { --gutter:1.05rem }
+    .profil-kunci { font-size:.875rem }
+    .profil-form input { font-size:1rem }
+    .profil-form label { font-size:1rem }
+}
