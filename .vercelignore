@@ -1,0 +1,15 @@
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/database/*.sqlite*
+/storage/logs/*
+/storage/framework/views/*
+/storage/framework/sessions/*
+/storage/framework/cache/*
+/graphify-out
+/docs
+/tests
+/.phpunit.cache
+.env

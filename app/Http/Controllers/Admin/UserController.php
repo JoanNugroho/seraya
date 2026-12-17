@@ -30,8 +30,8 @@ class UserController extends Controller
         $users = User::query()
             ->withCount(['offers', 'needs', 'procurementRequests', 'incomingRequestItems'])
             ->when($filters['q'] ?? null, fn (Builder $q, string $term) => $q->where(fn (Builder $w) => $w
-                ->where('name', 'like', $like($term))
-                ->orWhere('email', 'like', $like($term))))
+                ->whereLike('name', $like($term))
+                ->orWhereLike('email', $like($term))))
             ->when($filters['role'] ?? null, fn (Builder $q, string $role) => $q->where('role', $role))
             ->when($filters['status'] ?? null, fn (Builder $q, string $status) => $q->where('status', $status))
             ->orderBy('name')

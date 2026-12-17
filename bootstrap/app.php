@@ -22,6 +22,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [EnsureUserIsActive::class]);
 
         $middleware->redirectUsersTo(fn () => route('dashboard'));
+
+        // Di Vercel, HTTPS diputus di proxy. Tanpa ini Laravel membuat URL http://
+        // (aset CSS/JS jadi mixed content dan diblokir browser).
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
