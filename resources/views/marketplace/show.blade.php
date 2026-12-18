@@ -24,7 +24,7 @@
                         </a>
                     @else
                         <div class="foto-kain" style="height:auto; aspect-ratio:1.12">
-                            <span class="sr-only">Belum ada foto.</span>
+                            @include('dashboard.fabric')
                         </div>
                     @endif
                 </div>
