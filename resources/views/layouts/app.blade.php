@@ -13,7 +13,7 @@
 
         @php($dasbor = request()->routeIs('admin.dashboard', 'provider.dashboard', 'buyer.dashboard'))
         @php($profil = request()->routeIs('profile.edit'))
-        @php($studio = $profil || request()->routeIs('buyer.*', 'provider.*', 'admin.*', 'marketplace.*'))
+        @php($studio = $profil || request()->routeIs('buyer.*', 'provider.*', 'admin.*', 'marketplace.*', 'notifications.*'))
         @unless ($dasbor)
             @fonts
             {{-- Cabinet Grotesk (Fontshare, lisensi gratis ITF) untuk header, sama seperti landing --}}
@@ -48,7 +48,7 @@
         <a href="#konten" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-semibold">Langsung ke konten</a>
 
         @auth
-            @php($namaMenu = request()->routeIs('provider.*') ? App\Support\TampilanPenyedia::nama(auth()->user()) : auth()->user()->name)
+            @php($namaMenu = (request()->routeIs('provider.*') || (request()->routeIs('notifications.*') && auth()->user()->role === App\Enums\UserRole::Provider)) ? App\Support\TampilanPenyedia::nama(auth()->user()) : auth()->user()->name)
             @php($belumDibaca = auth()->user()->unreadNotifications()->count())
             @php($labelLonceng = "Notifikasi, {$belumDibaca} belum dibaca")
             @php($lonceng = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>')
