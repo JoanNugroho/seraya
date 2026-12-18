@@ -1,4 +1,5 @@
 <link rel="stylesheet" href="{{ asset('css/studio-v25.css') }}">
+<link rel="stylesheet" href="{{ asset('css/permintaan-v65.css') }}">
 <div class="buku-proyek studio-ringkas">
     <header class="studio-karya">
         <svg class="bingkai-studio" aria-hidden="true" focusable="false" fill="none">
@@ -42,17 +43,76 @@
         @yield('rows')
         <p class="cara-cocok">Pilih kebutuhan untuk melihat kain yang cocok.</p>
     </section>
-    <section class="db-panel catatan">
+    <section class="db-panel catatan" id="pesanan">
         <div class="db-heading">
             <h2>Permintaan saya</h2>
             <a href="{{ route('buyer.procurement.index') }}">Lihat semua <x-ikon nama="panah" /></a>
         </div>
-        <div class="hitung-proyek">
-            <a href="{{ route('buyer.procurement.index') }}"><b>{{ $jumlahPermintaan }}</b> Terkirim</a>
-            <a href="{{ route('buyer.procurement.index', ['status' => 'accepted']) }}"><b>{{ $accepted }}</b> Diterima</a>
+        <div class="stats65">
+            <a class="lift65" href="{{ route('buyer.procurement.index') }}">
+                <i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10l8 3 3 8zM11 13 21 3"/></svg></i>
+                <b>{{ $jumlahPermintaan }}</b> Terkirim
+            </a>
+            <a class="lift65" href="{{ route('buyer.procurement.index', ['status' => 'accepted']) }}">
+                <i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9ZM8 12l3 3 5-6"/></svg></i>
+                <b>{{ $accepted }}</b> Diterima
+            </a>
         </div>
         @if ($maximum > 0)
-            @include('dashboard.week')
+            @php
+                // Titik dan garis memakai skala yang sama, dari nol sampai jumlah harian tertinggi.
+                $line = '';
+                foreach ($weekly as $index => $day) {
+                    $x = 100 * $index;
+                    $y = 60 * (1 - $day['count'] / $maximum);
+                    $mid = $x - 50;
+                    $line .= $index ? " C $mid $previous $mid $y $x $y" : "M 0 $y";
+                    $previous = $y;
+                }
+            @endphp
+            <div class="plot65 lift65">
+                <div class="plothead">
+                    <strong>{{ $chart }}</strong>
+                    <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v15H4zM4 10h16M8 3v5m8-5v5"/></svg><output>7 hari terakhir</output></span>
+                </div>
+                <div class="curve65" role="group" aria-label="Permintaan terkirim selama 7 hari terakhir">
+                    <svg viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="gradasi-permintaan" x2="0" y2="1">
+                                <stop stop-color="#5fbba9" stop-opacity=".5"/>
+                                <stop offset="1" stop-color="#91cbbd" stop-opacity=".07"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="{{ $line }} V60 H0 Z" fill="url(#gradasi-permintaan)"/>
+                        <path class="draw" pathLength="1" d="{{ $line }}" vector-effect="non-scaling-stroke"
+                              fill="none" stroke="#20776e" stroke-width="2.7"/>
+                    </svg>
+                    @foreach ($weekly as $day)
+                        @php($date = $day['date']->locale('id'))
+                        <button type="button" style="--v:{{ $day['count'] / $maximum }}"
+                                data-note="{{ $date->isoFormat('dddd, D MMM') }} · {{ $day['count'] }} terkirim"
+                                aria-label="{{ $date->isoFormat('dddd, D MMMM') }}, {{ $day['count'] }} permintaan">
+                            <span>{{ $day['count'] }}</span><em></em>{{ $date->isoFormat('ddd') }}
+                        </button>
+                    @endforeach
+                </div>
+            </div>
+            <script>
+                (() => {
+                    const plot = document.querySelector('#pesanan .plot65');
+                    const output = plot.querySelector('output');
+                    const initial = output.textContent;
+                    for (const point of plot.querySelectorAll('button')) {
+                        const show = () => output.textContent = point.dataset.note;
+                        const reset = () => output.textContent = initial;
+                        point.addEventListener('pointerenter', show);
+                        point.addEventListener('focus', show);
+                        point.addEventListener('click', show);
+                        point.addEventListener('pointerleave', reset);
+                        point.addEventListener('blur', reset);
+                    }
+                })();
+            </script>
         @else
             <div class="tanpa-kiriman">
                 <x-ikon nama="inbox" />

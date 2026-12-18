@@ -1,0 +1,50 @@
+#pesanan{display:flex;flex-direction:column;gap:12px;color:#143d40;min-width:0;scroll-margin-top:116px;container-type:inline-size}
+#pesanan .db-heading{margin:0}
+#pesanan .lift65{border-radius:16px;border:1px solid #cfe2dd;background:#fffffff2;box-shadow:0 2px 3px #18473505;color:#173e41;transition:transform .23s ease,box-shadow .23s,border-color .23s}
+#pesanan .stats65{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#pesanan .stats65>a,#pesanan .action65{display:flex;gap:12px;align-items:center;padding:13px 16px;font-size:16px;line-height:1.35;font-weight:600;text-decoration:none}
+#pesanan .stats65 b{font-family:Fraunces,Georgia,serif!important;font-weight:650;font-size:28px;line-height:normal;letter-spacing:-.025em;color:#163f43}
+#pesanan i{display:grid;place-items:center;flex:none;background:#e0eef6;color:#245e7a;width:40px;height:40px;border-radius:12px;outline:1px dashed #85b9ce;outline-offset:-4px;transition:transform .3s ease}
+#pesanan :is(.stats65>a:nth-child(2),.action65:last-child) i{background:#daf3e6;color:#1b6c55;outline-color:#7fc7b2}
+#pesanan .action65:not(:last-child) i{background:#fff0d4;color:#955514;outline-color:#e7aa5a}
+#pesanan i svg{width:21px;height:21px}
+#pesanan .action65>svg{width:19px;height:19px;flex:none;margin-left:auto;transition:transform .25s}
+#pesanan .action65 strong{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:16px;font-weight:750}
+#pesanan .action65 small{font:600 12px/1.5 var(--font-sans);background:#fff0d4;color:#854610;border-radius:20px;padding:3px 9px}
+#pesanan .action65 span{display:block;font-size:14px;font-weight:500;color:#516b6c;margin-top:4px}
+#pesanan .plot65{padding:16px 17px 12px}
+#pesanan .plothead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;font-size:15px;line-height:1.4}
+#pesanan .plothead span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#476565}
+#pesanan .plothead svg{width:16px;height:16px}
+#pesanan .curve65{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:120px;position:relative;margin:8px -8px 0}
+#pesanan .curve65>svg,#pesanan .curve65:before{position:absolute;left:7.142857%;width:85.714286%;height:60px;top:30px;overflow:visible}
+#pesanan .curve65:before{content:"";border-block:1px dashed #d0e2df;background:linear-gradient(transparent 49%,#eaf2ef 49% 51%,transparent 51%)}
+#pesanan .curve65 button{position:relative;display:flex;align-items:end;justify-content:center;padding:0;font:600 13px/1.5 var(--font-sans);color:#506869;cursor:pointer;border-radius:9px;transition:background .2s}
+#pesanan .curve65 :is(span,em){position:absolute;top:calc(90px - var(--v)*60px);left:50%;transform:translate(-50%,-50%)}
+#pesanan .curve65 span{margin-top:-18px;color:#20564f;font-weight:750}
+#pesanan .curve65 em{width:9px;height:9px;border:2px solid #20776e;background:white;border-radius:50%;transition:box-shadow .2s,background .2s}
+#pesanan .curve65 button:last-child em{background:#bd442b;border-color:white;width:12px;height:12px;box-shadow:0 0 0 4px #c2482820}
+#pesanan .curve65 button:is(:hover,:focus-visible,:active){background:#1e766d0b;color:#115449}
+#pesanan .curve65 button:is(:hover,:focus-visible,:active) em{box-shadow:0 0 0 6px #20776e29;background:#20776e}
+#pesanan .lift65:is(:hover,:focus-visible,:active){transform:translateY(-3px);box-shadow:0 7px 14px #2858531a;border-color:#7db6ab}
+#pesanan .lift65:is(:hover,:focus-visible,:active) i{transform:rotate(-9deg) scale(1.08)}
+#pesanan .action65:is(:hover,:focus-visible,:active)>svg{transform:translateX(4px)}
+#pesanan .draw{stroke-dasharray:1;animation:tarik65 .9s ease-out both}
+@keyframes tarik65{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@container(max-width:440px){
+ #pesanan .stats65{gap:7px}
+ #pesanan .stats65>a,#pesanan .action65{gap:7px;padding:11px 9px;font-size:14px}
+ #pesanan i{width:32px;height:32px}
+ #pesanan i svg{width:17px;height:17px}
+ #pesanan .stats65>a{font-size:12.32px}
+ #pesanan .plothead{flex-direction:column;align-items:start}
+ #pesanan .action65 span{font-size:13px}
+ #pesanan .curve65 button{font-size:12px}
+ #pesanan .action65 strong{font-size:15px}
+}
+@container(max-width:300px){#pesanan .stats65 i{display:none}#pesanan .stats65>a{justify-content:center}}
+@media(prefers-reduced-motion:reduce){#pesanan .lift65,#pesanan .lift65 *{transition:none!important;animation:none!important}#pesanan .lift65:is(:hover,:focus-visible,:active),#pesanan .lift65:hover i,#pesanan .action65:hover>svg{transform:none}}
+#pesanan .stats65>a{font-family:Nunito,sans-serif;font-weight:700;line-height:1.32}
+#pesanan .stats65 b{overflow-wrap:anywhere;min-width:0}
+#pesanan .stats65>a{flex-wrap:wrap}
+#pesanan .stats65 i{flex-shrink:0}
