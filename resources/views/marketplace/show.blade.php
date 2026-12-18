@@ -23,9 +23,8 @@
                             <img src="{{ $offer->images->first()->url() }}" alt="Foto 1 {{ $offer->title }}" fetchpriority="high">
                         </a>
                     @else
-                        <div class="carik">
-                            <x-contoh-kain :kategori="$offer->category?->name" :indeks="$offer->id" :utama="true" />
-                            <span class="db-example"><span class="sr-only">Belum ada foto. </span>Contoh</span>
+                        <div class="foto-kain" style="height:auto; aspect-ratio:1.12">
+                            <span class="sr-only">Belum ada foto.</span>
                         </div>
                     @endif
                 </div>
