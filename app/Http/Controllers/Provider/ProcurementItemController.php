@@ -10,6 +10,7 @@ use App\Models\ProcurementRequestItem;
 use App\Services\Procurement\ProcurementException;
 use App\Services\Procurement\ProcurementNotifier;
 use App\Services\Procurement\ProcurementService;
+use App\Support\NomorWhatsApp;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -48,6 +49,9 @@ class ProcurementItemController extends Controller
     public function accept(ProcurementRequestItem $item): RedirectResponse
     {
         Gate::authorize('respond', $item);
+        if (! NomorWhatsApp::valid(auth()->user()->phone)) {
+            return redirect()->route('profile.edit')->withErrors(['phone' => 'Lengkapi nomor WhatsApp sebelum melanjutkan permintaan.']);
+        }
 
         try {
             $this->service->accept($item);

@@ -32,7 +32,7 @@
             <p>Jika diterima, sisa stok <b>{{ $angka($stok - $diminta) }} {{ $satuan }}</b>.</p>
         @endif
         <div class="aksi-jawaban">
-            <form method="POST" action="{{ route('provider.requests.accept', $item) }}"
+            <form data-perlu-wa method="POST" action="{{ route('provider.requests.accept', $item) }}"
                 data-konfirmasi="Terima {{ $angka($diminta) }} {{ $satuan }} {{ $teks->bahan->judul }} untuk {{ $teks->pengrajin }}? Stok langsung berkurang.">
                 @csrf
                 <x-button type="submit" :disabled="$stok < $diminta" class="disabled:cursor-not-allowed disabled:opacity-50">Terima permintaan</x-button>

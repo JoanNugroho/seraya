@@ -28,6 +28,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profil/whatsapp', [ProfileController::class, 'whatsapp'])
+        ->middleware('role:buyer,provider')->name('profile.whatsapp');
     Route::patch('/profil', [ProfileController::class, 'update'])->name('profile.update');
 
     // Notifikasi dalam aplikasi

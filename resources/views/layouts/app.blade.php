@@ -145,6 +145,11 @@
             </div>
         </footer>
 
+        @if (request()->routeIs('buyer.matching.show', 'provider.requests.index', 'provider.dashboard')
+            && ! \App\Support\NomorWhatsApp::valid(auth()->user()->phone))
+            @include('profile._lengkapi-whatsapp')
+        @endif
+
         {{-- Dialog konfirmasi bersama untuk <form data-konfirmasi="..."> (lihat resources/js/aplikasi.js) --}}
         <dialog data-dialog-konfirmasi aria-labelledby="konfirmasi-judul" class="dialog-konfirmasi">
             <form method="dialog" class="grid gap-6">

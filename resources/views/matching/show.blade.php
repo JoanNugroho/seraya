@@ -185,7 +185,7 @@
                         @foreach ($bundle->explanation['alasan'] as $alasan)<p>✓ {{ $alasan }}</p>@endforeach
                     </details>
                     @if ($rematchRequest)
-                        <form method="POST" action="{{ route('buyer.procurement.append', [$rematchRequest, $bundle]) }}"
+                        <form data-perlu-wa method="POST" action="{{ route('buyer.procurement.append', [$rematchRequest, $bundle]) }}"
                             data-konfirmasi="Tambahkan Paket {{ $bundle->rank }} ke permintaan #{{ $rematchRequest->id }}?">
                             @csrf
                             <p class="mb-4 text-base text-tinta">Bagian dari paket ini dikirim ke {{ $bundle->provider_count }} penyedia sebagai tambahan untuk permintaan #{{ $rematchRequest->id }}.</p>
@@ -198,7 +198,7 @@
                             Pantau jawaban penyedia dari sana.
                         </p>
                     @elseif ($need->status === \App\Enums\NeedStatus::Open)
-                        <form method="POST" action="{{ route('buyer.procurement.store', $bundle) }}"
+                        <form data-perlu-wa method="POST" action="{{ route('buyer.procurement.store', $bundle) }}"
                             data-konfirmasi="Kirim permintaan Paket {{ $bundle->rank }} ke {{ $bundle->provider_count }} penyedia?">
                             @csrf
                             <p class="text-base text-tinta">Permintaan dikirim ke {{ $bundle->provider_count }} penyedia. Tiap penyedia menerima atau menolak bagiannya sendiri.</p>

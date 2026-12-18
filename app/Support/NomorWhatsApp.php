@@ -20,6 +20,11 @@ final class NomorWhatsApp
         return $nilai;
     }
 
+    public static function valid(?string $nomor): bool
+    {
+        return preg_match(self::POLA, (string) self::normalisasi($nomor)) === 1;
+    }
+
     public static function aturan(): array
     {
         return ['bail', 'required', 'string', 'regex:'.self::POLA];

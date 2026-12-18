@@ -10,6 +10,7 @@ use App\Models\ProcurementRequest;
 use App\Services\Procurement\ProcurementException;
 use App\Services\Procurement\ProcurementNotifier;
 use App\Services\Procurement\ProcurementService;
+use App\Support\NomorWhatsApp;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -52,6 +53,9 @@ class ProcurementController extends Controller
     public function store(StoreProcurementRequest $request, MatchBundle $bundle): RedirectResponse
     {
         Gate::authorize('update', $bundle->run->need);
+        if (! NomorWhatsApp::valid(auth()->user()->phone)) {
+            return redirect()->route('profile.edit')->withErrors(['phone' => 'Lengkapi nomor WhatsApp sebelum melanjutkan permintaan.']);
+        }
 
         try {
             $procurement = $this->service->createFromBundle($request->user(), $bundle, $request->validated('note'));
@@ -95,6 +99,9 @@ class ProcurementController extends Controller
     public function append(Request $request, ProcurementRequest $procurement, MatchBundle $bundle): RedirectResponse
     {
         Gate::authorize('update', $procurement);
+        if (! NomorWhatsApp::valid(auth()->user()->phone)) {
+            return redirect()->route('profile.edit')->withErrors(['phone' => 'Lengkapi nomor WhatsApp sebelum melanjutkan permintaan.']);
+        }
 
         try {
             $this->service->appendBundle($procurement, $bundle);

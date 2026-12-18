@@ -34,7 +34,7 @@ class UserFactory extends Factory
             'remember_token' => Str::random(10),
             'role' => UserRole::Buyer,
             'status' => UserStatus::Active,
-            'phone' => fake()->numerify('08##########'),
+            'phone' => fake()->numerify('081#########'),
             'location' => fake()->randomElement(['Surakarta', 'Sukoharjo', 'Karanganyar', 'Boyolali', 'Klaten']),
         ];
     }
