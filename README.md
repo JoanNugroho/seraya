@@ -78,7 +78,6 @@ SERAYA membawa filosofi bahwa setiap material memiliki potensi untuk menghasilka
 - [Validasi dan Pengujian](#validasi-dan-pengujian)
 - [Batasan MVP](#batasan-mvp)
 - [Target Dampak dan Indikator](#target-dampak-dan-indikator)
-- [Catatan Kelayakan Kompetisi](#catatan-kelayakan-kompetisi)
 - [Tim](#tim)
 - [Referensi](#referensi)
 
@@ -931,12 +930,6 @@ Dampak SERAYA perlu diukur menggunakan data yang dapat diverifikasi.
 | Kolaborasi | Jumlah penyedia yang terlibat dalam permintaan multi-penyedia. |
 | Ekonomi sirkular | Berat material yang telah diterima dan berat material yang dikonfirmasi digunakan kembali. |
 | Kepuasan pengguna | Penilaian relevansi rekomendasi dan hasil usability testing. |
-
-## Catatan Kelayakan Kompetisi
-
-Konsep SERAYA pernah diikutsertakan dalam **FOSTIFEST 2026**. Pengembangan fitur, algoritma, dan cakupan produk pada versi ini tidak dengan sendirinya menjamin bahwa karya memenuhi ketentuan orisinalitas kompetisi lain.
-
-Sebelum mendaftarkan versi pengembangan ini ke kompetisi, tim perlu memperoleh **konfirmasi tertulis dari panitia terkait** mengenai kelayakan karya yang dikembangkan dari proyek yang pernah diikutsertakan sebelumnya.
 
 ## Tim
 
