@@ -1,0 +1,50 @@
+#konten .hasil-kosong .heading h1 {
+    font-size: clamp(28px, 3.5vw, 46px);
+    line-height: 1.16;
+    text-wrap: balance;
+}
+.hasil-kosong .run { margin-bottom: 24px; }
+.hasil-kosong .stats strong { font-family: Fraunces, serif; }
+.hasil-kosong .tanpa-paket {
+    display: grid;
+    grid-template-columns: 32% minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+    padding: 20px 36px 20px 20px;
+    margin-bottom: 26px;
+}
+.hasil-kosong .tanpa-paket .art { min-height: 230px; align-self: stretch; }
+.hasil-kosong .tanpa-paket .art img { width: 80%; height: 81%; }
+.hasil-kosong #judul-kosong {
+    font: 640 clamp(24px, 2.4vw, 32px)/1.25 Fraunces, serif;
+    color: #653925;
+    margin: 0;
+}
+.hasil-kosong .tanpa-paket p {
+    color: #49616a;
+    margin: 10px 0 22px;
+    max-width: 56ch;
+    line-height: 1.65;
+}
+.hasil-kosong .pilihan-matching {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+#konten .pilihan-matching a.aksi-kain { color: white; }
+@media (max-width: 790px) {
+    .hasil-kosong .tanpa-paket {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 16px 16px 24px;
+        text-align: center;
+        gap: 20px;
+    }
+    .hasil-kosong .tanpa-paket .art { min-height: 165px; }
+    .hasil-kosong .tanpa-paket p { margin-inline: auto; font-size: 15px; }
+    .hasil-kosong .pilihan-matching { justify-content: center; gap: 12px; }
+    .hasil-kosong .stats .tile { text-align: center; text-wrap: balance; }
+}
+@media (max-width: 480px) {
+    .hasil-kosong .pilihan-matching a { width: 100%; justify-content: center; }
+}

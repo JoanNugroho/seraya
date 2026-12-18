@@ -16,10 +16,16 @@
     $paket = $run->bundles;
 @endphp
 
+@if ($paket->isEmpty())
+    @push('styles')
+        <link rel="stylesheet" href="{{ asset('css/hasil-kosong.css') }}">
+    @endpush
+@endif
+
 @section('content')
     @use('App\Support\TampilanPengrajin', 'Karya')
     @use('App\Support\TampilanPenyedia', 'Toko')
-    <div class="karya60">
+    <div @class(['karya60', 'hasil-kosong' => $paket->isEmpty()])>
         <x-karya.kembali :href="route('buyer.needs.show', $need)" label="kebutuhan" />
         <div class="row heading"><x-karya.judul teks="Hasil Collective Fabric Matching" :benang="false" /></div>
         <section class="card run">
@@ -52,17 +58,33 @@
     @enderror
 
     @if ($paket->isEmpty())
-        <x-empty-state :aksi-href="route('buyer.needs.edit', $need)" aksi-label="Ubah syarat kebutuhan" class="mb-8">
-            Belum ada kombinasi yang layak untuk kebutuhan ini.
-            @if (count($parameter['kebutuhan']['wajib']['fabrics'] ?? []) > 1)
-                Belum ada paket yang memenuhi semua jenis kain wajib dan syarat lainnya.
-                Periksa stok atau nonaktifkan “Hanya jenis yang dipilih” untuk melihat alternatif.
-            @elseif ($jumlahDitolak > 0)
-                Lihat alasannya di bagian penawaran yang tidak ikut, atau longgarkan syarat wajib.
-            @else
-                Saat ini belum ada penawaran aktif dalam satuan {{ $satuan }}.
-            @endif
-        </x-empty-state>
+        <section class="card tanpa-paket" aria-labelledby="judul-kosong">
+            <x-karya.ilustrasi gambar="perca" />
+            <div>
+                <h2 id="judul-kosong">Belum ada kombinasi yang layak</h2>
+                <p>
+                    @if ($diperiksa === 0)
+                        @if ($rematchRequest)
+                            Tidak ada penawaran baru dalam satuan {{ $satuan }} untuk memenuhi sisa kebutuhanmu.
+                        @else
+                            Saat ini belum ada penawaran aktif dalam satuan {{ $satuan }}.
+                        @endif
+                        Cek katalog untuk melihat stok yang tersedia.
+                    @elseif (count($parameter['kebutuhan']['wajib']['fabrics'] ?? []) > 1)
+                        Belum ada paket yang memenuhi semua jenis kain wajib dan syarat lainnya.
+                        Periksa stok atau nonaktifkan “Hanya jenis yang dipilih” untuk melihat alternatif.
+                    @elseif ($jumlahDitolak > 0)
+                        Lihat alasannya di bagian “Penawaran yang tidak ikut” atau longgarkan syarat wajib.
+                    @else
+                        Penawaran yang lolos belum bisa digabungkan menjadi paket untuk kebutuhanmu.
+                    @endif
+                </p>
+                <div class="pilihan-matching">
+                    <x-aksi-kain :href="route('buyer.needs.edit', $need)"><x-karya.ikon nama="edit" /> Ubah syarat kebutuhan</x-aksi-kain>
+                    <a class="btn outline" href="{{ route('marketplace.index') }}">Lihat katalog <x-karya.ikon nama="arrow" /></a>
+                </div>
+            </div>
+        </section>
     @else
 
         <div class="row sectiontitle">
