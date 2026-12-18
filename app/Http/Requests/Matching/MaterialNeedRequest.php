@@ -40,6 +40,10 @@ class MaterialNeedRequest extends FormRequest
         $hasNames = is_array($names) && count($names) > 0;
 
         return [
+            'photos' => ['sometimes', 'array:0,1,2', 'max:3'],
+            'photos.*' => ['bail', 'required', 'file', 'max:2048', 'mimetypes:image/jpeg,image/png,image/webp', 'dimensions:max_width=12000,max_height=12000'],
+            'remove_photos' => ['sometimes', 'array', 'max:3'],
+            'remove_photos.*' => ['integer', Rule::in([0, 1, 2])],
             'fabric_mode' => ['nullable', Rule::in(['free', 'single', 'mix'])],
             'fabrics' => ['sometimes', 'array', 'list', 'max:30'],
             'fabrics.*' => ['required', 'string', 'max:100', 'distinct:ignore_case', 'regex:/[\pL\pN]/u'],

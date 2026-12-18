@@ -65,6 +65,8 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:buyer')->prefix('pengrajin')->name('buyer.')->group(function () {
         Route::get('/', Buyer\DashboardController::class)->name('dashboard');
 
+        Route::get('kebutuhan/{need}/foto/{photo}', [Buyer\MaterialNeedController::class, 'photo'])
+            ->whereNumber('photo')->name('needs.photo');
         Route::resource('kebutuhan', Buyer\MaterialNeedController::class)
             ->parameters(['kebutuhan' => 'need'])
             ->names('needs');

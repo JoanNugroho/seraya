@@ -22,24 +22,30 @@
 @endphp
 
 @section('content')
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/referensi-v71.css') }}">
+@endpush
+<script defer src="{{ asset('js/referensi-v71.js') }}"></script>
+
     @php
         $jumlah = $angka($need->required_quantity).' '.$need->unit->label();
         $permintaan = $need->productionPlan ? null : $need->procurementRequests()->latest('id')->first();
     @endphp
-    <div class="karya60">
+    <article id="detail71">
         <x-karya.kembali :href="route('buyer.needs.index')" label="kebutuhan saya" />
-        <article class="card feature">
-            <div class="photo"><x-karya.foto :need="$need" /></div>
-            <div class="spec">
-                <div class="row">
-                    <span class="pill {{ $terbuka ? 'green' : 'sky' }}"><x-karya.ikon :nama="$terbuka ? 'ok' : 'time'" /> {{ $need->status->label() }}</span>
-                    <a class="link" href="{{ route('buyer.needs.edit', $need) }}"><x-karya.ikon nama="edit" /> Ubah kebutuhan</a>
-                </div>
-                <x-karya.judul :teks="Karya::teks($need->title)" :benang="false" />
-                <div class="byline"><x-karya.ikon nama="date" /> Dibuat {{ $need->created_at?->locale('id')->isoFormat('D MMM YYYY') }}</div>
-                <div class="duo">
-                    <div class="tile mint">Dibutuhkan<strong>{{ $jumlah }}</strong></div>
-                    <div class="tile honey">
+        <div class="top71">
+            <div>
+                <div class="line71"><h1>{{ Karya::teks($need->title) }}</h1><b>{{ $need->status->label() }}</b></div>
+                <p>Dibuat {{ $need->created_at?->locale('id')->isoFormat('D MMM YYYY') }}</p>
+            </div>
+            <x-aksi-kain id="edit71" :href="route('buyer.needs.edit', $need)"><x-karya.ikon nama="edit" /> Ubah kebutuhan</x-aksi-kain>
+        </div>
+        <div class="panel71">
+            @include('buyer.needs._gallery')
+            <div>
+                <div class="metrics71">
+                    <div >Dibutuhkan<strong>{{ $jumlah }}</strong></div>
+                    <div >
                         @if ($need->productionPlan)
                             Rencana produksi
                             <strong><a aria-label="Dari rencana: {{ Karya::teks($need->productionPlan->product_name) }}" href="{{ route('buyer.plans.show', $need->productionPlan) }}">{{ Karya::teks($need->productionPlan->product_name) }} <x-karya.ikon nama="right" /></a></strong>
@@ -50,16 +56,21 @@
                     </div>
                 </div>
                 <h2>Spesifikasi kain</h2>
-                @forelse ($criteria->filledAttributes() as $attr)
-                    <div class="pair row">
-                        <span><x-karya.ikon :nama="$attr['key'] === 'category_id' ? 'tag' : 'layers'" /> {{ $attr['key'] === 'category_id' ? 'Jenis kain' : $attr['label'] }}</span>
-                        <b>{{ $nilai[$attr['key']] }} <span class="pill sky">{{ $attr['required'] ? 'Wajib' : 'Preferensi' }}</span></b>
-                    </div>
-                @empty
-                    <p>Semua penawaran dengan satuan {{ $need->unit->label() }} akan dipertimbangkan.</p>
-                @endforelse
+                <dl id="spec71">
+                    @forelse ($criteria->filledAttributes() as $attr)
+                        <div>
+                            <dt><x-karya.ikon :nama="$attr['key'] === 'category_id' ? 'tag' : 'layers'" /> {{ $attr['key'] === 'category_id' ? 'Jenis kain' : $attr['label'] }}</dt>
+                            <dd>{{ $nilai[$attr['key']] }}</dd>
+                            <small @class(['must' => $attr['required']])>{{ $attr['required'] ? 'Wajib' : 'Preferensi' }}</small>
+                        </div>
+                    @empty
+                        <dt>Semua penawaran dengan satuan {{ $need->unit->label() }} akan dipertimbangkan.</dt>
+                    @endforelse
+                </dl>
             </div>
-        </article>
+        </div>
+    </article>
+    <div class="karya60">
         <section class="banner sew">
             <img src="{{ asset('images/dashboard/gulung.webp') }}" alt="">
             <div><h2>Collective Fabric Matching</h2>

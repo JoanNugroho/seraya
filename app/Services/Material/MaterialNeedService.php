@@ -7,6 +7,7 @@ use App\Enums\NeedStatus;
 use App\Models\MaterialCategory;
 use App\Models\MaterialNeed;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Menulis kebutuhan material pengrajin. Atribut wajib/preferensi diterjemahkan
@@ -21,7 +22,7 @@ class MaterialNeedService
         $need->user_id = $buyer->id;
         $need->status = NeedStatus::Open;
         $this->fill($need, $data);
-        $need->save();
+        $this->persist($need, $data);
 
         return $need;
     }
@@ -33,7 +34,7 @@ class MaterialNeedService
         if (isset($data['status'])) {
             $need->status = NeedStatus::from($data['status']);
         }
-        $need->save();
+        $this->persist($need, $data);
 
         return $need;
     }
@@ -56,6 +57,27 @@ class MaterialNeedService
         $need->delete(); // riwayat matching ikut terhapus (cascade)
 
         return true;
+    }
+
+    /** @param  array<string, mixed>  $data */
+    private function persist(MaterialNeed $need, array $data): void
+    {
+        DB::transaction(function () use ($need, $data) {
+            $need->save();
+            $uploads = $data['photos'] ?? [];
+            $slots = array_merge($data['remove_photos'] ?? [], array_keys($uploads));
+            if ($slots) {
+                DB::table('need_photos')->where('material_need_id', $need->id)->whereIn('slot', $slots)->delete();
+            }
+            foreach ($uploads as $slot => $file) {
+                DB::table('need_photos')->insert([
+                    'material_need_id' => $need->id,
+                    'slot' => $slot,
+                    'mime' => $file->getMimeType(),
+                    'content' => base64_encode($file->get()),
+                ]);
+            }
+        });
     }
 
     /** @param  array<string, mixed>  $data */

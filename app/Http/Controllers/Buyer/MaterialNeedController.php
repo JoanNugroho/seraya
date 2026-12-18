@@ -14,6 +14,8 @@ use App\Models\MaterialNeed;
 use App\Services\Material\MaterialNeedService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
@@ -64,6 +66,27 @@ class MaterialNeedController extends Controller
         return view('buyer.needs.show', [
             'need' => $need->load(['category', 'productionPlan', 'matchingRuns' => fn ($q) => $q->withCount('bundles')->latest()->limit(10)]),
             'criteria' => $need->criteria(),
+            'photos' => $this->photos($need),
+        ]);
+    }
+
+    private function photos(MaterialNeed $need): array
+    {
+        return DB::table('need_photos')->where('material_need_id', $need->id)
+            ->orderBy('slot')->pluck('id', 'slot')
+            ->map(fn ($id) => route('buyer.needs.photo', [$need, $id]))->all();
+    }
+
+    public function photo(MaterialNeed $need, int $photo): Response
+    {
+        Gate::authorize('view', $need);
+        $row = DB::table('need_photos')->where('material_need_id', $need->id)->where('id', $photo)->first();
+        abort_unless($row, 404);
+
+        return response(base64_decode($row->content), 200, [
+            'Content-Type' => $row->mime,
+            'Cache-Control' => 'private, no-store',
+            'X-Content-Type-Options' => 'nosniff',
         ]);
     }
 
@@ -74,6 +97,7 @@ class MaterialNeedController extends Controller
         return view('buyer.needs.edit', $this->formOptions() + [
             'need' => $need,
             'criteria' => $need->criteria(),
+            'photos' => $this->photos($need),
         ]);
     }
 

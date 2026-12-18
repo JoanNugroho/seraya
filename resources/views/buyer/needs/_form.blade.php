@@ -15,6 +15,10 @@
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/jenis-kain-v70.css') }}">
 @endpush
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/referensi-v71.css') }}">
+@endpush
+<script defer src="{{ asset('js/referensi-v71.js') }}"></script>
 <div class="pola" data-pola-form>
     <header>
         <div>
@@ -27,7 +31,7 @@
             @endforeach
         </nav>
     </header>
-    <form class="buku-pola" action="{{ $edit ? route('buyer.needs.update', $need) : route('buyer.needs.store') }}" method="POST" novalidate>
+    <form class="buku-pola" action="{{ $edit ? route('buyer.needs.update', $need) : route('buyer.needs.store') }}" method="POST" enctype="multipart/form-data" novalidate>
         @csrf
         @if ($edit) @method('PUT') @endif
         <div class="halaman-pola">
@@ -108,7 +112,21 @@
             <section id="langkah-1" data-langkah aria-labelledby="judul-sifat">
                 <h2 id="judul-sifat" tabindex="-1">Spesifikasi kain</h2>
                 <p>Aktifkan <b>Wajib</b> untuk syarat yang harus dipenuhi. Isian lain menjadi preferensi.</p>
-                <div class="syarat-kain">
+                <div id="upload71" data-photos="{{ json_encode($photos ?? []) }}">
+    @foreach ($errors->get('photos.*') as $messages)
+        <x-alert jenis="error">{{ $messages[0] }}</x-alert>
+    @endforeach
+    @error('photos') <x-alert jenis="error">{{ $message }}</x-alert> @enderror
+    <div id="send71" hidden></div>
+<div class="uhead"><strong>Foto referensi</strong> <small>Opsional</small><b id="counter"></b></div>
+<p>Tunjukkan contoh warna, motif, atau tekstur kain yang kamu cari.</p>
+<input type="file" hidden multiple accept="image/jpeg,image/png,image/webp" id="file71">
+<div id="drop71"><svg viewBox="0 0 24 24" width="32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 4H5q-2 0-2 2v12q0 2 2 2h14q2 0 2-2v-7M3 17l5-5 4 4 4-4 5 5M19 1v8M15 5h8"/><circle cx="10" cy="9" r="1"/></svg>
+<div><b>Pilih atau tarik foto ke sini</b><p>JPG, PNG, WebP · Maks. 3 foto, 2 MB per foto</p></div>
+<button type="button" class="solid71" id="pick71">Pilih foto</button></div>
+<div id="error71" role="alert"></div><div id="thumb71"></div>
+<div class="note71"><span>Foto hanya sebagai acuan. Pencocokan tetap mengikuti spesifikasi.</span></div>
+</div><div class="syarat-kain">
                     @foreach (['thickness' => 'Ketebalan', 'condition' => 'Kondisi minimal', 'color' => 'Warna', 'pattern' => 'Motif', 'dimension' => 'Ukuran minimal'] as $key => $label)
                         <div data-atribut>
                             @switch($key)
@@ -136,7 +154,7 @@
 
             <section id="langkah-2" data-langkah aria-labelledby="judul-paket">
                 <h2 id="judul-paket" tabindex="-1">Periksa kebutuhan</h2>
-                <dl class="cek-pola" data-cek hidden></dl>
+                <dl class="cek-pola" data-cek hidden></dl><div id="review71"></div>
                 <fieldset class="paket-pola">
                     <legend>Kalau digabung dari beberapa penyedia</legend>
                     <x-form.checkbox name="uniform_color" label="Samakan warna kain" :checked="$criteria->uniformColor" />
@@ -156,7 +174,7 @@
         </div>
 
         <aside class="label-proyek" data-tiket hidden>
-            <div class="alas-perca">
+            <div id="cover71"></div><div class="alas-perca" hidden>
                 <img src="{{ asset('images/dashboard/perca.webp') }}" alt="" data-gambar>
                 <span>Contoh kain</span>
             </div>
