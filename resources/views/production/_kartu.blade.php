@@ -21,7 +21,10 @@
         <div class="row planfoot">
             <div class="inline"><x-karya.ikon nama="layers" /> {{ $bahan[0]['material'] ?? '' }} {{ count($bahan)>1 ? '+'.(count($bahan)-1) : '' }}</div>
             @if ($detail)
-                <a class="btn outline" href="{{ route('buyer.plans.edit', $plan) }}"><x-karya.ikon nama="edit" /> Ubah rencana</a>
+                <div class="aksi-tersimpan">
+                    <a class="btn outline" href="{{ route('buyer.plans.edit', $plan) }}"><x-karya.ikon nama="edit" /> Ubah rencana</a>
+                    <x-hapus-data jenis="rencana" :data="$plan" />
+                </div>
             @else
                 <a class="btn" href="{{ route('buyer.plans.show', $plan) }}">Lihat rencana <x-karya.ikon nama="arrow" /></a>
             @endif

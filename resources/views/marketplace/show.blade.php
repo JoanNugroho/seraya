@@ -89,6 +89,7 @@
                     <div class="aksi-bahan">
                         <p>Ini penawaranmu.</p>
                         <x-button :href="route('provider.offers.edit', $offer)" variant="kedua">Ubah penawaran</x-button>
+                        <x-hapus-data jenis="penawaran" :data="$offer" />
                     </div>
                 @elseif (auth()->user()->isRole(\App\Enums\UserRole::Buyer))
                     <div class="aksi-bahan">

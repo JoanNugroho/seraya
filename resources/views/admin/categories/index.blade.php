@@ -51,7 +51,7 @@
                             <p>Masih dipakai. Kategori ini belum bisa dihapus.</p>
                         @else
                             <p>Belum ada penawaran atau kebutuhan yang memakai kategori ini.</p>
-                            <button type="submit" form="hapus-{{ $category->id }}" class="min-h-12 cursor-pointer font-semibold text-merah-tombol hover:underline">Hapus kategori</button>
+                            <x-hapus-data jenis="kategori" :data="$category" :form="'hapus-'.$category->id" />
                         @endif
                         <x-slot:aksi>
                             <x-button :href="route('marketplace.index', ['category_id' => $category->id])" variant="kedua">Lihat katalog</x-button>

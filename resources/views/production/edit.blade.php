@@ -4,4 +4,5 @@
 
 @section('content')
     @include('production._form')
+    <x-hapus-data jenis="rencana" :data="$plan" />
 @endsection

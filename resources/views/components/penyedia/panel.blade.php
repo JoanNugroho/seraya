@@ -29,7 +29,7 @@
     @endunless
     <x-slot:aksi>
         @if (request()->routeIs('provider.offers.index'))
-            <button type="submit" form="hapus-{{ $offer->id }}" class="min-h-12 cursor-pointer px-4 font-semibold text-merah-tombol">Hapus</button>
+            <x-hapus-data jenis="penawaran" :data="$offer" :form="'hapus-'.$offer->id" />
         @else
             <x-button :href="route('provider.offers.index')" variant="kedua">Penawaran saya</x-button>
         @endif

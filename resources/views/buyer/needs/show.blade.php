@@ -38,7 +38,10 @@
                 <div class="line71"><h1>{{ Karya::teks($need->title) }}</h1><b>{{ $need->status->label() }}</b></div>
                 <p>Dibuat {{ $need->created_at?->locale('id')->isoFormat('D MMM YYYY') }}</p>
             </div>
-            <x-aksi-kain id="edit71" :href="route('buyer.needs.edit', $need)"><x-karya.ikon nama="edit" /> Ubah kebutuhan</x-aksi-kain>
+            <div class="aksi-tersimpan">
+                <x-aksi-kain id="edit71" :href="route('buyer.needs.edit', $need)"><x-karya.ikon nama="edit" /> Ubah kebutuhan</x-aksi-kain>
+                <x-hapus-data jenis="kebutuhan" :data="$need" />
+            </div>
         </div>
         <div class="panel71">
             @include('buyer.needs._gallery')
@@ -92,10 +95,5 @@
                 @endforeach
             </details>
         @endif
-        <form method="POST" action="{{ route('buyer.needs.destroy', $need) }}" data-konfirmasi="Hapus kebutuhan ini? Kalau sudah punya permintaan pengadaan, kebutuhan akan ditutup, bukan dihapus.">
-            @csrf
-            @method('DELETE')
-            <button type="submit" class="link danger">Hapus kebutuhan</button>
-        </form>
     </div>
 @endsection

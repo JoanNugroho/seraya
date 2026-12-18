@@ -38,10 +38,5 @@
         @if (filled(Karya::teks($plan->note)))
             <aside class="note"><x-karya.ikon nama="note" /><div><b>Catatan</b><p>{{ Karya::teks($plan->note) }}</p></div></aside>
         @endif
-        <form method="POST" action="{{ route('buyer.plans.destroy', $plan) }}" data-konfirmasi="Hapus rencana ini? Kebutuhan yang sudah dibuat dari rencana ini tetap ada.">
-            @csrf
-            @method('DELETE')
-            <button class="link danger">Hapus rencana</button>
-        </form>
     </div>
 @endsection

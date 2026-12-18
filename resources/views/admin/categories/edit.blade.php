@@ -17,6 +17,9 @@
                     <a href="{{ route('admin.categories.index') }}" class="inline-flex min-h-12 items-center font-semibold text-teal">Batal</a>
                 </div>
             </form>
+            @unless ($category->offers()->exists() || $category->needs()->exists())
+                <x-hapus-data jenis="kategori" :data="$category" />
+            @endunless
         </x-card>
         <aside class="saringan hidden rounded-3xl py-6 lg:block">
             <div class="carik">

@@ -17,6 +17,7 @@
                     <a href="{{ route('provider.offers.index') }}" class="inline-flex min-h-12 items-center px-3 font-semibold text-teal">Batal</a>
                 </div>
             </form>
+            <x-hapus-data jenis="penawaran" :data="$offer" />
         </x-card>
         <x-ringkasan-form />
     </div>
