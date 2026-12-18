@@ -72,17 +72,28 @@ class ProductionPlanServiceTest extends TestCase
         $this->assertSame(1, MaterialNeed::count());
     }
 
-    public function test_createNeed_mencatat_jenis_kain_sebagai_kriteria_preferensi(): void
+    public function test_createNeed_mencatat_jenis_kain_sebagai_syarat_wajib(): void
     {
         $kategori = \App\Models\MaterialCategory::factory()->create();
         $plan = ProductionPlan::factory()->create(['material_recipe' => [$this->row(['category_id' => $kategori->id])]]);
 
         $need = (new ProductionPlanService)->createNeed($plan, 0);
+        $kriteria = \App\DTOs\NeedCriteria::fromJson($need->required_attributes, $need->preferred_attributes);
 
         $this->assertSame($kategori->id, $need->category_id);
-        $this->assertSame([], $need->required_attributes);
-        $this->assertSame($kategori->id, $need->preferred_attributes['category_id']);
-        $this->assertSame($kategori->id, \App\DTOs\NeedCriteria::fromJson($need->required_attributes, $need->preferred_attributes)->categoryId);
+        $this->assertSame($kategori->id, $need->required_attributes['category_id']);
+        $this->assertSame($kategori->id, $kriteria->categoryId);
+        $this->assertTrue($kriteria->categoryRequired);
+    }
+
+    public function test_createNeed_tanpa_jenis_kain_tidak_menambah_syarat(): void
+    {
+        $plan = ProductionPlan::factory()->create(['material_recipe' => [$this->row(['category_id' => null])]]);
+
+        $need = (new ProductionPlanService)->createNeed($plan, 0);
+
+        $this->assertNull($need->category_id);
+        $this->assertArrayNotHasKey('category_id', $need->required_attributes ?? []);
     }
 
     public function test_need_id_basi_dianggap_belum_dibuat(): void

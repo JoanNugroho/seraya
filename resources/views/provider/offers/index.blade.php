@@ -11,7 +11,13 @@
     <x-filter-rak :filters="$filters" :status="$status" :total="$offers->total()" />
     @if ($offers->isEmpty())
         <x-empty-state kain :aksi-href="route('provider.offers.create')" aksi-label="Tambah material">
-            {{ $status ? 'Belum ada penawaran dengan status ini.' : 'Belum ada penawaran. Tambahkan material pertamamu.' }}
+            @if ($status)
+                Belum ada penawaran dengan status ini.
+            @elseif (auth()->user()->offers()->exists())
+                Semua penawaranmu sedang nonaktif. Lihat di tab Nonaktif.
+            @else
+                Belum ada penawaran. Tambahkan material pertamamu.
+            @endif
         </x-empty-state>
     @else
         <ul class="rak inventaris">

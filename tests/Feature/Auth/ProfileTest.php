@@ -24,7 +24,7 @@ class ProfileTest extends TestCase
 
         $this->actingAs($user)->patch(route('profile.update'), [
             'name' => 'Sari Rajut',
-            'phone' => '0899',
+            'phone' => '0812 3456 7890',
             'location' => 'Klaten',
             'role' => 'admin',
             'email' => 'lain@contoh.test',

@@ -1,0 +1,46 @@
+/* Halaman dampak penyedia: menumpang dampak-pengrajin.css, hanya keadaan kosong dan catatan. */
+.usage-kosong .menunggu {
+    font-size: clamp(26px, 3.2vw, 38px);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin: 14px 0 16px;
+    max-width: 62%;
+}
+.usage-kosong .meter {
+    background: transparent;
+    border: 1.5px dashed #ffe29a99;
+}
+.usage-kosong .meter::before {
+    display: none;
+}
+.usage-kosong img {
+    opacity: 0.92;
+}
+.stats.langkah > div:not(:first-child) {
+    gap: 14px;
+    line-height: 1.45;
+}
+.stats.langkah span {
+    min-width: 0;
+}
+.catatan-dampak {
+    margin-top: 14px;
+    padding-left: 4px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #526972;
+    max-width: 80ch;
+}
+@media (max-width: 480px) {
+    .usage-kosong .menunggu {
+        font-size: 26px;
+        max-width: 60%;
+    }
+    .stats.langkah > div:not(:first-child) {
+        display: flex;
+        min-height: 64px;
+    }
+    .catatan-dampak {
+        font-size: 13px;
+    }
+}

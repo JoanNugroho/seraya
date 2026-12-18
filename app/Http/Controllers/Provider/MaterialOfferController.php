@@ -33,7 +33,10 @@ class MaterialOfferController extends Controller
             'offers' => $request->user()->offers()->with(['category', 'images', 'provider'])
                 ->when($status === 'available', fn ($q) => $q->available())
                 ->when($status === 'empty', fn ($q) => $q->where('quantity_available', '<=', 0))
-                ->when($status === 'inactive', fn ($q) => $q->where('status', OfferStatus::Inactive))
+                // Penawaran nonaktif hanya tampil di tab "Nonaktif", tidak ikut di "Semua".
+                ->when($status === 'inactive',
+                    fn ($q) => $q->where('status', OfferStatus::Inactive),
+                    fn ($q) => $q->where('status', '!=', OfferStatus::Inactive))
                 ->latest()->orderByDesc('id')->paginate(15)->withQueryString(),
         ]);
     }

@@ -75,6 +75,18 @@ class ProviderOfferCrudTest extends TestCase
             ->assertOk()->assertSee('Punyaku')->assertDontSee('Punya orang');
     }
 
+    public function test_penawaran_nonaktif_hanya_tampil_di_tab_nonaktif(): void
+    {
+        $provider = User::factory()->provider()->create();
+        MaterialOffer::factory()->for($provider, 'provider')->create(['title' => 'Masih aktif']);
+        MaterialOffer::factory()->for($provider, 'provider')->create(['title' => 'Sudah nonaktif', 'status' => \App\Enums\OfferStatus::Inactive]);
+
+        $this->actingAs($provider)->get(route('provider.offers.index'))
+            ->assertSee('Masih aktif')->assertDontSee('Sudah nonaktif');
+        $this->actingAs($provider)->get(route('provider.offers.index', ['status' => 'inactive']))
+            ->assertSee('Sudah nonaktif')->assertDontSee('Masih aktif');
+    }
+
     public function test_halaman_tambah_dan_edit_tampil(): void
     {
         $provider = User::factory()->provider()->create();

@@ -4,7 +4,7 @@
     $coretanKain = $aksiAdmin || request()->routeIs(
         'admin.categories.index',
         'buyer.dashboard', 'buyer.plans.index', 'buyer.needs.index', 'buyer.needs.show', 'buyer.procurement.index', 'buyer.impact.index',
-        'provider.dashboard', 'provider.offers.index', 'provider.demand'
+        'provider.dashboard', 'provider.offers.index', 'provider.demand', 'provider.impact.index'
     );
 @endphp
 @once

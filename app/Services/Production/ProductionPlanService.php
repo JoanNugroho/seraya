@@ -140,8 +140,12 @@ class ProductionPlanService
             $need->category_id = MaterialCategory::whereKey($row['category_id'] ?? null)->value('id');
             $need->required_quantity = $this->lineQuantity($plan->target_quantity, $row['usage_per_unit'], $row['waste_percent'] ?? 0);
             $need->unit = Unit::from($row['unit']);
-            // Jenis kain dari resep dicatat juga sebagai kriteria, supaya pencocokan dan formulir ubah memakainya.
-            [$need->required_attributes, $need->preferred_attributes] = NeedCriteria::fromForm(['category_id' => $need->category_id])->toJson();
+            // Jenis kain dari resep dicatat sebagai syarat wajib, supaya paket tidak mencampur jenis kain lain.
+            // Pengrajin tetap bisa mengubahnya menjadi preferensi di formulir ubah kebutuhan.
+            [$need->required_attributes, $need->preferred_attributes] = NeedCriteria::fromForm([
+                'category_id' => $need->category_id,
+                'category_required' => $need->category_id !== null,
+            ])->toJson();
             $need->save();
 
             $recipe[$index]['need_id'] = $need->id;

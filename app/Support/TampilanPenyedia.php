@@ -27,7 +27,8 @@ final class TampilanPenyedia
     {
         $akun = self::AKUN[$user->email] ?? null;
 
-        return $akun && $user->name === 'Data contoh – Penyedia '.$akun[0] ? $akun[1] : $user->name;
+        // Nama tampilan tetap berlabel "Data contoh" agar tidak terlihat seperti pengguna sungguhan.
+        return $akun && $user->name === 'Data contoh – Penyedia '.$akun[0] ? $akun[1].' (data contoh)' : $user->name;
     }
 
     public static function material(MaterialOffer $offer, User $user): object
@@ -64,7 +65,7 @@ final class TampilanPenyedia
         $bahan = self::material($item->offer, $user);
 
         if (isset(self::AKUN[$user->email]) && $request->buyer->email === 'pengrajin@contoh.seraya.test') {
-            $pengrajin = $pengrajin === 'Data contoh – Pengrajin Keset' ? 'Nisa Rahma' : $pengrajin;
+            $pengrajin = $pengrajin === 'Data contoh – Pengrajin Keset' ? 'Nisa Rahma (data contoh)' : $pengrajin;
             if ($kebutuhan === 'Data contoh – 10 kg jeans tebal untuk tas') {
                 $kebutuhan = '10 kg denim tebal untuk tas belanja';
             }
