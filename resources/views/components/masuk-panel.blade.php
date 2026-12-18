@@ -6,7 +6,6 @@
     $satuan = $item->unit->label();
     $diminta = (float) $item->requested_quantity;
     $stok = (float) $item->offer->quantity_available;
-    $pengrajin = $item->request->buyer;
     $batal = $item->request->status === ProcurementStatus::Cancelled;
     $menunggu = !$batal && $item->provider_status === ProviderItemStatus::Pending;
     $galat = $errors->has('provider_note') && (int) old('item') === $item->id;
@@ -57,12 +56,7 @@
     @elseif ($batal)
         <p>Permintaan dibatalkan pengrajin. Tidak perlu dijawab lagi.</p>
     @elseif ($item->provider_status === ProviderItemStatus::Accepted)
-        @if ($pengrajin->phone)
-            <p>Hubungi pengrajin untuk serah terima.</p>
-            <x-button :href="'tel:'.preg_replace('/[^0-9+]/', '', $pengrajin->phone)" variant="kedua">{{ $pengrajin->phone }}</x-button>
-        @else
-            <p>Pengrajin belum mengisi nomor telepon.</p>
-        @endif
+        <x-kontak-permintaan :item="$item" :permintaan="$item->request" />
     @else
         @if ($teks->balasan)
             <p><strong>Balasanmu</strong><br>{{ $teks->balasan }}</p>

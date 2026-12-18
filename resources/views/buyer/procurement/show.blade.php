@@ -11,6 +11,9 @@
     $rupiah = fn ($v) => 'Rp'.number_format((float) $v, 0, ',', '.');
     $satuan = $procurement->need->unit->label();
     $items = $procurement->items;
+    if (auth()->id() === $procurement->buyer_id) {
+        $procurement->setRelation('buyer', auth()->user());
+    }
     $dibatalkan = $procurement->status === ProcurementStatus::Cancelled;
     $berjalan = in_array($procurement->status, [ProcurementStatus::Pending, ProcurementStatus::PartiallyAccepted, ProcurementStatus::Rejected], true);
     $bisaCariPengganti = $berjalan && $remaining > 0 && $procurement->need->status === NeedStatus::Open;
@@ -19,7 +22,6 @@
     $jumlahTerima = $hitung(ProviderItemStatus::Accepted);
     $jumlahTunggu = $hitung(ProviderItemStatus::Pending);
     $jumlahTolak = $hitung(ProviderItemStatus::Rejected);
-    $telepon = fn (?string $nomor) => preg_replace('/[^0-9+]/', '', (string) $nomor);
     $target = (float) $procurement->need->required_quantity;
     $setuju = $items->where('provider_status', ProviderItemStatus::Accepted)->sum('requested_quantity');
     $tunggu = $items->where('provider_status', ProviderItemStatus::Pending)->sum('requested_quantity');
@@ -129,21 +131,13 @@
                         </p>
                         <button type="button" class="link" data-buka-jawaban hidden aria-controls="jawaban-{{ $item->id }}">{{ $terima ? 'Lihat penerimaan' : 'Rincian' }} <x-karya.ikon nama="right" /></button>
                     </div>
+                    @if ($terima && !$dibatalkan)
+                        <x-kontak-permintaan :item="$item" :permintaan="$procurement" />
+                    @endif
                     <div id="jawaban-{{ $item->id }}" class="rincian60" @if ($errors->has('impact_'.$item->id) || (string) old('_item') === (string) $item->id) data-galat @endif>
                         <p><b>{{ $bahan->judul }}</b> · {{ $item->offer->location }}</p>
                         @if ($bahan->deskripsi)<p>{{ $bahan->deskripsi }}</p>@endif
                         @if ($terima)
-                            <p>Sepakati pengiriman dan serah terima langsung dengan penyedia.</p>
-                            @if ($item->provider->phone)
-                                <p class="mt-1">Hubungi untuk serah terima:</p>
-                                <a href="tel:{{ $telepon($item->provider->phone) }}"
-                                    class="mt-2 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-white px-5 font-sans font-semibold text-teal no-underline ring-[1.5px] ring-garis ring-inset hover:ring-teal-logo">
-                                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 2.5h-2a2 2 0 0 0-2 2.2 15 15 0 0 0 12.8 12.8 2 2 0 0 0 2.2-2v-2l-3.5-1.5-1.7 1.7a11 11 0 0 1-4.5-4.5L9.5 7.5 8 4Z"/></svg>
-                                    {{ $item->provider->phone }}
-                                </a>
-                            @else
-                                <p class="mt-1 text-abu">Penyedia belum mengisi nomor telepon.</p>
-                            @endif
                             @include('impact._form', ['item' => $item])
 
                         @endif

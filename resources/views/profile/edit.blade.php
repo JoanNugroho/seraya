@@ -46,7 +46,7 @@
                 </x-form.field>
                 <x-form.field name="phone" label="Nomor telepon (opsional)" type="tel" :value="$user->phone"
                     autocomplete="tel" inputmode="tel" placeholder="Contoh 0812 3456 7890"
-                    :hint="$user->isAdmin() ? null : 'Kontak dibagikan untuk serah terima setelah permintaan diterima.'">
+                    :hint="$user->isAdmin() ? null : 'Gunakan nomor WhatsApp aktif, misalnya 0812 3456 7890. Kontak dibagikan untuk serah terima setelah permintaan diterima.'">
                     <x-slot:awalan>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
                             <path d="M7 3H4a2 2 0 0 0-2 2c.7 8.9 8.1 16.3 17 17a2 2 0 0 0 2-2v-3.5l-5.2-2.1-2.2 2.2a16 16 0 0 1-6.2-6.2l2.2-2.2L7 3Z"/>

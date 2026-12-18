@@ -1,0 +1,67 @@
+.jawaban .kontak74 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    padding: 25px;
+    color: #174a45;
+    background: linear-gradient(105deg, #e5f1ef, #d6ebe6);
+    outline: 1px dashed #7bada4;
+    outline-offset: -7px;
+    border-radius: 20px;
+    overflow-wrap: anywhere;
+}
+.karya60 .jawaban .kontak74 { margin: 0 24px 20px; }
+.kontak74 .identitas74, .kontak74 .aksi74, .jawaban .kontak74 a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.kontak74 .identitas74 { flex: 1 1 265px; min-width: 0; }
+.jawaban .kontak74 h3 {
+    font: 650 23px/1.2 Fraunces, serif;
+    color: #154e48;
+    margin: 0 0 5px;
+}
+.kontak74 .identitas74 strong, .kontak74 .identitas74 span { display: block; font-size: 15px; }
+.kontak74 .inisial74 {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex: none;
+    border-radius: 50%;
+    background: #ffe7bb;
+    outline: 1px dashed #bf8044;
+    outline-offset: -5px;
+    font: 650 22px Fraunces, serif;
+    color: #89411c;
+}
+.kontak74 .aksi74 { flex: 1 1 365px; flex-wrap: wrap; }
+.kontak74 .aksi74:not(:has(a)) { display: none; }
+.jawaban .kontak74 a {
+    flex: 1 0 auto;
+    justify-content: center;
+    min-height: 48px;
+    border-radius: 30px;
+    padding: 10px 15px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    background: white;
+    color: #194c49;
+    border: 1px solid #a6cac1;
+    text-decoration: none;
+    transition: box-shadow .18s, transform .18s;
+}
+.jawaban .kontak74 a.wa74 { background: #11754f; color: white; border-color: #11754f; }
+.jawaban .kontak74 a:hover { transform: translateY(-2px); box-shadow: 0 4px 10px #083a3522; }
+.jawaban .kontak74 a:focus-visible { outline: 3px solid #164f4c; outline-offset: 3px; }
+.jawaban .kontak74 svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.jawaban .kontak74 small { flex: 1 0 100%; font-size: 13px; color: #405c59; line-height: 1.55; }
+@media(max-width: 600px) {
+    .karya60 .jawaban .kontak74 { margin: 0 10px 14px; }
+    .jawaban .kontak74 { padding: 20px; }
+    .jawaban .kontak74 a { flex-basis: 100%; padding-inline: 6px; gap: 7px; }
+    .jawaban .kontak74 h3 { font-size: 20px; }
+}
