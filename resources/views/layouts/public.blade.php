@@ -4,6 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>@yield('title', 'SERAYA — Every Fiber Holds Potential')</title>
+        @include('partials.favicon')
         <meta name="description" content="@yield('description', 'SERAYA: platform pengadaan material tekstil untuk UMKM kreatif dengan Collective Fabric Matching.')">
 
         {{-- Tandai lebih awal bahwa kain 3D akan dipakai, supaya jalur kain CSS tidak tampil lalu bergeser (CLS) --}}
