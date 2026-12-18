@@ -29,6 +29,23 @@ SERAYA dirancang sebagai platform yang mendukung:
 
 Tahap uji coba awal direncanakan berfokus di **Surakarta dan sekitarnya**.
 
+## Coba Demo
+
+Versi live SERAYA bisa dicoba di **https://seraya-eight.vercel.app/**. Gunakan akun berikut untuk masuk sesuai peran.
+
+| Peran | Email | Isi akun |
+|---|---|---|
+| Administrator | `admin@contoh.seraya.test` | Kelola pengguna, kategori, laporan, dan analitik |
+| Pengrajin / UMKM | `pengrajin@contoh.seraya.test` | Kebutuhan 10 kg jeans tebal, rencana produksi, hasil Collective Fabric Matching |
+| Penyedia A | `penyedia.a@contoh.seraya.test` | Penawaran 4 kg jeans tebal |
+| Penyedia B | `penyedia.b@contoh.seraya.test` | Penawaran 3 kg jeans tebal |
+| Penyedia C | `penyedia.c@contoh.seraya.test` | Penawaran 5 kg jeans tebal |
+| Penyedia D | `penyedia.d@contoh.seraya.test` | Penawaran 10 kg katun tipis |
+
+**Password:** tercantum di dokumen pendaftaran Techcomfest 2027 yang diterima juri. Password sengaja tidak ditulis di sini karena repository ini publik.
+
+Semua akun, penawaran, dan kebutuhan di atas adalah **Data contoh** dari contoh kasus README, bukan data pengguna sungguhan.
+
 ## Filosofi SERAYA
 
 **SERAT + DAYA**
@@ -42,6 +59,7 @@ SERAYA membawa filosofi bahwa setiap material memiliki potensi untuk menghasilka
 
 ## Daftar Isi
 
+- [Coba Demo](#coba-demo)
 - [Latar Belakang](#latar-belakang)
 - [Masalah yang Diselesaikan](#masalah-yang-diselesaikan)
 - [Solusi dan Nilai Utama](#solusi-dan-nilai-utama)
