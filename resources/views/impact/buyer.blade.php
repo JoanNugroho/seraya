@@ -3,7 +3,7 @@
 @section('title', 'Dampak material')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/dampak-pengrajin.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/dampak-pengrajin.css') }}?v=62">
 @endpush
 
 @section('content')
@@ -17,10 +17,10 @@
                 @include('dashboard.judul', ['judul' => 'Dampak material', 'denganBenang' => true])
                 <p>Pantau berapa banyak kain yang kamu terima dan pakai kembali.</p>
             </div>
-            <a class="cta" href="{{ route('buyer.procurement.index') }}">
+            <x-aksi-kain :href="route('buyer.procurement.index')">
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 16 5 5h14l3 11v4H2zM2 15h6l2 2h4l2-2h6"/></svg>
                 Permintaan saya <span aria-hidden="true">→</span>
-            </a>
+            </x-aksi-kain>
         </div>
     </div>
 
