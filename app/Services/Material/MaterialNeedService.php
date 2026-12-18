@@ -4,6 +4,7 @@ namespace App\Services\Material;
 
 use App\DTOs\NeedCriteria;
 use App\Enums\NeedStatus;
+use App\Models\MaterialCategory;
 use App\Models\MaterialNeed;
 use App\Models\User;
 
@@ -60,6 +61,19 @@ class MaterialNeedService
     /** @param  array<string, mixed>  $data */
     private function fill(MaterialNeed $need, array $data): void
     {
+        if (! empty($data['fabrics'])) {
+            $catalog = MaterialCategory::all(['id', 'name'])->keyBy(fn ($row) => mb_strtolower($row->name));
+            $choices = [];
+            foreach ($data['fabrics'] as $name) {
+                $category = $catalog->get(mb_strtolower($name));
+                $choices[] = ['id' => $category?->id, 'name' => $category?->name ?? $name];
+            }
+            if (count($choices) === 1 && $choices[0]['id']) {
+                $data['category_id'] = $choices[0]['id'];
+            } else {
+                $data['fabric_choices'] = $choices;
+            }
+        }
         $criteria = NeedCriteria::fromForm($data);
         [$required, $preferred] = $criteria->toJson();
 

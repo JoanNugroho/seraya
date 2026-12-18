@@ -1,0 +1,327 @@
+#jenis70 {
+    color: #173e46;
+    font-size: 16px;
+    line-height: 1.4;
+}
+#jenis70 button {
+    cursor: pointer;
+}
+.top70,
+#modes,
+#custom > div,
+#strict,
+#chips {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.top70 {
+    justify-content: space-between;
+}
+#modes {
+    padding: 4px;
+    background: #f4efe7;
+    border-radius: 13px;
+    gap: 2px;
+}
+#modes button {
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+}
+#modes [aria-pressed='true'],
+#add {
+    background: #245c61;
+    color: white;
+    outline: 1px dashed #c5ddd7;
+    outline-offset: -4px;
+}
+#help,
+#meaning {
+    font-size: 14px;
+    color: #526a70;
+    display: block;
+    margin: 9px 0 13px;
+}
+#choices {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+#choices button {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 7px;
+    background: white;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 12px;
+    min-height: 89px;
+    border: 1px solid #cadbda;
+    padding: 6px;
+    transition: transform 0.2s;
+}
+#choices button:hover {
+    transform: translateY(-2px);
+    border-color: #357976;
+}
+#choices img {
+    width: 58px;
+    height: 37px;
+    object-fit: cover;
+    transform: rotate(-5deg);
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 100%,
+        90% 87%,
+        80% 100%,
+        70% 87%,
+        60% 100%,
+        50% 87%,
+        40% 100%,
+        30% 87%,
+        20% 100%,
+        10% 87%,
+        0 100%
+    );
+}
+#choices button:nth-child(odd) img {
+    transform: rotate(5deg);
+}
+#choices img[src$='perca.webp'] {
+    object-fit: contain;
+    clip-path: none;
+}
+#choices button:last-child {
+    border: 1px dashed #ae7850;
+    color: #874122;
+    background: #fffaef;
+}
+#choices button[aria-pressed='true'] {
+    border: 1px solid #25797b;
+    background: #def1ed;
+    outline: 1px dashed #74aca9;
+    outline-offset: -5px;
+    color: #134c4a;
+}
+#choices [aria-pressed='true']:after {
+    content: '✓';
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    color: white;
+    background: #1c6964;
+    border-radius: 50%;
+    width: 19px;
+    line-height: 19px;
+    font-size: 13px;
+}
+#custom {
+    margin-top: 14px;
+    font-size: 14px;
+    font-weight: bold;
+}
+#custom input {
+    background: white;
+    width: 0;
+    flex: 1;
+    min-width: 100px;
+    border: 1px solid #9abec1;
+    border-radius: 11px;
+    padding: 11px;
+    font-weight: 500;
+}
+#custom > div {
+    margin-top: 5px;
+}
+#add {
+    border-radius: 10px;
+    padding: 12px 16px;
+}
+#chips:not(:empty) {
+    margin: 14px 0 0;
+}
+#chips button {
+    background: #e6f2ee;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 14px;
+    color: #145d58;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+#err {
+    color: #b43325;
+    font-size: 14px;
+}
+#strict {
+    margin-top: 14px;
+    border-top: 1px dashed #bed5d2;
+    padding: 14px 0 3px;
+    cursor: pointer;
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+#strict input {
+    appearance: none;
+    width: 48px;
+    flex: none;
+    height: 28px;
+    padding: 3px;
+    background: #cbd8d6;
+    border-radius: 40px;
+    cursor: pointer;
+}
+#strict input:checked {
+    background: #176961;
+}
+#strict input:before {
+    content: '';
+    display: block;
+    width: 22px;
+    height: 22px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px #0002;
+    transition: transform 0.2s;
+}
+#strict input:checked:before {
+    transform: translateX(20px);
+}
+#meaning {
+    margin: 2px 0 0;
+}
+#jenis70 [hidden] {
+    display: none !important;
+}
+[data-jenis],
+[data-cek] dd {
+    overflow-wrap: anywhere;
+}
+@media (max-width: 650px) {
+    #choices {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #modes {
+        width: 100%;
+        flex-wrap: nowrap;
+    }
+    #modes button {
+        flex: 1;
+        padding: 10px 2px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+    #choices button {
+        font-size: 13px;
+    }
+    #add {
+        padding: 12px 9px;
+    }
+}
+body .buku-pola .aksi-pola [data-batal]:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: #fffaf4;
+    border: 1px solid #c39277;
+    border-radius: 15px;
+    color: #8c402a;
+    padding: 0 23px;
+    min-height: 48px;
+    outline: 1px dashed #dab29b;
+    outline-offset: -5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        background 0.2s,
+        transform 0.2s;
+}
+body .buku-pola .aksi-pola [data-batal]:hover {
+    background: #f9e6d8;
+    transform: translateY(-2px);
+}
+#strict:has(:checked) #lock {
+    color: #18635c;
+}
+#strict:has(:checked) #lock:after {
+    content: 'Wajib';
+    font-size: 12px;
+    background: #d8f1ea;
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin-left: 10px;
+}
+#cancel70 {
+    margin: auto;
+    border-radius: 22px;
+    padding: 28px;
+    background: #fffefa;
+    color: #1f4346;
+    width: min(400px, 92vw);
+}
+#cancel70::backdrop {
+    background: #1c363965;
+}
+#cancel70 button {
+    border-radius: 28px;
+    padding: 10px 16px;
+    background: #dfefea;
+    margin-top: 16px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+#cancel70 button + button {
+    background: #aa392a;
+    color: white;
+}
+#cancel70 h2 {
+    font:
+        650 24px Fraunces,
+        serif;
+    margin-bottom: 8px;
+}
+@media (max-width: 23rem) {
+    body.db-page > header [data-menu-tombol] {
+        padding-inline: 8px;
+    }
+    body.db-page > header [data-menu-tombol] svg {
+        display: none;
+    }
+}
+#fabric:focus-visible {
+    outline: 2px solid #24746c;
+    outline-offset: 1px;
+}
+
+#jenis70[hidden],
+.buku-pola .pilih-jenis[hidden] {
+    display: none !important;
+}
+#jenis70 button:focus-visible,
+#strict input:focus-visible {
+    outline: 3px solid #24645f;
+    outline-offset: 2px;
+}
+#jenis70 #choices button {
+    overflow-wrap: anywhere;
+}
+#jenis70 #choices button[aria-pressed='true'] img {
+    max-width: 65%;
+}
+#strict small {
+    overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+    #jenis70 *,
+    body .buku-pola .aksi-pola [data-batal] {
+        transition: none !important;
+    }
+}

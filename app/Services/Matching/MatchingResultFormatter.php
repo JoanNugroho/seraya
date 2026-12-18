@@ -32,7 +32,7 @@ class MatchingResultFormatter
 
         $ringkasan = "Memenuhi {$this->number($total)} dari {$this->number($needed)} {$u} ({$percent}%) dari {$n} penyedia.";
 
-        $alasan = ['Kecocokan material rata-rata '.$this->number($bundle->compatibility()).' dari 100.'];
+        $alasan = ['Skor kecocokan material '.$this->number($ranked->components['kecocokan']['nilai']).' dari 100.'];
         $cost = $bundle->estimatedCost();
         if ($cost !== null) {
             $alasan[] = 'Estimasi biaya Rp'.number_format($cost, 0, ',', '.')
@@ -43,7 +43,7 @@ class MatchingResultFormatter
         }
         $alasan[] = $n === 1 ? 'Cukup dari 1 penyedia.' : "Melibatkan {$n} penyedia.";
 
-        $peringatan = [];
+        $peringatan = array_values(array_filter($ranked->notes, fn ($note) => $note !== 'Harga belum lengkap'));
         $short = round($needed - $total, 2);
         if ($short > 0) {
             $peringatan[] = "Kurang {$this->number($short)} {$u} dari kebutuhan. Ini pemenuhan sebagian.";

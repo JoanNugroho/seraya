@@ -155,11 +155,22 @@ class ProcurementService
             throw new ProcurementException('Tidak ada sisa kebutuhan yang perlu dicarikan.');
         }
 
+        $covered = [];
+        $criteria = $request->need->criteria();
+        if (count($criteria->fabrics) > 1) {
+            $existing = $request->items()->with('offer.category')
+                ->whereIn('provider_status', [ProviderItemStatus::Accepted, ProviderItemStatus::Pending])->get();
+            foreach ($existing as $item) {
+                $covered[] = $criteria->fabricIndex($item->offer);
+            }
+        }
+
         return $this->matching->run(
             $request->need,
             quantity: $remaining,
             excludeOfferIds: $request->items()->pluck('offer_id')->all(),
             forRequestId: $request->id,
+            covered: $covered,
         );
     }
 
@@ -177,7 +188,7 @@ class ProcurementService
         if ((float) $bundle->total_quantity > $this->remainingQuantity($request) + 0.001) {
             throw new ProcurementException('Paket ini melebihi sisa kebutuhan. Jalankan pencocokan ulang lagi.');
         }
-        $this->ensureStillAvailable($bundle);
+        $this->ensureStillAvailable($bundle, $request);
 
         return DB::transaction(function () use ($request, $bundle) {
             $this->addItems($request, $bundle);
@@ -202,10 +213,23 @@ class ProcurementService
     }
 
     /** Stok bisa berubah antara matching dan pengiriman; periksa ulang sebelum mengirim. */
-    private function ensureStillAvailable(MatchBundle $bundle): void
+    private function ensureStillAvailable(MatchBundle $bundle, ?ProcurementRequest $request = null): void
     {
+        $criteria = $bundle->run->need->criteria();
+        $missing = array_keys($criteria->fabrics);
+        if ($request && $criteria->categoryRequired && $missing) {
+            foreach ($request->items()->with('offer.category')->whereIn('provider_status', [ProviderItemStatus::Pending, ProviderItemStatus::Accepted])->get() as $existing) {
+                $missing = array_diff($missing, [$criteria->fabricIndex($existing->offer)]);
+            }
+        }
         foreach ($bundle->items as $bundleItem) {
-            $offer = $bundleItem->offer->fresh(['provider']);
+            $offer = $bundleItem->offer->fresh(['provider', 'category']);
+            if ($criteria->categoryRequired) {
+                if (! $criteria->matchesFabric($offer)) {
+                    throw new ProcurementException('Jenis kain berubah. Jalankan pencocokan lagi.');
+                }
+                $missing = array_diff($missing, [$criteria->fabricIndex($offer)]);
+            }
             $ok = $offer->status === OfferStatus::Active
                 && $offer->provider->isActive()
                 && (float) $offer->quantity_available >= (float) $bundleItem->allocated_quantity;
@@ -213,6 +237,9 @@ class ProcurementService
             if (! $ok) {
                 throw new ProcurementException("Stok {$offer->title} berubah sejak matching. Jalankan matching lagi.");
             }
+        }
+        if ($criteria->categoryRequired && $missing) {
+            throw new ProcurementException('Paket belum memuat semua jenis wajib. Jalankan pencocokan lagi.');
         }
     }
 

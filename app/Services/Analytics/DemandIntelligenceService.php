@@ -49,7 +49,11 @@ class DemandIntelligenceService
 
         $rows = [];
         foreach ($needs as $need) {
-            $nama = $need->category?->name ?? self::JENIS_BEBAS;
+            $nama = $need->category?->name ?? match (count($need->criteria()->fabrics)) {
+                0 => self::JENIS_BEBAS,
+                1 => 'Kain lainnya',
+                default => 'Campur kain',
+            };
             $rows[$nama] ??= ['kategori' => $nama, 'terbuka' => 0, 'jumlah' => [], 'baru' => 0, 'category_id' => $need->category_id];
             if ($need->status === NeedStatus::Open) {
                 $rows[$nama]['terbuka']++;

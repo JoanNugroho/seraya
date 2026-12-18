@@ -5,8 +5,16 @@
     $unit = is_string($unit) && isset($units[$unit]) ? $unit : '';
     $jenis = old('category_id', $edit ? $criteria->categoryId : request()->integer('category_id'));
     $jenis = is_numeric($jenis) && isset($categories[$jenis]) ? (int) $jenis : null;
+    $pilihan = session()->hasOldInput() ? old('fabrics', []) : array_column($criteria->fabrics, 'name');
+    $pilihan = collect(is_array($pilihan) ? $pilihan : [])->filter(fn ($item) => is_string($item))->values()->all();
+    if (! $pilihan && $jenis) {
+        $pilihan = [$categories[$jenis]];
+    }
     $tahap = ['Bahan', 'Spesifikasi', 'Periksa'];
 @endphp
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/jenis-kain-v70.css') }}">
+@endpush
 <div class="pola" data-pola-form>
     <header>
         <div>
@@ -61,6 +69,40 @@
                     @error('category_id') <p id="jenis-error" class="galat-pola">{{ $message }}</p> @enderror
                     <x-form.sakelar name="category_required" label="Hanya jenis ini" :checked="$criteria->categoryRequired" konteks="Jenis kain" />
                 </fieldset>
+                <section id="jenis70" aria-label="Jenis kain" hidden>
+                    <div class="top70">
+                        <strong>Jenis kain</strong>
+                        <div id="modes" role="group" aria-label="Cara memilih kain">
+                            <button type="button">Bebas</button>
+                            <button type="button">Satu jenis</button>
+                            <button type="button">Campur kain</button>
+                        </div>
+                    </div>
+                    <p id="help"></p>
+                    <div id="choices"></div>
+                    <div id="custom" hidden>
+                        <label for="fabric">Nama kain lainnya</label>
+                        <div>
+                            <input id="fabric" maxlength="100" placeholder="Mis. Rayon">
+                            <button type="button" id="add">+ Tambah</button>
+                        </div>
+                    </div>
+                    <div id="chips"></div>
+                    <div id="saved-fabrics" hidden></div>
+                    <p id="err" role="alert"></p>
+                    <label id="strict">
+                        <span><b id="lock"></b><small id="meaning"></small></span>
+                    </label>
+                </section>
+                @if ($errors->has('fabrics') || $errors->has('fabrics.*') || $errors->has('fabric_mode'))
+                    <p class="galat-pola" aria-invalid="true">{{ $errors->first('fabrics') ?: $errors->first('fabrics.*') ?: $errors->first('fabric_mode') }}</p>
+                @endif
+                <div id="pilihan-awal" hidden>
+                    @foreach ($pilihan as $namaKain)
+                        <input type="hidden" name="fabrics[]" value="{{ $namaKain }}" @disabled($jenis !== null)>
+                    @endforeach
+                </div>
+                <script src="{{ asset('js/jenis-kain-v70.js') }}" defer></script>
             </section>
 
             <section id="langkah-1" data-langkah aria-labelledby="judul-sifat">
@@ -106,7 +148,7 @@
                 @endif
             </section>
             <div class="aksi-pola">
-                <a href="{{ $batal }}" data-batal>Batal</a>
+                <a href="{{ $batal }}" data-batal><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg>Batal</a>
                 <button type="button" data-mundur hidden><x-ikon nama="panah" class="rotate-180" /> Kembali</button>
                 <button type="button" data-lanjut hidden>Lanjut <x-ikon nama="panah" /></button>
                 <button type="submit">{{ $edit ? 'Simpan perubahan' : 'Simpan kebutuhan' }} <x-ikon nama="check" /></button>
@@ -129,4 +171,10 @@
             </div>
         </aside>
     </form>
+    <dialog id="cancel70" aria-labelledby="ct70">
+        <h2 id="ct70">Batalkan {{ $edit ? 'perubahan' : 'kebutuhan' }}?</h2>
+        <p>Isian yang belum disimpan akan hilang.</p>
+        <button type="button">Tetap isi</button>
+        <button type="button">Ya, batalkan</button>
+    </dialog>
 </div>

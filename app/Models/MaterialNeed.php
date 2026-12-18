@@ -39,6 +39,13 @@ class MaterialNeed extends Model
         return NeedCriteria::fromJson($this->required_attributes, $this->preferred_attributes);
     }
 
+    public function fabricLabel(): ?string
+    {
+        $choices = $this->criteria()->fabrics;
+
+        return $choices ? implode(', ', array_column($choices, 'name')) : $this->category?->name;
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

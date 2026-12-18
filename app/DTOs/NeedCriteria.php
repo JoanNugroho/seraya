@@ -4,6 +4,7 @@ namespace App\DTOs;
 
 use App\Enums\MaterialCondition;
 use App\Enums\Thickness;
+use App\Models\MaterialOffer;
 
 /**
  * Kriteria kebutuhan material: setiap atribut punya nilai target dan tanda wajib/preferensi.
@@ -35,6 +36,8 @@ final readonly class NeedCriteria
         public bool $patternRequired = false,
         public bool $uniformColor = false,
         public bool $uniformPattern = false,
+        /** @var list<array{id:?int,name:string}> Campuran atau jenis di luar katalog. */
+        public array $fabrics = [],
     ) {}
 
     /** @param  array<string, mixed>  $v  input form tervalidasi */
@@ -43,6 +46,7 @@ final readonly class NeedCriteria
         $flag = fn (string $key) => filter_var($v[$key] ?? false, FILTER_VALIDATE_BOOL);
 
         return self::make(
+            fabrics: $v['fabric_choices'] ?? [],
             categoryId: $v['category_id'] ?? null, categoryRequired: $flag('category_required'),
             thickness: $v['thickness'] ?? null, thicknessRequired: $flag('thickness_required'),
             length: $v['length'] ?? null, width: $v['width'] ?? null, dimensionRequired: $flag('dimension_required'),
@@ -64,7 +68,8 @@ final readonly class NeedCriteria
         $isRequired = fn (string $key) => array_key_exists($key, $required);
 
         return self::make(
-            categoryId: $all['category_id'] ?? null, categoryRequired: $isRequired('category_id'),
+            categoryId: $all['category_id'] ?? null, categoryRequired: $isRequired('category_id') || $isRequired('fabrics'),
+            fabrics: $all['fabrics'] ?? [],
             thickness: $all['thickness'] ?? null, thicknessRequired: $isRequired('thickness'),
             length: $all['length'] ?? null, width: $all['width'] ?? null,
             dimensionRequired: $isRequired('length') || $isRequired('width'),
@@ -91,6 +96,7 @@ final readonly class NeedCriteria
         };
 
         $put('category_id', $this->categoryId, $this->categoryRequired);
+        $put('fabrics', $this->fabrics ?: null, $this->categoryRequired);
         $put('thickness', $this->thickness?->value, $this->thicknessRequired);
         $put('length', $this->length, $this->dimensionRequired);
         $put('width', $this->width, $this->dimensionRequired);
@@ -120,7 +126,7 @@ final readonly class NeedCriteria
     public function filledAttributes(): array
     {
         $rows = [
-            ['category_id', 'Jenis', $this->categoryId !== null, $this->categoryRequired],
+            ['category_id', 'Jenis', $this->categoryId !== null || $this->fabrics !== [], $this->categoryRequired],
             ['thickness', 'Ketebalan', $this->thickness !== null, $this->thicknessRequired],
             ['dimension', 'Dimensi', $this->hasDimension(), $this->dimensionRequired],
             ['condition', 'Kondisi minimal', $this->minCondition !== null, $this->conditionRequired],
@@ -140,6 +146,34 @@ final readonly class NeedCriteria
         return $filled;
     }
 
+    /** Satu penawaran mewakili satu jenis. Kategori resmi didahulukan. */
+    public function fabricIndex(MaterialOffer $offer): ?int
+    {
+        foreach ($this->fabrics as $i => $fabric) {
+            if ($fabric['id'] !== null && $fabric['id'] === (int) $offer->category_id) {
+                return $i;
+            }
+        }
+        foreach ($this->fabrics as $i => $fabric) {
+            if ($fabric['id'] !== null) {
+                continue;
+            }
+            // Nama bebas harus cocok dengan kategori atau frasa utuh pada judul.
+            $name = $fabric['name'];
+            if (mb_strtolower($name) === mb_strtolower((string) $offer->category?->name)
+                || preg_match('/(?<![\pL\pN])'.preg_quote($name, '/').'(?![\pL\pN])/iu', $offer->title)) {
+                return $i;
+            }
+        }
+
+        return null;
+    }
+
+    public function matchesFabric(MaterialOffer $offer): bool
+    {
+        return $this->fabrics ? $this->fabricIndex($offer) !== null : $offer->category_id === $this->categoryId;
+    }
+
     /** Membersihkan nilai mentah; flag wajib gugur bila nilainya kosong. */
     private static function make(
         mixed $categoryId, bool $categoryRequired,
@@ -148,7 +182,7 @@ final readonly class NeedCriteria
         mixed $condition, bool $conditionRequired,
         mixed $color, bool $colorRequired,
         mixed $pattern, bool $patternRequired,
-        bool $uniformColor, bool $uniformPattern,
+        bool $uniformColor, bool $uniformPattern, array $fabrics,
     ): self {
         $categoryId = is_numeric($categoryId) && (int) $categoryId > 0 ? (int) $categoryId : null;
         $thickness = is_string($thickness) ? Thickness::tryFrom($thickness) : null;
@@ -160,7 +194,8 @@ final readonly class NeedCriteria
 
         return new self(
             categoryId: $categoryId,
-            categoryRequired: $categoryRequired && $categoryId !== null,
+            categoryRequired: $categoryRequired && ($categoryId !== null || $fabrics !== []),
+            fabrics: $fabrics,
             thickness: $thickness,
             thicknessRequired: $thicknessRequired && $thickness !== null,
             length: $length,

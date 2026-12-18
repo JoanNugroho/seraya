@@ -3,7 +3,7 @@
 @php
     $syarat = $need->criteria();
     $rincian = [
-        ['tag','Kategori',$need->category?->name ?? 'Bebas'],
+        ['tag','Kategori',$need->fabricLabel() ?? 'Bebas'],
         ['bag','Rencana', Karya::teks($need->productionPlan?->product_name)],
         ['layers','Ketebalan',$syarat->thickness?->label()],
         ['layers','Kondisi minimal',$syarat->minCondition?->label()],

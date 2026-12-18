@@ -27,6 +27,28 @@ class NotificationTest extends TestCase
         return ProcurementRequest::firstOrFail();
     }
 
+    public function test_header_dan_filter_notifikasi_sesuai_akun(): void
+    {
+        $this->kirimPermintaan();
+        $provider = $this->offers['B']->provider;
+        $url = route('notifications.index', ['unread' => 1]);
+
+        $this->actingAs($provider)->get($url)->assertOk()
+            ->assertSee('Penawaran saya')->assertSee('Permintaan baru')
+            ->assertViewHas('total', 1)->assertViewHas('unread', 1);
+
+        $provider->notifications()->firstOrFail()->markAsRead();
+        $this->get($url)->assertOk()->assertDontSee('Permintaan baru')
+            ->assertViewHas('total', 1)->assertViewHas('unread', 0)
+            ->assertSee('Semua notifikasi sudah dibaca');
+
+        $this->actingAs($this->buyer)->get(route('notifications.index'))->assertOk()
+            ->assertSee('Kebutuhan saya')->assertViewHas('total', 0);
+
+        $this->actingAs(User::factory()->admin()->create())->get(route('notifications.index'))
+            ->assertOk()->assertSee('Analitik')->assertViewHas('total', 0);
+    }
+
     public function test_tiap_penyedia_mendapat_satu_notifikasi_permintaan_baru(): void
     {
         $request = $this->kirimPermintaan();

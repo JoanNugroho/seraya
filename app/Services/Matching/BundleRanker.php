@@ -5,6 +5,7 @@ namespace App\Services\Matching;
 use App\DTOs\Matching\BundleAllocation;
 use App\DTOs\Matching\BundleCandidate;
 use App\DTOs\Matching\RankedBundle;
+use App\DTOs\NeedCriteria;
 
 /**
  * Tahap 4 matching: mengurutkan paket.
@@ -27,7 +28,7 @@ class BundleRanker
      * @param  list<BundleCandidate>  $bundles
      * @return list<RankedBundle> terurut, paling banyak $limit (default max_alternatives)
      */
-    public function rank(array $bundles, float $needed, ?string $buyerLocation, ?int $limit = null): array
+    public function rank(array $bundles, float $needed, ?string $buyerLocation, ?int $limit = null, ?NeedCriteria $criteria = null, array $covered = []): array
     {
         $prices = array_filter(array_map(fn (BundleCandidate $b) => $b->averagePrice(), $bundles), fn ($p) => $p !== null);
         $cheapest = $prices === [] ? null : min($prices);
@@ -41,6 +42,19 @@ class BundleRanker
                 'kecocokan' => $bundle->compatibility(),
                 'pemenuhan' => round(min($bundle->totalQuantity() / $needed, 1) * 100, 2),
             ];
+
+            // Untuk campuran preferensi, paket satu jenis tidak mendapat skor campuran penuh.
+            if ($criteria && ! $criteria->categoryRequired && count($criteria->fabrics) > 1) {
+                $missing = array_diff(array_keys($criteria->fabrics), $covered);
+                foreach ($bundle->allocations as $allocation) {
+                    $missing = array_diff($missing, [$criteria->fabricIndex($allocation->candidate->offer)]);
+                }
+                if ($missing) {
+                    $names = array_map(fn ($i) => $criteria->fabrics[$i]['name'], $missing);
+                    $notes[] = 'Jenis yang belum tersedia di paket ini: '.implode(', ', $names);
+                    $values['kecocokan'] *= 1 - count($missing) / count($criteria->fabrics);
+                }
+            }
 
             if ($cheapest !== null) {
                 $avg = $bundle->averagePrice();

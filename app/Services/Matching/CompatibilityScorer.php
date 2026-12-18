@@ -21,8 +21,8 @@ class CompatibilityScorer
         $values = [];
         $notes = [];
 
-        if ($c->categoryId !== null) {
-            $same = $o->category_id === $c->categoryId;
+        if ($c->categoryId !== null || $c->fabrics) {
+            $same = $c->matchesFabric($o);
             $values['jenis'] = $same ? 100.0 : 0.0;
             $notes[] = $same ? 'Jenis sesuai' : 'Jenis berbeda';
         }

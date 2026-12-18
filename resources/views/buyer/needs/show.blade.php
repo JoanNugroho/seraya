@@ -6,7 +6,7 @@
 @php
     $angka = fn ($v) => rtrim(rtrim(number_format((float) $v, 2, ',', '.'), '0'), ',');
     $nilai = [
-        'category_id' => $need->category?->name,
+        'category_id' => $need->fabricLabel(),
         'thickness' => $criteria->thickness?->label(),
         'dimension' => collect([
             $criteria->length ? 'panjang ≥ '.$angka($criteria->length).' cm' : null,

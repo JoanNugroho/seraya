@@ -50,7 +50,7 @@ class CandidateFilter
             $r[] = 'Akun penyedia nonaktif';
         }
 
-        if ($c->categoryRequired && $o->category_id !== $c->categoryId) {
+        if ($c->categoryRequired && ! $c->matchesFabric($o)) {
             $r[] = 'Jenis tidak sesuai';
         }
         if ($c->thicknessRequired && $o->thickness !== $c->thickness) {

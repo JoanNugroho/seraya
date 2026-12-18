@@ -40,7 +40,7 @@ class CollectiveMatchingService
      *
      * @throws InvalidArgumentException jika kebutuhan tidak berstatus terbuka
      */
-    public function run(MaterialNeed $need, ?float $quantity = null, array $excludeOfferIds = [], ?int $forRequestId = null): MatchingRun
+    public function run(MaterialNeed $need, ?float $quantity = null, array $excludeOfferIds = [], ?int $forRequestId = null, array $covered = []): MatchingRun
     {
         if ($need->status !== NeedStatus::Open) {
             throw new InvalidArgumentException('Matching hanya bisa dijalankan untuk kebutuhan yang masih terbuka.');
@@ -62,8 +62,8 @@ class CollectiveMatchingService
 
         $filtered = $this->filter->filter($offers, $criteria, $need->unit);
         $scored = array_map(fn (MaterialOffer $o) => $this->scorer->score($o, $criteria), $filtered->passed);
-        $bundles = $this->generator->generate($scored, $needed, $criteria, $buyerLocation);
-        $ranked = $this->ranker->rank($bundles, $needed, $buyerLocation);
+        $bundles = $this->generator->generate($scored, $needed, $criteria, $buyerLocation, $covered);
+        $ranked = $this->ranker->rank($bundles, $needed, $buyerLocation, criteria: $criteria, covered: $covered);
 
         [$required, $preferred] = $criteria->toJson();
 

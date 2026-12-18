@@ -27,7 +27,7 @@
                 <img src="{{ Karya::foto($need) }}" alt="">
                 <div>
                     <h2>{{ Karya::teks($need->title) }}</h2>
-                    <p>{{ $angka($dibutuhkan) }} {{ $satuan }} · {{ $need->category?->name ?? 'Jenis bebas' }}</p>
+                    <p>{{ $angka($dibutuhkan) }} {{ $satuan }} · {{ $need->fabricLabel() ?? 'Jenis bebas' }}</p>
                     <small>{{ $run->created_at->locale('id')->isoFormat('D MMM YYYY, HH.mm') }}</small>
                 </div>
             </div>
@@ -54,7 +54,10 @@
     @if ($paket->isEmpty())
         <x-empty-state :aksi-href="route('buyer.needs.edit', $need)" aksi-label="Ubah syarat kebutuhan" class="mb-8">
             Belum ada kombinasi yang layak untuk kebutuhan ini.
-            @if ($jumlahDitolak > 0)
+            @if (count($parameter['kebutuhan']['wajib']['fabrics'] ?? []) > 1)
+                Belum ada paket yang memenuhi semua jenis kain wajib dan syarat lainnya.
+                Periksa stok atau nonaktifkan “Hanya jenis yang dipilih” untuk melihat alternatif.
+            @elseif ($jumlahDitolak > 0)
                 Lihat alasannya di bagian penawaran yang tidak ikut, atau longgarkan syarat wajib.
             @else
                 Saat ini belum ada penawaran aktif dalam satuan {{ $satuan }}.
