@@ -15,3 +15,16 @@ body[data-peran][data-seraya] > header button {
 body[data-peran][data-seraya] > header nav[aria-label="Menu aplikasi"] a.nav-app[aria-current="page"] {
     font-weight: 720;
 }
+
+/* Sisakan ruang untuk aksi akun di halaman dampak pengrajin. */
+@media (max-width: 23rem) {
+    body:has(#dampak-pengrajin) > header [data-menu-tombol] { padding-inline: .5rem; }
+    body:has(#dampak-pengrajin) > header [data-menu-tombol] svg { display: none; }
+}
+@media (64rem <= width < 74rem) {
+    body:has(#dampak-pengrajin) > header nav[aria-label] a.nav-app {
+        padding-inline: .4rem;
+        font-size: 1rem;
+        gap: .25rem;
+    }
+}

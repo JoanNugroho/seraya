@@ -131,7 +131,7 @@ class ImpactService
 
         return [
             'per_satuan' => $perSatuan,
-            'terbaru' => $records->with(['item.offer', 'item.provider', 'item.request.buyer', 'item.request.need'])
+            'terbaru' => $records->with(['item.offer.images', 'item.provider', 'item.request.buyer', 'item.request.need'])
                 ->latest('confirmed_at')->orderByDesc('id')->limit(self::RECENT_LIMIT)->get(),
         ];
     }
