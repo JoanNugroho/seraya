@@ -29,8 +29,7 @@
             <x-form.field name="name" label="Nama" required autocomplete="name" />
             <x-form.field name="email" label="Email" type="email" required autocomplete="email" />
             <x-form.field name="location" label="Kota/kecamatan" required autocomplete="address-level2" />
-            <x-form.field name="phone" label="Telepon (opsional)" type="tel" autocomplete="tel" inputmode="tel"
-                hint="Dibagikan setelah permintaan diterima." />
+            <x-form.whatsapp />
             <x-form.password name="password" label="Password" required autocomplete="new-password" placeholder="Minimal 8 karakter" />
             <x-form.password name="password_confirmation" label="Ulangi password" required autocomplete="new-password" />
         </div>

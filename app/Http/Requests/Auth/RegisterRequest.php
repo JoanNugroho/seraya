@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Auth;
 
 use App\Enums\UserRole;
+use App\Support\NomorWhatsApp;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
@@ -17,6 +18,7 @@ class RegisterRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         $this->merge([
+            'phone' => NomorWhatsApp::normalisasi($this->input('phone')),
             'email' => mb_strtolower(trim((string) $this->input('email'))),
             'name' => trim((string) $this->input('name')),
         ]);
@@ -30,7 +32,7 @@ class RegisterRequest extends FormRequest
             'password' => ['required', 'confirmed', Password::defaults()],
             // Admin sengaja tidak ada di sini.
             'role' => ['required', Rule::in(array_map(fn (UserRole $r) => $r->value, UserRole::registrable()))],
-            'phone' => ['nullable', 'string', 'max:20'],
+            'phone' => NomorWhatsApp::aturan(),
             'location' => ['required', 'string', 'max:100'],
         ];
     }
@@ -38,6 +40,7 @@ class RegisterRequest extends FormRequest
     public function messages(): array
     {
         return [
+            ...NomorWhatsApp::pesan(),
             'name.required' => 'Nama wajib diisi.',
             'email.required' => 'Email wajib diisi.',
             'email.email' => 'Format email belum benar.',
