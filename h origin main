@@ -1,0 +1,12 @@
+[33mcommit fdaaa5b29a9fc65e23cf9830622a8d6178f48d73[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: raisya277 <raisyasalmar@gmail.com>
+Date:   Thu Dec 17 14:09:49 2026 +0700
+
+    feat: redesign halaman profil semua peran dengan tema kain dan konsistensi header
+
+ public/css/profil.css                        | 165 [32m+++++++++++++++++++++++++++[m
+ resources/views/components/app/nav.blade.php |   4 [32m+[m[31m-[m
+ resources/views/layouts/app.blade.php        |  18 [32m+[m[31m--[m
+ resources/views/profile/edit.blade.php       |  77 [32m+++++++++[m[31m----[m
+ resources/views/profile/perca.blade.php      |  35 [32m++++++[m
+ 5 files changed, 265 insertions(+), 34 deletions(-)
