@@ -5,7 +5,10 @@
 @section('content')
     <x-page-header judul="Permintaan saya">
         <x-slot:aksi>
-            <x-button :href="route('buyer.impact.index')" variant="kedua">Dampak material</x-button>
+            <x-aksi-kain :href="route('buyer.impact.index')"
+                         style="--warna-kain:#105748; --warna-kelim:#bcead2; margin-inline-end:1.25rem">
+                Dampak material <x-ikon nama="panah" />
+            </x-aksi-kain>
             <x-aksi-kain :href="route('buyer.needs.index')">Buka kebutuhan saya <x-ikon nama="panah" /></x-aksi-kain>
         </x-slot:aksi>
     </x-page-header>
