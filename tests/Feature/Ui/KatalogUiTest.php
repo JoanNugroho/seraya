@@ -38,7 +38,7 @@ class KatalogUiTest extends TestCase
             ->get(route('marketplace.index'))
             ->assertSee('Tanpa harga')
             ->assertSee('Harga belum dicantumkan')
-            ->assertSee('Belum ada foto');
+            ->assertSee('Tanpa foto');
     }
 
     public function test_filter_lainnya_terbuka_jika_dipakai(): void

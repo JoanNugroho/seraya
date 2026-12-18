@@ -54,10 +54,42 @@ class OfferImageUploadTest extends TestCase
 
         $offer = MaterialOffer::sole();
         $this->assertCount(3, $offer->images);
+        $this->assertSame(['image/jpeg', 'image/png', 'image/webp'], $offer->images->pluck('mime')->all());
+        // Tersimpan di database, bukan disk public (disk Vercel tidak permanen).
+        $this->assertSame([], Storage::disk('public')->allFiles());
         foreach ($offer->images as $image) {
-            Storage::disk('public')->assertExists($image->file_path);
-            $this->assertStringStartsWith("offers/{$offer->id}/", $image->file_path);
+            $this->assertNull($image->file_path);
+            $this->assertSame(route('offers.photo', $image), $image->url());
         }
+    }
+
+    public function test_foto_tersaji_dari_database(): void
+    {
+        $provider = User::factory()->provider()->create();
+        $foto = $this->foto('a.png', 5, 'image/png');
+        $this->actingAs($provider)->post(route('provider.offers.store'), $this->data(['photos' => [$foto]]));
+        $image = MaterialOfferImage::sole();
+
+        $respon = $this->get($image->url())->assertOk()->assertHeader('Content-Type', 'image/png');
+        $this->assertSame($foto->get(), $respon->getContent());
+
+        $this->get(route('provider.offers.index'))->assertSee($image->url(), false);
+    }
+
+    public function test_daftar_foto_tidak_memuat_isi_foto(): void
+    {
+        $offer = MaterialOffer::factory()->create();
+        MaterialOfferImage::factory()->for($offer, 'offer')->create(['mime' => 'image/png', 'content' => base64_encode('x')]);
+
+        $this->assertArrayNotHasKey('content', $offer->images()->first()->getAttributes());
+    }
+
+    public function test_foto_lama_di_disk_tetap_memakai_url_storage(): void
+    {
+        $image = MaterialOfferImage::factory()->create(['file_path' => 'offers/1/lama.jpg']);
+
+        $this->assertSame(Storage::disk('public')->url('offers/1/lama.jpg'), $image->url());
+        $this->get(route('offers.photo', $image))->assertNotFound();
     }
 
     public function test_file_bukan_gambar_atau_svg_ditolak(): void
@@ -109,7 +141,20 @@ class OfferImageUploadTest extends TestCase
             ->assertRedirect(route('provider.offers.edit', $image->offer_id));
 
         $this->assertModelMissing($image);
-        Storage::disk('public')->assertMissing($image->file_path);
+        $this->get(route('offers.photo', $image))->assertNotFound();
+    }
+
+    public function test_hapus_foto_lama_menghapus_file_di_disk(): void
+    {
+        $provider = User::factory()->provider()->create();
+        $offer = MaterialOffer::factory()->for($provider, 'provider')->create();
+        Storage::disk('public')->put('offers/lama.jpg', 'x');
+        $image = MaterialOfferImage::factory()->for($offer, 'offer')->create(['file_path' => 'offers/lama.jpg']);
+
+        $this->actingAs($provider)->delete(route('provider.offers.images.destroy', [$offer, $image]));
+
+        $this->assertModelMissing($image);
+        Storage::disk('public')->assertMissing('offers/lama.jpg');
     }
 
     public function test_hapus_penawaran_menghapus_semua_file_foto(): void

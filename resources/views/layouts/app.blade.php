@@ -11,6 +11,20 @@
         @include('partials.favicon')
         {{-- Tanda JS aktif: panel yang bisa dilipat (mis. filter katalog di ponsel) baru dilipat kalau JS berjalan --}}
         <script>document.documentElement.classList.add('js');</script>
+        {{-- Foto unggahan yang gagal dimuat diganti label "Foto tidak tersedia", bukan ikon gambar rusak + teks alt.
+             Dipasang di <head> (fase capture) supaya error gambar yang terjadi sebelum skrip lain jalan tetap tertangkap. --}}
+        <script>
+            document.addEventListener('error', function (e) {
+                var img = e.target;
+                if (!(img instanceof HTMLImageElement) || !/\/(foto-material|storage)\//.test(img.currentSrc || img.src)) return;
+                var ganti = document.createElement('span');
+                ganti.className = 'foto-gagal ' + img.className;
+                ganti.setAttribute('role', 'img');
+                ganti.setAttribute('aria-label', 'Foto tidak tersedia');
+                ganti.innerHTML = '<span class="label-tanpa-foto"><span>Foto tidak tersedia</span></span>';
+                img.replaceWith(ganti);
+            }, true);
+        </script>
 
         @php($dasbor = request()->routeIs('admin.dashboard', 'provider.dashboard', 'buyer.dashboard'))
         @php($profil = request()->routeIs('profile.edit'))

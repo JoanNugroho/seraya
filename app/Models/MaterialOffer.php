@@ -53,7 +53,9 @@ class MaterialOffer extends Model
 
     public function images(): HasMany
     {
-        return $this->hasMany(MaterialOfferImage::class, 'offer_id');
+        // Tanpa kolom content: isi foto bisa sampai ~2,7 MB per baris dan hanya dibaca saat foto diminta.
+        return $this->hasMany(MaterialOfferImage::class, 'offer_id')
+            ->select(array_map(fn ($kolom) => "material_offer_images.$kolom", MaterialOfferImage::KOLOM_RINGAN));
     }
 
     public function reports(): HasMany

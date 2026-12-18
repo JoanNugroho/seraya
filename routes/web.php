@@ -8,12 +8,16 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\MarketplaceController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\OfferPhotoController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Provider;
 use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', LandingController::class)->name('landing');
+
+// Foto penawaran material (tersimpan di database supaya tetap ada di Vercel)
+Route::get('/foto-material/{image}', OfferPhotoController::class)->whereNumber('image')->name('offers.photo');
 
 // Autentikasi
 Route::middleware('guest')->group(function () {

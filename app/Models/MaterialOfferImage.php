@@ -5,12 +5,14 @@ namespace App\Models;
 use App\Services\Material\MaterialOfferService;
 use Database\Factories\MaterialOfferImageFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
 
-#[Fillable(['file_path'])]
+#[Fillable(['file_path', 'mime', 'content'])]
+#[Hidden(['content'])]
 class MaterialOfferImage extends Model
 {
     /** @use HasFactory<MaterialOfferImageFactory> */
@@ -23,9 +25,20 @@ class MaterialOfferImage extends Model
 
     public const ALLOWED_TYPES = ['jpg', 'jpeg', 'png', 'webp'];
 
+    /** Kolom yang dimuat untuk daftar foto: isi foto (content) hanya dibaca saat foto diminta. */
+    public const KOLOM_RINGAN = ['id', 'offer_id', 'file_path', 'mime', 'created_at', 'updated_at'];
+
+    /**
+     * Foto baru tersimpan di database dan disajikan lewat route offers.photo.
+     * Foto lama (sebelum perubahan ini) masih berupa file di disk public.
+     */
     public function url(): string
     {
-        return Storage::disk(MaterialOfferService::DISK)->url($this->file_path);
+        if ($this->mime !== null) {
+            return route('offers.photo', $this);
+        }
+
+        return Storage::disk(MaterialOfferService::DISK)->url((string) $this->file_path);
     }
 
     public function offer(): BelongsTo

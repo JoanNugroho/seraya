@@ -74,7 +74,7 @@ class MaterialOfferService
             return false;
         }
 
-        $paths = $offer->images()->pluck('file_path')->all();
+        $paths = $offer->images()->whereNotNull('file_path')->pluck('file_path')->all();
         $offer->delete(); // foto & laporan ikut terhapus lewat cascade
         Storage::disk(self::DISK)->delete($paths);
 
@@ -83,16 +83,25 @@ class MaterialOfferService
 
     public function deleteImage(MaterialOfferImage $image): void
     {
-        Storage::disk(self::DISK)->delete($image->file_path);
+        if ($image->file_path !== null) {
+            Storage::disk(self::DISK)->delete($image->file_path);
+        }
         $image->delete();
     }
 
-    /** @param  list<UploadedFile>  $photos */
+    /**
+     * Foto disimpan di database, bukan disk public: di Vercel disk hanya /tmp
+     * sementara, jadi file unggahan hilang dan URL /storage/... tidak tersaji.
+     *
+     * @param  list<UploadedFile>  $photos
+     */
     private function storePhotos(MaterialOffer $offer, array $photos): void
     {
         foreach ($photos as $photo) {
-            $path = $photo->store("offers/{$offer->id}", self::DISK);
-            $offer->images()->create(['file_path' => $path]);
+            $offer->images()->create([
+                'mime' => $photo->getMimeType(),
+                'content' => base64_encode($photo->get()),
+            ]);
         }
     }
 
